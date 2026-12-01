@@ -1,0 +1,349 @@
+# Opcenter Domain Rules
+# Encodes Opcenter-specific behaviors that the LLM should never need to guess
+# Used by planner, validator, and entity resolver
+
+# CDO-specific behaviors
+cdo_behaviors:
+  Container:
+    table_sharing: true
+    maint_cdo: "ContainerMaint"
+    changes_cdo: "ContainerChanges"
+    revisioned: false
+    key_fields: ["ContainerId", "ContainerName"]
+    common_events: ["Initialize", "Validate", "BeforeExecute", "Execute", "AfterCommit"]
+
+  BOM:
+    revisioned: true
+    create_tool: "modeling_create_revision"
+    maint_cdo: "BOMMaint"
+    revision_field: "Revision"
+    key_fields: ["BOMName", "Revision"]
+
+  Spec:
+    revisioned: true
+    create_tool: "modeling_create_revision"
+    maint_cdo: "SpecMaint"
+    revision_field: "Revision"
+    key_fields: ["SpecName", "Revision"]
+
+  Product:
+    maint_cdo: "ProductMaint"
+    key_fields: ["ProductId", "ProductName"]
+    revisioned: false
+
+  MoveIn:
+    maint_cdo: "MoveInMaint"
+    key_fields: ["MoveInId"]
+    revisioned: false
+    service_cdo: true
+
+  MoveOut:
+    maint_cdo: "MoveOutMaint"
+    key_fields: ["MoveOutId"]
+    revisioned: false
+    service_cdo: true
+
+  CollectData:
+    maint_cdo: "CollectDataMaint"
+    key_fields: ["CollectDataId"]
+    revisioned: false
+    service_cdo: true
+
+  Rack:
+    maint_cdo: "RackMaint"
+    key_fields: ["RackId", "RackName"]
+    revisioned: false
+
+  Carrier:
+    maint_cdo: "CarrierMaint"
+    key_fields: ["CarrierId", "CarrierName"]
+    revisioned: false
+
+  Factory:
+    maint_cdo: "FactoryMaint"
+    key_fields: ["FactoryId", "FactoryName"]
+    revisioned: false
+
+  ProductSpec:
+    maint_cdo: "ProductSpecMaint"
+    revisioned: true
+    create_tool: "modeling_create_revision"
+    revision_field: "Revision"
+    key_fields: ["ProductSpecName", "Revision"]
+
+  ProcessFlow:
+    maint_cdo: "ProcessFlowMaint"
+    revisioned: true
+    create_tool: "modeling_create_revision"
+    revision_field: "Revision"
+    key_fields: ["ProcessFlowName", "Revision"]
+
+  Workflow:
+    maint_cdo: "WorkflowMaint"
+    revisioned: true
+    create_tool: "modeling_create_revision"
+    revision_field: "Revision"
+    key_fields: ["WorkflowName", "Revision"]
+
+  Step:
+    maint_cdo: "StepMaint"
+    revisioned: true
+    create_tool: "modeling_create_revision"
+    revision_field: "Revision"
+    key_fields: ["StepName", "Revision"]
+
+  Operation:
+    maint_cdo: "OperationMaint"
+    revisioned: true
+    create_tool: "modeling_create_revision"
+    revision_field: "Revision"
+    key_fields: ["OperationName", "Revision"]
+
+  Resource:
+    maint_cdo: "ResourceMaint"
+    key_fields: ["ResourceId", "ResourceName"]
+    revisioned: false
+
+  Employee:
+    maint_cdo: "EmployeeMaint"
+    key_fields: ["EmployeeId", "EmployeeName"]
+    revisioned: false
+
+  User:
+    maint_cdo: "UserMaint"
+    key_fields: ["UserId", "UserName"]
+    revisioned: false
+
+  Role:
+    maint_cdo: "RoleMaint"
+    key_fields: ["RoleId", "RoleName"]
+    revisioned: false
+
+  Location:
+    maint_cdo: "LocationMaint"
+    key_fields: ["LocationId", "LocationName"]
+    revisioned: false
+
+  ShopFloorData:
+    table_sharing: true  # Shares with Container
+    maint_cdo: "ShopFloorDataMaint"
+    key_fields: ["ShopFloorDataId"]
+    revisioned: false
+
+# CLF validation rules
+clf_rules:
+  validate_clf_requires_body_only: true
+  common_events:
+    - "Initialize"
+    - "Validate"
+    - "BeforeExecute"
+    - "Execute"
+    - "AfterCommit"
+  field_events:
+    - "OnGetValue"
+    - "SelectValuesEx"
+    - "OnChange"
+    - "OnValidate"
+  max_execution_flow_depth: 5
+
+# API patterns
+api_patterns:
+  TI_RackIn:
+    required_params: ["rack_name", "carrier_name"]
+    dry_run_first: true
+    category: "material_movement"
+
+  TI_RackOut:
+    required_params: ["rack_name", "carrier_name"]
+    dry_run_first: true
+    category: "material_movement"
+
+  TI_MoveIn:
+    required_params: ["container_name", "location_name"]
+    dry_run_first: true
+    category: "material_movement"
+
+  TI_MoveOut:
+    required_params: ["container_name", "location_name"]
+    dry_run_first: true
+    category: "material_movement"
+
+  TI_CollectData:
+    required_params: ["data_collection_def", "container_name"]
+    dry_run_first: true
+    category: "data_collection"
+
+# Query safety rules
+query_rules:
+  max_rows_default: 100
+  require_where_for_large_tables:
+    - "Container"
+    - "ShopFloorData"
+    - "HistoryMain"
+    - "HistoryDetail"
+    - "EventLog"
+    - "TxnLog"
+  forbidden_patterns:
+    - "DROP"
+    - "DELETE"
+    - "TRUNCATE"
+    - "UPDATE"
+    - "INSERT"
+    - "ALTER"
+    - "CREATE"
+    - "GRANT"
+    - "REVOKE"
+
+# Tool capability enhancements (added to registry)
+tool_capability_enhancements:
+  get_cdo:
+    related_entities: ["CDO", "Table", "MaintCDO"]
+    example_questions:
+      - "What is the Container CDO?"
+      - "Show me MoveIn definition"
+      - "Describe Product CDO"
+    tool_dependencies: []
+    similar_tools: ["get_cdo_hierarchy", "query_cdo_info"]
+    contraindications: "Use search_cdos when you don't know the exact CDO name"
+
+  search_cdos:
+    related_entities: ["CDO"]
+    example_questions:
+      - "Find CDOs related to Container"
+      - "Search for Move* CDOs"
+      - "List all Data CDOs"
+    tool_dependencies: []
+    similar_tools: ["get_cdo", "get_abstract_cdos", "get_root_cdos"]
+    contraindications: "Use get_cdo when you know the exact CDO name"
+
+  get_cdo_fields:
+    related_entities: ["CDO", "Field", "Table"]
+    example_questions:
+      - "What fields does Container have?"
+      - "Show Container fields with types"
+      - "List inherited fields for MoveIn"
+    tool_dependencies: ["get_cdo"]
+    similar_tools: ["get_field_to_column_mapping", "find_field_references"]
+    contraindications: "Use get_cdo_to_table_mapping for DB column mapping"
+
+  get_cdo_hierarchy:
+    related_entities: ["CDO"]
+    example_questions:
+      - "What is Container's parent?"
+      - "Show Container inheritance tree"
+      - "List child CDOs of BaseObject"
+    tool_dependencies: ["get_cdo"]
+    similar_tools: ["get_cdo_inheritance_tree", "get_abstract_cdos"]
+    contraindications: "Use get_cdo_inheritance_tree for full tree visualization"
+
+  get_event_clfs:
+    related_entities: ["CDO", "CLF", "Event"]
+    example_questions:
+      - "What happens when Container is initialized?"
+      - "Which CLFs handle MoveIn Execute?"
+      - "List Validate event handlers for Product"
+    tool_dependencies: ["get_cdo"]
+    similar_tools: ["get_event_handlers", "get_clf_execution_flow"]
+    contraindications: "Use get_clf_execution_flow for full execution trace"
+
+  get_clf_execution_flow:
+    related_entities: ["CDO", "CLF", "Event"]
+    example_questions:
+      - "Trace Container Initialize execution flow"
+      - "What CLFs are called during MoveIn Execute?"
+      - "Show nested CLF calls for Product Validate"
+    tool_dependencies: ["get_event_clfs"]
+    similar_tools: ["get_event_clfs", "find_clf_triggers", "find_similar_clfs"]
+    contraindications: "Use get_event_clfs for just the entry-point CLFs"
+
+  get_clf:
+    related_entities: ["CLF", "Function"]
+    example_questions:
+      - "Explain ContainerMaint_Initialize CLF"
+      - "Show MoveIn_Execute code"
+      - "What does ShopFloor_AfterCommit do?"
+    tool_dependencies: ["get_clf_execution_flow"]
+    similar_tools: ["search_clfs", "find_similar_clfs", "validate_clf"]
+    contraindications: "Use search_clfs when you don't know exact CLF name"
+
+  validate_clf:
+    related_entities: ["CLF"]
+    example_questions:
+      - "Validate this CLF code"
+      - "Check CLF syntax for errors"
+    tool_dependencies: ["get_clf"]
+    similar_tools: []
+    contraindications: "Must pass CLF body only (no wrapper)"
+
+  get_table_schema:
+    related_entities: ["Table", "Column", "Index"]
+    example_questions:
+      - "Show Container table schema"
+      - "What columns are in HistoryMain?"
+      - "List indexes on ShopFloorData"
+    tool_dependencies: []
+    similar_tools: ["search_tables", "get_cdo_to_table_mapping", "get_field_to_column_mapping"]
+    contraindications: "Use get_cdo_to_table_mapping for CDO→table mapping"
+
+  query_adhoc:
+    related_entities: ["Table", "Query"]
+    example_questions:
+      - "Run custom SQL query"
+      - "Select containers with specific status"
+    tool_dependencies: ["get_table_schema"]
+    similar_tools: ["query_advanced", "search_queries", "get_queries_by_table"]
+    contraindications: "Prefer query_advanced for named queries; requires authorization"
+
+  list_opcenter_apis:
+    related_entities: ["API"]
+    example_questions:
+      - "What APIs are available for Rack?"
+      - "List all Move APIs"
+    tool_dependencies: []
+    similar_tools: ["get_opcenter_api_info", "build_opcenter_api_request", "execute_opcenter_api"]
+    contraindications: "Use get_opcenter_api_info for specific API details"
+
+  get_opcenter_api_info:
+    related_entities: ["API"]
+    example_questions:
+      - "How to use TI_RackIn API?"
+      - "What are TI_RackIn parameters?"
+    tool_dependencies: ["list_opcenter_apis"]
+    similar_tools: ["build_opcenter_api_request", "execute_opcenter_api"]
+    contraindications: "Use build_opcenter_api_request to construct request"
+
+  execute_opcenter_api:
+    related_entities: ["API"]
+    example_questions:
+      - "Execute TI_RackIn with rack R1"
+      - "Call API to rack in carrier"
+    tool_dependencies: ["get_opcenter_api_info", "build_opcenter_api_request"]
+    similar_tools: []
+    contraindications: "Requires explicit authorization; always dry_run first"
+
+  modeling_create:
+    related_entities: ["CDO", "Entity"]
+    example_questions:
+      - "Create a new Factory"
+      - "Add new Product"
+    tool_dependencies: ["query_cdo_info", "get_cdo_fields"]
+    similar_tools: ["modeling_create_revision", "modeling_update"]
+    contraindications: "Use modeling_create_revision for revisioned CDOs; requires confirmation"
+
+  modeling_get:
+    related_entities: ["CDO", "Entity"]
+    example_questions:
+      - "Get Factory Acme"
+      - "Show Product P123 revision 2"
+    tool_dependencies: []
+    similar_tools: ["modeling_list", "search_cdos"]
+    contraindications: "Use modeling_list for multiple entities"
+
+  global_search:
+    related_entities: ["CDO", "CLF", "Function", "Query", "Table"]
+    example_questions:
+      - "Find all references to ContainerName"
+      - "Search for SlotQty in CLF code"
+    tool_dependencies: []
+    similar_tools: ["search_cdos", "search_clfs", "search_functions", "search_queries", "search_tables"]
+    contraindications: "Prefer specific search_* tools for targeted searches"

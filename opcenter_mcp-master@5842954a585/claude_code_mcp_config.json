@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "opcenter-codebase": {
+      "command": "C:\\Projects\\opcenter_mcp\\venv\\Scripts\\python.exe",
+      "args": ["-m", "opcenter_mcp.server"],
+      "cwd": "C:\\Projects\\opcenter_mcp",
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

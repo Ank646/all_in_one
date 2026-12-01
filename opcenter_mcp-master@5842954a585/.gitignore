@@ -1,0 +1,69 @@
+# Claude (user-level config, not repo config)
+.claude/
+
+# User-specific settings (use settings.template.json as base)
+config/settings.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+.venv/
+
+# SQLite databases and WAL files
+data/database/*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Async jobs state
+data/jobs/async_jobs.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Output directories
+output/
+test_output/
+business Rules/
+docs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Generated XML files (except test fixtures)
+*.xml
+!tests/fixtures/*.xml
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+Import XML R&D/

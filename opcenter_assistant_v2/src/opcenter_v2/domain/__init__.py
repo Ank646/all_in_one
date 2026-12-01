@@ -1,0 +1,73 @@
+"""
+Domain Module for Opcenter Assistant V2.
+"""
+from opcenter_v2.domain.models import (
+    EntityType,
+    IntentType,
+    InvestigationDepth,
+    ExecutionStrategy,
+    ToolSideEffect,
+    EvidenceSupportLevel,
+    ResolvedEntity,
+    AmbiguousEntity,
+    UnresolvedEntity,
+    EntityResolutionResult,
+    RawEntity,
+    ClassificationResult,
+    ExecutionStrategyResult,
+    RequiredInformation,
+    ExtractedClaim,
+    EvidenceRecord,
+    FinalClaim,
+    VerificationGap,
+    ValidationResult,
+    AnswerContract,
+    Citation,
+    FinalAnswer,
+    DAGNode,
+    ExecutionDAG,
+    EvidenceBundle,
+    VerifiedEvidence,
+    ConversationContext,
+    ExecutionTrace,
+)
+
+from opcenter_v2.domain.rules import (
+    DomainRulesEngine,
+    get_domain_rules,
+)
+
+__all__ = [
+    # Models
+    "EntityType",
+    "IntentType",
+    "InvestigationDepth",
+    "ExecutionStrategy",
+    "ToolSideEffect",
+    "EvidenceSupportLevel",
+    "ResolvedEntity",
+    "AmbiguousEntity",
+    "UnresolvedEntity",
+    "EntityResolutionResult",
+    "RawEntity",
+    "ClassificationResult",
+    "ExecutionStrategyResult",
+    "RequiredInformation",
+    "ExtractedClaim",
+    "EvidenceRecord",
+    "FinalClaim",
+    "VerificationGap",
+    "ValidationResult",
+    "AnswerContract",
+    "Citation",
+    "FinalAnswer",
+    "DAGNode",
+    "ExecutionDAG",
+    "EvidenceBundle",
+    "VerifiedEvidence",
+    "ConversationContext",
+    "ExecutionTrace",
+    # Rules
+    "DomainRulesEngine",
+    "get_domain_rules",
+]

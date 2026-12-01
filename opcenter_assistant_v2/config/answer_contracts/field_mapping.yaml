@@ -1,0 +1,44 @@
+name: "field_mapping"
+intent_types:
+  - "cdo_db_mapping"
+
+required_evidence:
+  - tool: "get_cdo"
+    min_count: 1
+    description: "CDO must be verified"
+    key_fields: ["name", "table_name"]
+
+  - tool: "get_cdo_fields"
+    min_count: 1
+    description: "Field definition must be retrieved"
+    key_fields: ["fields"]
+
+  - tool: "get_field_to_column_mapping"
+    min_count: 1
+    description: "Field-to-column mapping must be retrieved"
+    key_fields: ["mapping", "column_name", "table_name"]
+
+  - tool: "get_table_schema"
+    min_count: 1
+    description: "Table schema must be retrieved for context"
+    key_fields: ["columns"]
+
+forbidden_claims:
+  - "Field does not exist in CDO"
+  - "Field has no database mapping"
+  - "Column does not exist in table"
+
+required_sections:
+  - "field_definition"
+  - "column_mapping"
+  - "table_context"
+  - "related_cdos"
+
+uncertainty_markers:
+  - "inherited_field_not_traced"
+  - "multiple_tables_possible"
+
+confidence_thresholds:
+  high: 0.9
+  medium: 0.7
+  low: 0.4

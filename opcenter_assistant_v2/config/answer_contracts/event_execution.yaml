@@ -1,0 +1,51 @@
+name: "event_execution"
+intent_types:
+  - "event_execution"
+  - "troubleshooting"
+
+required_evidence:
+  - tool: "get_event_clfs"
+    min_count: 1
+    description: "Event CLFs must be retrieved"
+    key_fields: ["methods", "clf_names"]
+
+  - tool: "get_clf_execution_flow"
+    min_count: 1
+    description: "Execution flow must be traced"
+    key_fields: ["flow", "clf_sequence"]
+
+  - tool: "get_clf"
+    min_count: 1
+    description: "At least one CLF definition must be retrieved"
+    key_fields: ["clf_name", "code", "functions"]
+
+  - tool: "validate_clf"
+    min_count: 1
+    description: "CLF syntax must be validated"
+    key_fields: ["valid"]
+    all_must_pass: true
+
+forbidden_claims:
+  - "Only one CLF handles this event"
+  - "Execution order is guaranteed"
+  - "No conditional branches exist"
+  - "Event has no handlers"
+
+required_sections:
+  - "event_and_cdo"
+  - "attached_clfs"
+  - "execution_sequence"
+  - "key_functions_called"
+  - "conditional_logic_noted"
+  - "data_impact"
+
+uncertainty_markers:
+  - "conditional_branches_not_fully_traced"
+  - "nested_clf_calls_beyond_max_depth"
+  - "field_level_events_not_investigated"
+  - "validation_logic_not_verified"
+
+confidence_thresholds:
+  high: 0.9
+  medium: 0.7
+  low: 0.4

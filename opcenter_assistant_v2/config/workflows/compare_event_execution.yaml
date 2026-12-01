@@ -1,0 +1,47 @@
+name: "compare_event_execution"
+version: "1.0"
+description: "Compare event execution across multiple CDOs"
+extends: ["event_execution"]
+intent_types:
+  - "cross_domain"
+
+inputs:
+  - name: cdo_names
+    required: true
+    type: list[string]
+  - name: event_name
+    required: true
+    type: string
+  - name: max_depth
+    required: false
+    type: integer
+    default: 3
+
+steps:
+  # Fan out event_execution for each CDO
+  - id: "for_each_cdo"
+    template: "event_execution"
+    foreach: "{{ inputs.cdo_names }}"
+    params:
+      cdo_name: "{{ item }}"
+      event_name: "{{ inputs.event_name }}"
+      max_depth: "{{ inputs.max_depth }}"
+    parallel: true
+    max_parallel: 3
+
+  # Compare results
+  - id: "compare_results"
+    tool: "none"
+    params:
+      operation: "compare"
+      fields: ["event_clfs", "execution_flow", "clf_details", "validations"]
+    depends_on: ["for_each_cdo"]
+    parallel_group: "final"
+
+outputs:
+  - name: "comparison"
+    from: "compare_results"
+  - name: "per_cdo_results"
+    from: "for_each_cdo"
+
+answer_contract: "event_execution"

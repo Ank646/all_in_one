@@ -1,0 +1,75 @@
+name: "container_rack_query"
+version: "1.0"
+description: "Query which containers are in which racks"
+intent_types:
+  - "live_data_query"
+
+inputs:
+  - name: max_rows
+    required: false
+    type: integer
+    default: 100
+
+steps:
+  # Phase 1: Get the ContainerTI_LotRacks table schema
+  - id: "get_table_schema"
+    tool: "get_table_schema"
+    params:
+      table_name: "ContainerTI_LotRacks"
+      include_columns: true
+      include_indexes: true
+      columns_full: true
+      indexes_full: true
+    parallel_group: "phase1"
+    cacheable: true
+
+  # Phase 2: Execute the container-rack query
+  - id: "execute_query"
+    tool: "query_adhoc"
+    params:
+      query_text: |
+        SELECT
+          r.TI_LotRacksId AS RackId,
+          l.LocationName AS RackName,
+          c.ContainerId AS ContainerId,
+          c.ContainerName AS ContainerName,
+          r.Sequence AS SequenceInRack
+        FROM ContainerTI_LotRacks r
+        JOIN Container c ON c.ContainerId = r.ContainerId
+        LEFT JOIN Location l ON l.LocationId = r.TI_LotRacksId
+        ORDER BY l.LocationName, r.Sequence
+      max_rows: "{{ inputs.max_rows }}"
+      dry_run: false
+    depends_on: ["get_table_schema"]
+    parallel_group: "phase2"
+    cacheable: false
+
+  # Phase 3: Also get container count per rack for summary
+  - id: "execute_summary"
+    tool: "query_adhoc"
+    params:
+      query_text: |
+        SELECT
+          r.TI_LotRacksId AS RackId,
+          l.LocationName AS RackName,
+          COUNT(c.ContainerId) AS ContainerCount
+        FROM ContainerTI_LotRacks r
+        JOIN Container c ON c.ContainerId = r.ContainerId
+        LEFT JOIN Location l ON l.LocationId = r.TI_LotRacksId
+        GROUP BY r.TI_LotRacksId, l.LocationName
+        ORDER BY l.LocationName
+      max_rows: "{{ inputs.max_rows }}"
+      dry_run: false
+    depends_on: ["get_table_schema"]
+    parallel_group: "phase2"
+    cacheable: false
+
+outputs:
+  - name: "table_schema"
+    from: "get_table_schema"
+  - name: "rack_container_details"
+    from: "execute_query"
+  - name: "rack_summary"
+    from: "execute_summary"
+
+answer_contract: "data_query"

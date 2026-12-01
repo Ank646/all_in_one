@@ -1,0 +1,105 @@
+name: "cdo_investigation"
+version: "1.0"
+description: "Investigate a CDO - definition, fields, hierarchy, methods"
+intent_types:
+  - "cdo_definition"
+  - "cdo_fields"
+  - "cdo_inheritance"
+  - "cdo_relationships"
+
+inputs:
+  - name: cdo_name
+    required: true
+    type: string
+  - name: include_fields
+    required: false
+    type: boolean
+    default: true
+  - name: include_inherited_fields
+    required: false
+    type: boolean
+    default: false
+  - name: include_methods
+    required: false
+    type: boolean
+    default: false
+  - name: include_field_methods
+    required: false
+    type: boolean
+    default: false
+
+steps:
+  # Phase 1: Core CDO info (parallel)
+  - id: "get_cdo"
+    tool: "get_cdo"
+    params:
+      name: "{{ inputs.cdo_name }}"
+      include_description: true
+    parallel_group: "phase1"
+    cacheable: true
+
+  - id: "get_cdo_hierarchy"
+    tool: "get_cdo_hierarchy"
+    params:
+      name: "{{ inputs.cdo_name }}"
+    parallel_group: "phase1"
+    cacheable: true
+    depends_on: []
+
+  # Phase 2: Fields (depends on get_cdo for validation)
+  - id: "get_cdo_fields"
+    tool: "get_cdo_fields"
+    params:
+      name: "{{ inputs.cdo_name }}"
+      include_inherited: "{{ inputs.include_inherited_fields }}"
+      fields_only: false
+      include_methods: "{{ inputs.include_field_methods }}"
+    depends_on: ["get_cdo"]
+    parallel_group: "phase2"
+    cacheable: true
+
+  # Phase 3: Methods (optional)
+  - id: "get_cdo_methods"
+    tool: "get_cdo_methods"
+    params:
+      name: "{{ inputs.cdo_name }}"
+      include_inherited: true
+      include_field_methods: "{{ inputs.include_field_methods }}"
+    depends_on: ["get_cdo"]
+    parallel_group: "phase2"
+    cacheable: true
+
+  # Phase 4: Table mapping
+  - id: "get_cdo_to_table_mapping"
+    tool: "get_cdo_to_table_mapping"
+    params:
+      class_name: "{{ inputs.cdo_name }}"
+    depends_on: ["get_cdo"]
+    parallel_group: "phase3"
+    cacheable: true
+
+  # Phase 5: References (for relationships)
+  - id: "find_cdo_references"
+    tool: "find_cdo_references"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      category: "all"
+    depends_on: ["get_cdo"]
+    parallel_group: "phase3"
+    cacheable: true
+
+outputs:
+  - name: "cdo_definition"
+    from: "get_cdo"
+  - name: "hierarchy"
+    from: "get_cdo_hierarchy"
+  - name: "fields"
+    from: "get_cdo_fields"
+  - name: "methods"
+    from: "get_cdo_methods"
+  - name: "table_mapping"
+    from: "get_cdo_to_table_mapping"
+  - name: "references"
+    from: "find_cdo_references"
+
+answer_contract: "cdo_definition"

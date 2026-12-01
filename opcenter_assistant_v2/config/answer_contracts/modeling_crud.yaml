@@ -1,0 +1,78 @@
+name: "modeling_crud"
+intent_types:
+  - "modeling_get"
+  - "modeling_list"
+  - "modeling_create"
+  - "modeling_update"
+  - "modeling_delete"
+  - "modeling_event"
+
+required_evidence:
+  - tool: "query_cdo_info"
+    min_count: 1
+    description: "CDO info must be retrieved before CRUD"
+    key_fields: ["cdo_name", "has_maint_cdo", "has_revision"]
+
+  - tool: "modeling_get"
+    min_count: 1
+    condition: "intent == 'modeling_get'"
+    description: "Entity must be retrieved"
+    key_fields: ["entity"]
+
+  - tool: "modeling_list"
+    min_count: 1
+    condition: "intent == 'modeling_list'"
+    description: "Entities must be listed"
+    key_fields: ["entities"]
+
+  - tool: "modeling_create"
+    min_count: 1
+    condition: "intent == 'modeling_create' and not cdo_info.has_revision"
+    description: "Entity must be created"
+    key_fields: ["success"]
+
+  - tool: "modeling_create_revision"
+    min_count: 1
+    condition: "intent == 'modeling_create' and cdo_info.has_revision"
+    description: "Revision must be created"
+    key_fields: ["success"]
+
+  - tool: "modeling_update"
+    min_count: 1
+    condition: "intent == 'modeling_update'"
+    description: "Entity must be updated"
+    key_fields: ["success"]
+
+  - tool: "modeling_delete"
+    min_count: 1
+    condition: "intent == 'modeling_delete'"
+    description: "Entity must be deleted"
+    key_fields: ["success"]
+
+  - tool: "modeling_perform_event"
+    min_count: 1
+    condition: "intent == 'modeling_event'"
+    description: "Event must be performed"
+    key_fields: ["success"]
+
+forbidden_claims:
+  - "Entity created without dry_run verification"
+  - "Revisioned CDO created with modeling_create"
+  - "Non-revisioned CDO created with modeling_create_revision"
+  - "Delete performed without confirmation"
+
+required_sections:
+  - "cdo_info"
+  - "operation_performed"
+  - "result"
+  - "dry_run_status"
+
+uncertainty_markers:
+  - "dry_run_only"
+  - "revision_not_confirmed"
+  - "event_side_effects_unknown"
+
+confidence_thresholds:
+  high: 0.9
+  medium: 0.7
+  low: 0.4

@@ -1,0 +1,70 @@
+name: "api_investigation"
+version: "1.0"
+description: "Discover Opcenter APIs and build requests"
+intent_types:
+  - "api_discovery"
+  - "api_request_build"
+
+inputs:
+  - name: api_filter
+    required: false
+    type: string
+    description: "Filter pattern (e.g., 'Rack', 'Move')"
+  - name: api_name
+    required: false
+    type: string
+    description: "Specific API name (e.g., 'TI_RackIn')"
+  - name: params_json
+    required: false
+    type: string
+    description: "Parameters for building request"
+
+steps:
+  # Phase 1: List APIs
+  - id: "list_apis"
+    tool: "list_opcenter_apis"
+    params:
+      filter: "{{ inputs.api_filter }}"
+    parallel_group: "phase1"
+    cacheable: true
+
+  # Phase 2: Get API details (if specific API requested)
+  - id: "get_api_info"
+    tool: "get_opcenter_api_info"
+    params:
+      api_name: "{{ inputs.api_name }}"
+    depends_on: []
+    condition: "{{ inputs.api_name }}"
+    parallel_group: "phase2"
+    cacheable: true
+
+  # Phase 3: Build request (if params provided)
+  - id: "build_request"
+    tool: "build_opcenter_api_request"
+    params:
+      api_name: "{{ inputs.api_name }}"
+      params_json: "{{ inputs.params_json }}"
+    depends_on: ["get_api_info"]
+    condition: "{{ inputs.params_json }}"
+    parallel_group: "phase3"
+    cacheable: true
+    dry_run: true
+
+  # Phase 4: Get API stats
+  - id: "get_stats"
+    tool: "get_opcenter_api_stats"
+    params: {}
+    parallel_group: "phase1"
+    cacheable: true
+
+outputs:
+  - name: "apis"
+    from: "list_apis"
+  - name: "api_info"
+    from: "get_api_info"
+  - name: "request_preview"
+    from: "build_request"
+  - name: "stats"
+    from: "get_stats"
+
+answer_contract: "api_investigation"

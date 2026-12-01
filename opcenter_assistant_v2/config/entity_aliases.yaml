@@ -1,0 +1,299 @@
+# Entity Aliases for Resolution
+# Maps common abbreviations, partial names, and variations to exact Opcenter entity names
+# Used by EntityResolver for exact match → normalized → alias → fuzzy priority
+
+cdo_aliases:
+  Container:
+    - "container"
+    - "containers"
+    - "CST"
+    - "carrier"
+    - "lot"
+  MoveIn:
+    - "move in"
+    - "movein"
+    - "rack in"
+    - "rackin"
+    - "TI_RackIn"
+    - "TI RackIn"
+  MoveOut:
+    - "move out"
+    - "moveout"
+    - "rack out"
+    - "rackout"
+    - "TI_RackOut"
+  CollectData:
+    - "collect data"
+    - "collectdata"
+    - "data collection"
+  Rack:
+    - "rack"
+    - "racks"
+    - "TI_LotRacks"
+    - "lot rack"
+  Carrier:
+    - "carrier"
+    - "carriers"
+    - "CST"
+    - "container"
+  BOM:
+    - "bom"
+    - "bill of materials"
+    - "billofmaterials"
+  Spec:
+    - "spec"
+    - "specification"
+  Product:
+    - "product"
+    - "products"
+  ProductSpec:
+    - "product spec"
+    - "productspec"
+    - "product specification"
+  ProcessFlow:
+    - "process flow"
+    - "processflow"
+    - "workflow"
+    - "routing"
+  Workflow:
+    - "workflow"
+    - "process flow"
+  Step:
+    - "step"
+    - "steps"
+    - "operation step"
+  Operation:
+    - "operation"
+    - "operations"
+    - "op"
+  Resource:
+    - "resource"
+    - "resources"
+    - "machine"
+    - "equipment"
+  Employee:
+    - "employee"
+    - "employees"
+    - "user"
+    - "person"
+  User:
+    - "user"
+    - "users"
+    - "account"
+  Role:
+    - "role"
+    - "roles"
+    - "permission"
+  Location:
+    - "location"
+    - "locations"
+    - "site"
+    - "factory"
+  Factory:
+    - "factory"
+    - "factories"
+    - "plant"
+    - "site"
+  ShopFloorData:
+    - "shop floor data"
+    - "shopfloordata"
+    - "sf data"
+    - "SFData"
+
+clf_aliases:
+  ContainerMaint_Initialize:
+    - "Container Initialize"
+    - "ContainerMaint Initialize"
+    - "Container Init"
+  ContainerMaint_Validate:
+    - "Container Validate"
+    - "ContainerMaint Validate"
+  ContainerMaint_Execute:
+    - "Container Execute"
+    - "ContainerMaint Execute"
+  MoveIn_Execute:
+    - "MoveIn Execute"
+    - "MoveIn_Execute"
+    - "TI_RackIn Execute"
+  MoveIn_Validate:
+    - "MoveIn Validate"
+    - "MoveIn_Validate"
+  MoveOut_Execute:
+    - "MoveOut Execute"
+    - "MoveOut_Execute"
+  CollectData_Execute:
+    - "CollectData Execute"
+    - "CollectData_Execute"
+  ShopFloor_AfterCommit:
+    - "ShopFloor AfterCommit"
+    - "ShopFloor_AfterCommit"
+
+event_aliases:
+  Initialize:
+    - "init"
+    - "initialization"
+    - "initialize"
+  Validate:
+    - "validate"
+    - "validation"
+    - "check"
+  BeforeExecute:
+    - "before execute"
+    - "pre execute"
+    - "beforeexec"
+  Execute:
+    - "execute"
+    - "execution"
+    - "run"
+    - "exec"
+  AfterCommit:
+    - "after commit"
+    - "post commit"
+    - "aftercommit"
+  OnGetValue:
+    - "on get value"
+    - "get value"
+    - "ongetvalue"
+  SelectValuesEx:
+    - "select values"
+    - "selectvalues"
+    - "dropdown"
+  OnChange:
+    - "on change"
+    - "change"
+    - "onchange"
+  OnValidate:
+    - "on validate"
+    - "validate field"
+    - "onvalidate"
+
+field_aliases:
+  ContainerId:
+    - "container id"
+    - "containerid"
+    - "id"
+  ContainerName:
+    - "container name"
+    - "containername"
+    - "name"
+  CurrentStatus:
+    - "current status"
+    - "status"
+    - "state"
+  CarrierId:
+    - "carrier id"
+    - "carrierid"
+  CarrierName:
+    - "carrier name"
+    - "carriername"
+  ProductId:
+    - "product id"
+    - "productid"
+  ProductName:
+    - "product name"
+    - "productname"
+  Revision:
+    - "revision"
+    - "rev"
+    - "version"
+  SlotQty:
+    - "slot qty"
+    - "slotqty"
+    - "slots"
+    - "capacity"
+  Qty:
+    - "qty"
+    - "quantity"
+  Description:
+    - "description"
+    - "desc"
+  LocationId:
+    - "location id"
+    - "locationid"
+  LocationName:
+    - "location name"
+    - "locationname"
+
+function_aliases:
+  getvalue:
+    - "get value"
+    - "getvalue"
+  setfieldex:
+    - "set field ex"
+    - "set field"
+    - "setfieldex"
+  throw:
+    - "throw"
+    - "error"
+    - "exception"
+  call:
+    - "call"
+    - "invoke"
+  if:
+    - "if"
+    - "condition"
+  map:
+    - "map"
+    - "transform"
+  filter:
+    - "filter"
+  getcontainer:
+    - "get container"
+    - "getcontainer"
+  getcarrier:
+    - "get carrier"
+    - "getcarrier"
+
+table_aliases:
+  Container:
+    - "container table"
+    - "container"
+  ContainerTI_LotRacks:
+    - "container rack"
+    - "container_rack"
+    - "rack mapping"
+  ShopFloorData:
+    - "shop floor data"
+    - "sfdata"
+  HistoryMain:
+    - "history main"
+    - "historymain"
+    - "audit log"
+  HistoryDetail:
+    - "history detail"
+    - "historydetail"
+  EventLog:
+    - "event log"
+    - "eventlog"
+  TxnLog:
+    - "transaction log"
+    - "txnlog"
+  TI_LotRacks:
+    - "rack table"
+    - "lot racks"
+
+query_aliases:
+  GetContainersByStatus:
+    - "containers by status"
+    - "container status query"
+  GetEmployeesByRole:
+    - "employees by role"
+    - "employee role query"
+
+api_aliases:
+  TI_RackIn:
+    - "rack in"
+    - "rackin"
+    - "TI RackIn"
+  TI_RackOut:
+    - "rack out"
+    - "rackout"
+    - "TI RackOut"
+  TI_MoveIn:
+    - "move in"
+    - "movein"
+    - "TI MoveIn"
+  TI_MoveOut:
+    - "move out"
+    - "moveout"
+    - "TI MoveOut"

@@ -1,0 +1,26 @@
+name: "global_search"
+intent_types:
+  - "global_search"
+
+required_evidence:
+  - tool: "global_search"
+    min_count: 1
+    description: "Global search must be executed"
+    key_fields: ["results"]
+
+forbidden_claims:
+  - "No results found"  # unless actually empty
+
+required_sections:
+  - "search_summary"
+  - "top_results"
+  - "refinement_suggestions"
+
+uncertainty_markers:
+  - "deep_content_not_searched"
+  - "results_truncated"
+
+confidence_thresholds:
+  high: 0.9
+  medium: 0.7
+  low: 0.4

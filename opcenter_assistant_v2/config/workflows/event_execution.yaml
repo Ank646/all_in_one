@@ -1,0 +1,118 @@
+name: "event_execution"
+version: "1.0"
+description: "Trace what happens when a CDO event fires - Initialize, Validate, Execute, etc."
+intent_types:
+  - "event_execution"
+  - "troubleshooting"
+
+inputs:
+  - name: cdo_name
+    required: true
+    type: string
+  - name: event_name
+    required: true
+    type: string
+    enum: ["Initialize", "Validate", "BeforeExecute", "Execute", "AfterCommit"]
+  - name: max_depth
+    required: false
+    type: integer
+    default: 3
+  - name: include_field_events
+    required: false
+    type: boolean
+    default: false
+
+steps:
+  # Phase 1: Get event CLFs and CDO info (parallel)
+  - id: "get_event_clfs"
+    tool: "get_event_clfs"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      event_name: "{{ inputs.event_name }}"
+      include_inherited: true
+    parallel_group: "phase1"
+    cacheable: true
+
+  - id: "get_cdo_info"
+    tool: "get_cdo"
+    params:
+      name: "{{ inputs.cdo_name }}"
+      include_description: true
+    parallel_group: "phase1"
+    cacheable: true
+
+  # Phase 2: Get execution flow
+  - id: "get_execution_flow"
+    tool: "get_clf_execution_flow"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      method_name: "{{ inputs.event_name }}"
+      max_depth: "{{ inputs.max_depth }}"
+    depends_on: ["get_event_clfs"]
+    parallel_group: "phase2"
+    cacheable: true
+
+  # Phase 3: Get CLF details for each CLF in flow (dynamic fan-out)
+  - id: "get_clf_details"
+    tool: "get_clf"
+    params:
+      clf_name: "{{ item.clf_name }}"
+      include_code: true
+      include_description: true
+    depends_on: ["get_execution_flow"]
+    foreach: "steps.get_execution_flow.result.clfs"
+    parallel_group: "phase3"
+    max_parallel: 5
+    cacheable: true
+
+  # Phase 4: Validate each CLF syntax
+  - id: "validate_clfs"
+    tool: "validate_clf"
+    params:
+      clf_code: "{{ item.clf_code }}"
+    depends_on: ["get_clf_details"]
+    foreach: "steps.get_clf_details.results"
+    parallel_group: "phase4"
+    max_parallel: 5
+    cacheable: true
+
+  # Phase 5: Extract and get function definitions
+  - id: "get_functions"
+    tool: "get_functions"
+    params:
+      names: "{{ extract_function_names(steps.get_clf_details.results) }}"
+      include_description: true
+      include_parameters: true
+    depends_on: ["get_clf_details"]
+    parallel_group: "phase5"
+    cacheable: true
+
+  # Phase 6: Field events (optional)
+  - id: "get_field_events"
+    tool: "get_cdo_methods"
+    params:
+      name: "{{ inputs.cdo_name }}"
+      include_inherited: true
+      include_field_methods: true
+    depends_on: ["get_cdo_info"]
+    condition: "{{ inputs.include_field_events }}"
+    parallel_group: "phase3"
+    cacheable: true
+
+outputs:
+  - name: "event_clfs"
+    from: "get_event_clfs"
+  - name: "cdo_info"
+    from: "get_cdo_info"
+  - name: "execution_flow"
+    from: "get_execution_flow"
+  - name: "clf_details"
+    from: "get_clf_details.results"
+  - name: "validations"
+    from: "validate_clfs.results"
+  - name: "functions"
+    from: "get_functions"
+  - name: "field_events"
+    from: "get_field_events"
+
+answer_contract: "event_execution"

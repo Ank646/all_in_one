@@ -1,0 +1,63 @@
+name: "data_query"
+intent_types:
+  - "database_schema"
+  - "sql_investigation"
+  - "live_data_query"
+
+required_evidence:
+  - tool: "get_table_schema"
+    min_count: 1
+    condition: "intent in ['database_schema', 'live_data_query']"
+    description: "Table schema must be retrieved"
+    key_fields: ["columns", "indexes"]
+
+  - tool: "search_queries"
+    min_count: 1
+    condition: "intent == 'sql_investigation'"
+    description: "Named queries must be searched for SQL investigation"
+    key_fields: ["results"]
+
+  - tool: "get_query"
+    min_count: 1
+    condition: "intent == 'sql_investigation' and query_name provided"
+    description: "Query definition must be retrieved for SQL investigation"
+    key_fields: ["sql", "parameters"]
+
+  - tool: "query_advanced"
+    min_count: 1
+    condition: "intent == 'live_data_query' and query_name provided"
+    description: "Named query must be executed for live data"
+    key_fields: ["rows", "columns"]
+
+  - tool: "query_adhoc"
+    min_count: 1
+    condition: "intent == 'live_data_query'"
+    description: "Ad-hoc query must be executed for live data"
+    key_fields: ["rows", "columns"]
+
+  - tool: "query_adhoc"
+    min_count: 1
+    condition: "intent == 'live_data_query' and workflow_template == 'container_rack_query'"
+    description: "Summary ad-hoc query for container-rack mapping"
+    key_fields: ["rows", "columns"]
+
+forbidden_claims:
+  - "Table does not exist"
+  - "Query returns data without execution"
+  - "Schema inferred without retrieval"
+
+required_sections:
+  - "table_schema"
+  - "query_definition"
+  - "results_summary"
+  - "safety_notes"
+
+uncertainty_markers:
+  - "query_not_executed"
+  - "sampled_results"
+  - "where_clause_missing"
+
+confidence_thresholds:
+  high: 0.9
+  medium: 0.7
+  low: 0.4

@@ -1,0 +1,44 @@
+name: "api_investigation"
+intent_types:
+  - "api_discovery"
+  - "api_request_build"
+
+required_evidence:
+  - tool: "list_opcenter_apis"
+    min_count: 1
+    description: "API list must be retrieved"
+    key_fields: ["apis"]
+
+  - tool: "get_opcenter_api_info"
+    min_count: 1
+    condition: "intent in ['api_request_build', 'api_discovery'] and api_name provided"
+    description: "API details must be retrieved for request building or discovery"
+    key_fields: ["api_info", "scenarios", "parameters"]
+
+  - tool: "build_opcenter_api_request"
+    min_count: 1
+    condition: "intent == 'api_request_build'"
+    description: "Request preview must be built"
+    key_fields: ["request_json"]
+
+forbidden_claims:
+  - "API does not exist"
+  - "API has no parameters"
+  - "Request is valid without dry_run"
+
+required_sections:
+  - "api_identity"
+  - "scenarios"
+  - "parameters"
+  - "request_preview"
+  - "authorization_notice"
+
+uncertainty_markers:
+  - "scenario_not_confirmed"
+  - "optional_params_not_investigated"
+  - "response_format_assumed"
+
+confidence_thresholds:
+  high: 0.9
+  medium: 0.7
+  low: 0.4

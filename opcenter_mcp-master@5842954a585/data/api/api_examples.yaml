@@ -1,0 +1,1735 @@
+# Opcenter API Examples - Seed Templates
+# Generated from CDO field definitions (verified, not hallucinated)
+#
+# Field type mappings:
+# - Object (e.g., Container) → {"Container": {"Name": "value"}}
+# - Object[] (e.g., TI_Carriers) → {"TI_Carriers": [{"Name": "..."}]}
+# - String → {"FieldName": "value"}
+# - Boolean → {"FieldName": true/false}
+# - Integer/Fixed → {"FieldName": 123}
+
+# =============================================================================
+# TI_RackIn - Rack in carrier(s) to a rack location
+# Parent: ContainerTxn
+# =============================================================================
+TI_RackIn:
+  description: "Rack in carrier(s) to a rack location"
+  endpoint: "/api/TI_RackIn"
+  method: "POST"
+
+  scenarios:
+    single_carrier:
+      description: "Rack in one carrier with container"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: rack_name
+          path: "Rack.Name"
+          required: true
+          type: "string"
+          description: "Target rack name (TI_Rack)"
+        - name: carrier_name
+          path: "TI_Carriers[0].Name"
+          required: true
+          type: "string"
+          description: "Carrier to rack in"
+      example:
+        input:
+          container_name: "LOT001"
+          rack_name: "R1"
+          carrier_name: "CST001"
+        output:
+          Container:
+            Name: "LOT001"
+          Rack:
+            Name: "R1"
+          TI_Carriers:
+            - Name: "CST001"
+
+    multi_carrier:
+      description: "Rack in multiple carriers"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: rack_name
+          path: "Rack.Name"
+          required: true
+          type: "string"
+          description: "Target rack name"
+        - name: carriers
+          path: "TI_Carriers[].Name"
+          required: true
+          type: "list"
+          description: "List of carrier names"
+      example:
+        input:
+          container_name: "LOT001"
+          rack_name: "R1"
+          carriers: ["CST001", "CST002"]
+        output:
+          Container:
+            Name: "LOT001"
+          Rack:
+            Name: "R1"
+          TI_Carriers:
+            - Name: "CST001"
+            - Name: "CST002"
+
+# =============================================================================
+# TI_RackOut - Rack out carrier(s) from a rack location
+# Parent: ContainerTxn
+# =============================================================================
+TI_RackOut:
+  description: "Rack out carrier(s) from a rack location"
+  endpoint: "/api/TI_RackOut"
+  method: "POST"
+
+  scenarios:
+    single_carrier:
+      description: "Rack out one carrier"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: odata_type
+          path: "@odata.type"
+          required: true
+          type: "string"
+          description: "OData type (always #shopfloor.TI_RackOut)"
+          default: "#shopfloor.TI_RackOut"
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: carrier_name
+          path: "TI_Carriers[0].Name"
+          required: true
+          type: "string"
+          description: "Carrier to rack out"
+      example:
+        input:
+          odata_type: "#shopfloor.TI_RackOut"
+          container_name: "LOT001"
+          carrier_name: "CST001"
+        output:
+          "@odata.type": "#shopfloor.TI_RackOut"
+          Container:
+            Name: "LOT001"
+          TI_Carriers:
+            - Name: "CST001"
+
+# =============================================================================
+# Hold - Place a container on hold
+# Parent: ContainerTxn
+# =============================================================================
+Hold:
+  description: "Place a container on hold"
+  endpoint: "/api/Hold"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Hold with reason"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container name to hold"
+        - name: hold_reason_name
+          path: "HoldReason.Name"
+          required: true
+          type: "string"
+          description: "Hold reason name"
+        - name: comments
+          path: "Comments"
+          required: false
+          type: "string"
+          description: "Optional comments"
+      example:
+        input:
+          container_name: "LOT001"
+          hold_reason_name: "QUALITY_HOLD"
+          comments: "Pending quality review"
+        output:
+          Container:
+            Name: "LOT001"
+          HoldReason:
+            Name: "QUALITY_HOLD"
+          Comments: "Pending quality review"
+
+# =============================================================================
+# TI_SurveillanceStart - Start surveillance transaction
+# Parent: ContainerTxn (assumed)
+# =============================================================================
+TI_SurveillanceStart:
+  description: "Start a surveillance transaction"
+  endpoint: "/api/TI_SurveillanceStart"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic surveillance start"
+      created: "2026-04-02"
+      source: "manual"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container name"
+      example:
+        input:
+          container_name: "LOT001"
+        output:
+          Container:
+            Name: "LOT001"
+
+# =============================================================================
+# TI_SurveillanceComplete - Complete surveillance transaction
+# Parent: ContainerTxn (assumed)
+# =============================================================================
+TI_SurveillanceComplete:
+  description: "Complete a surveillance transaction"
+  endpoint: "/api/TI_SurveillanceComplete"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic surveillance complete"
+      created: "2026-04-02"
+      source: "manual"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container name"
+      example:
+        input:
+          container_name: "LOT001"
+        output:
+          Container:
+            Name: "LOT001"
+
+# =============================================================================
+# TI_StartSchedulePlan - Start a schedule plan
+# Found in LotScript.cfg
+# =============================================================================
+TI_StartSchedulePlan:
+  description: "Start a schedule plan"
+  endpoint: "/api/TI_StartSchedulePlan"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Start schedule plan with comments"
+      created: "2026-04-02"
+      source: "cfg_verified"
+      success_count: 0
+      params:
+        - name: schedule_plan_id
+          path: "SchedulePlanInstanceId"
+          required: true
+          type: "string"
+          description: "Schedule plan instance ID"
+        - name: comments
+          path: "Comments"
+          required: false
+          type: "string"
+          description: "Optional comments"
+      example:
+        input:
+          schedule_plan_id: "SP001"
+          comments: "Starting schedule plan"
+        output:
+          SchedulePlanInstanceId: "SP001"
+          Comments: "Starting schedule plan"
+
+# =============================================================================
+# LotStart - Start a new lot
+# Parent: Service CDO
+# =============================================================================
+LotStart:
+  description: "Start a new lot in the system"
+  endpoint: "/api/LotStart"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic lot start with required fields"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "ContainerName"
+          required: true
+          type: "string"
+          description: "Name for the new lot"
+        - name: product_name
+          path: "Product.Name"
+          required: true
+          type: "string"
+          description: "Product name"
+        - name: factory_name
+          path: "Factory.Name"
+          required: true
+          type: "string"
+          description: "Factory name"
+        - name: owner_name
+          path: "Owner.Name"
+          required: true
+          type: "string"
+          description: "Owner code name"
+        - name: start_reason_name
+          path: "StartReason.Name"
+          required: true
+          type: "string"
+          description: "Start reason name"
+        - name: workflow_name
+          path: "Workflow.Name"
+          required: true
+          type: "string"
+          description: "Workflow name"
+        - name: level_name
+          path: "Level.Name"
+          required: true
+          type: "string"
+          description: "Container level name"
+        - name: workflow_step_name
+          path: "WorkflowStep.Name"
+          required: true
+          type: "string"
+          description: "Workflow step name"
+      example:
+        input:
+          container_name: "LOT001"
+          product_name: "PRODUCT_A"
+          factory_name: "FAB1"
+          owner_name: "MFG"
+          start_reason_name: "PRODUCTION"
+          workflow_name: "MAIN_WF"
+          level_name: "LOT"
+          workflow_step_name: "STEP01"
+        output:
+          ContainerName: "LOT001"
+          Product:
+            Name: "PRODUCT_A"
+          Factory:
+            Name: "FAB1"
+          Owner:
+            Name: "MFG"
+          StartReason:
+            Name: "PRODUCTION"
+          Workflow:
+            Name: "MAIN_WF"
+          Level:
+            Name: "LOT"
+          WorkflowStep:
+            Name: "STEP01"
+
+    with_qty:
+      description: "Lot start with quantity"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "ContainerName"
+          required: true
+          type: "string"
+          description: "Lot name"
+        - name: product_name
+          path: "Product.Name"
+          required: true
+          type: "string"
+          description: "Product name"
+        - name: factory_name
+          path: "Factory.Name"
+          required: true
+          type: "string"
+          description: "Factory name"
+        - name: owner_name
+          path: "Owner.Name"
+          required: true
+          type: "string"
+          description: "Owner name"
+        - name: start_reason_name
+          path: "StartReason.Name"
+          required: true
+          type: "string"
+          description: "Start reason"
+        - name: workflow_name
+          path: "Workflow.Name"
+          required: true
+          type: "string"
+          description: "Workflow name"
+        - name: level_name
+          path: "Level.Name"
+          required: true
+          type: "string"
+          description: "Level name"
+        - name: workflow_step_name
+          path: "WorkflowStep.Name"
+          required: true
+          type: "string"
+          description: "Workflow step"
+        - name: qty
+          path: "Qty"
+          required: false
+          type: "number"
+          description: "Lot quantity"
+        - name: qty2
+          path: "Qty2"
+          required: false
+          type: "number"
+          description: "Secondary quantity (e.g., wafers)"
+      example:
+        input:
+          container_name: "LOT001"
+          product_name: "PRODUCT_A"
+          factory_name: "FAB1"
+          owner_name: "MFG"
+          start_reason_name: "PRODUCTION"
+          workflow_name: "MAIN_WF"
+          level_name: "LOT"
+          workflow_step_name: "STEP01"
+          qty: 100
+          qty2: 25
+        output:
+          ContainerName: "LOT001"
+          Product:
+            Name: "PRODUCT_A"
+          Factory:
+            Name: "FAB1"
+          Owner:
+            Name: "MFG"
+          StartReason:
+            Name: "PRODUCTION"
+          Workflow:
+            Name: "MAIN_WF"
+          Level:
+            Name: "LOT"
+          WorkflowStep:
+            Name: "STEP01"
+          Qty: 100
+          Qty2: 25
+
+# =============================================================================
+# WIPData - Collect WIP data during processing
+# Parent: LotTxn
+# NOTE: ServiceName must be: TrackInLot, TrackOutLot, CompleteInsertion, or LotMoveOut
+# NOTE: ProcessType is required
+# =============================================================================
+WIPData:
+  description: "Collect WIP (Work In Progress) data before WIP transactions"
+  endpoint: "/api/WIPData"
+  method: "POST"
+
+  scenarios:
+    track_in_data:
+      description: "Collect WIP data required before Track In"
+      created: "2026-04-05"
+      source: "verified"
+      success_count: 1
+      params:
+        - name: selection_id
+          path: "SelectionId"
+          required: true
+          type: "string"
+          description: "Selection ID (usually same as container name)"
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: service_name
+          path: "ServiceName"
+          required: true
+          type: "string"
+          description: "Service name (TrackInLot, TrackOutLot, CompleteInsertion, LotMoveOut)"
+        - name: process_type_name
+          path: "ProcessType.Name"
+          required: true
+          type: "string"
+          description: "Process type name (e.g., NORMAL)"
+        - name: wip_data_name
+          path: "Details[0].WIPDataName.Name"
+          required: true
+          type: "string"
+          description: "WIP Data definition name (e.g., DATA02)"
+        - name: wip_data_value
+          path: "Details[0].WIPDataValue"
+          required: true
+          type: "string"
+          description: "WIP Data value"
+      example:
+        input:
+          selection_id: "LOT001"
+          container_name: "LOT001"
+          service_name: "TrackInLot"
+          process_type_name: "NORMAL"
+          wip_data_name: "DATA02"
+          wip_data_value: "1"
+        output:
+          SelectionId: "LOT001"
+          Container:
+            Name: "LOT001"
+          ServiceName: "TrackInLot"
+          ProcessType:
+            Name: "NORMAL"
+          Details:
+            - WIPDataName:
+                Name: "DATA02"
+              WIPDataValue: "1"
+
+    track_out_data:
+      description: "Collect WIP data required before Track Out"
+      created: "2026-04-05"
+      source: "verified"
+      success_count: 0
+      params:
+        - name: selection_id
+          path: "SelectionId"
+          required: true
+          type: "string"
+          description: "Selection ID"
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: service_name
+          path: "ServiceName"
+          required: true
+          type: "string"
+          description: "Service name (TrackOutLot)"
+        - name: process_type_name
+          path: "ProcessType.Name"
+          required: true
+          type: "string"
+          description: "Process type name"
+        - name: wip_data_name
+          path: "Details[0].WIPDataName.Name"
+          required: true
+          type: "string"
+          description: "WIP Data definition name"
+        - name: wip_data_value
+          path: "Details[0].WIPDataValue"
+          required: true
+          type: "string"
+          description: "WIP Data value"
+      example:
+        input:
+          selection_id: "LOT001"
+          container_name: "LOT001"
+          service_name: "TrackOutLot"
+          process_type_name: "NORMAL"
+          wip_data_name: "WAFER_COUNT"
+          wip_data_value: "25"
+        output:
+          SelectionId: "LOT001"
+          Container:
+            Name: "LOT001"
+          ServiceName: "TrackOutLot"
+          ProcessType:
+            Name: "NORMAL"
+          Details:
+            - WIPDataName:
+                Name: "WAFER_COUNT"
+              WIPDataValue: "25"
+
+    multiple_data_points:
+      description: "Collect multiple WIP data points in one transaction"
+      created: "2026-04-05"
+      source: "cfg_verified"
+      success_count: 0
+      params:
+        - name: selection_id
+          path: "SelectionId"
+          required: true
+          type: "string"
+          description: "Selection ID"
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: service_name
+          path: "ServiceName"
+          required: true
+          type: "string"
+          description: "Service name"
+        - name: process_type_name
+          path: "ProcessType.Name"
+          required: true
+          type: "string"
+          description: "Process type name"
+      example:
+        input:
+          selection_id: "LOT001"
+          container_name: "LOT001"
+          service_name: "TrackInLot"
+          process_type_name: "NORMAL"
+        output:
+          SelectionId: "LOT001"
+          Container:
+            Name: "LOT001"
+          ServiceName: "TrackInLot"
+          ProcessType:
+            Name: "NORMAL"
+          Details:
+            - WIPDataName:
+                Name: "DATA01"
+              WIPDataValue: "100"
+            - WIPDataName:
+                Name: "DATA02"
+              WIPDataValue: "50"
+
+# =============================================================================
+# LotCarriersSetup - Setup carriers for a lot
+# Parent: ContainerTxn
+# =============================================================================
+LotCarriersSetup:
+  description: "Setup or modify carriers for a lot"
+  endpoint: "/api/LotCarriersSetup"
+  method: "POST"
+
+  scenarios:
+    single_carrier:
+      description: "Assign single carrier to lot"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: carrier_name
+          path: "Carrier.Name"
+          required: true
+          type: "string"
+          description: "Carrier name to assign"
+      example:
+        input:
+          container_name: "LOT001"
+          carrier_name: "CST001"
+        output:
+          Container:
+            Name: "LOT001"
+          Carrier:
+            Name: "CST001"
+
+    with_parent_carrier:
+      description: "Assign carrier with parent carrier"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container name"
+        - name: carrier_name
+          path: "Carrier.Name"
+          required: true
+          type: "string"
+          description: "Carrier name"
+        - name: parent_carrier_name
+          path: "TI_ParentCarrier.Name"
+          required: false
+          type: "string"
+          description: "Parent carrier name"
+      example:
+        input:
+          container_name: "LOT001"
+          carrier_name: "CST001"
+          parent_carrier_name: "FOUP001"
+        output:
+          Container:
+            Name: "LOT001"
+          Carrier:
+            Name: "CST001"
+          TI_ParentCarrier:
+            Name: "FOUP001"
+
+# =============================================================================
+# Release - Release a container from hold
+# Parent: ContainerTxn
+# =============================================================================
+Release:
+  description: "Release a container from hold"
+  endpoint: "/api/Release"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Release lot from hold"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container name to release"
+        - name: release_reason_name
+          path: "ReleaseReason.Name"
+          required: false
+          type: "string"
+          description: "Release reason name"
+        - name: comments
+          path: "Comments"
+          required: false
+          type: "string"
+          description: "Optional comments"
+      example:
+        input:
+          container_name: "LOT001"
+          release_reason_name: "APPROVED"
+          comments: "Quality review passed"
+        output:
+          Container:
+            Name: "LOT001"
+          ReleaseReason:
+            Name: "APPROVED"
+          Comments: "Quality review passed"
+
+# =============================================================================
+# SplitLot - Split a lot into multiple lots
+# Parent: ContainerTxn
+# =============================================================================
+SplitLot:
+  description: "Split a lot into multiple lots"
+  endpoint: "/api/SplitLot"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic lot split with new lot name and qty"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Source container name"
+        - name: new_container_name
+          path: "NewContainerName"
+          required: true
+          type: "string"
+          description: "Name for the new split lot"
+        - name: split_qty
+          path: "SplitQty"
+          required: true
+          type: "number"
+          description: "Quantity to split out"
+      example:
+        input:
+          container_name: "LOT001"
+          new_container_name: "LOT001-S1"
+          split_qty: 25
+        output:
+          Container:
+            Name: "LOT001"
+          NewContainerName: "LOT001-S1"
+          SplitQty: 25
+
+# =============================================================================
+# CombineLots - Combine multiple lots into one
+# Parent: ContainerTxn
+# =============================================================================
+CombineLots:
+  description: "Combine multiple lots into a single lot"
+  endpoint: "/api/CombineLots"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Combine lots into target lot"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Target container name"
+        - name: source_containers
+          path: "SourceContainers[].Name"
+          required: true
+          type: "list"
+          description: "List of source container names to combine"
+      example:
+        input:
+          container_name: "LOT001"
+          source_containers: ["LOT002", "LOT003"]
+        output:
+          Container:
+            Name: "LOT001"
+          SourceContainers:
+            - Name: "LOT002"
+            - Name: "LOT003"
+
+# =============================================================================
+# TerminateLot - Terminate a lot
+# Parent: ContainerTxn
+# =============================================================================
+TerminateLot:
+  description: "Terminate a lot (close/complete)"
+  endpoint: "/api/TerminateLot"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic lot termination"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container name to terminate"
+        - name: terminate_reason_name
+          path: "TerminateReason.Name"
+          required: false
+          type: "string"
+          description: "Termination reason name"
+        - name: comments
+          path: "Comments"
+          required: false
+          type: "string"
+          description: "Optional comments"
+      example:
+        input:
+          container_name: "LOT001"
+          terminate_reason_name: "COMPLETED"
+          comments: "Lot processing completed"
+        output:
+          Container:
+            Name: "LOT001"
+          TerminateReason:
+            Name: "COMPLETED"
+          Comments: "Lot processing completed"
+
+# =============================================================================
+# TI_LotWaferRingsSetup - Setup wafer rings for a lot
+# Parent: LotTxn
+# =============================================================================
+TI_LotWaferRingsSetup:
+  description: "Setup wafer rings for a lot"
+  endpoint: "/api/TI_LotWaferRingsSetup"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic wafer rings setup with carrier"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: carrier_name
+          path: "Carrier.Name"
+          required: false
+          type: "string"
+          description: "Carrier name"
+        - name: wafer_scribe_number
+          path: "WaferScribeNumber"
+          required: false
+          type: "string"
+          description: "Wafer scribe number"
+        - name: auto_create_wafer_rings
+          path: "AutoCreateWaferRings"
+          required: false
+          type: "boolean"
+          description: "Auto-create wafer rings flag"
+      example:
+        input:
+          container_name: "LOT001"
+          carrier_name: "CST001"
+          auto_create_wafer_rings: true
+        output:
+          Container:
+            Name: "LOT001"
+          Carrier:
+            Name: "CST001"
+          AutoCreateWaferRings: true
+
+    disassociate_all:
+      description: "Disassociate all wafer rings"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container name"
+        - name: disassociate_all
+          path: "DisassociateAll"
+          required: true
+          type: "boolean"
+          description: "Disassociate all wafer rings"
+      example:
+        input:
+          container_name: "LOT001"
+          disassociate_all: true
+        output:
+          Container:
+            Name: "LOT001"
+          DisassociateAll: true
+
+# =============================================================================
+# LotModifyWafers - Modify wafers in a lot
+# Parent: LotTxn
+# =============================================================================
+LotModifyWafers:
+  description: "Modify wafers in a lot (add, remove, update)"
+  endpoint: "/api/LotModifyWafers"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic wafer modification"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: qty
+          path: "Qty"
+          required: false
+          type: "number"
+          description: "Lot quantity"
+        - name: qty2
+          path: "Qty2"
+          required: false
+          type: "number"
+          description: "Secondary quantity (wafers)"
+        - name: auto_set_qty
+          path: "AutoSetQty"
+          required: false
+          type: "boolean"
+          description: "Auto-set primary quantity"
+        - name: auto_set_qty2
+          path: "AutoSetQty2"
+          required: false
+          type: "boolean"
+          description: "Auto-set secondary quantity"
+      example:
+        input:
+          container_name: "LOT001"
+          qty: 100
+          qty2: 25
+          auto_set_qty: true
+        output:
+          Container:
+            Name: "LOT001"
+          Qty: 100
+          Qty2: 25
+          AutoSetQty: true
+
+    with_scribe:
+      description: "Modify wafers with scribe generation"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container name"
+        - name: gen_wafer_scribe
+          path: "TI_GenWfrScribe"
+          required: false
+          type: "boolean"
+          description: "Generate wafer scribe numbers"
+        - name: bypass_scribe_validation
+          path: "TI_BypassScribeValidation"
+          required: false
+          type: "boolean"
+          description: "Bypass scribe validation"
+        - name: update_only
+          path: "UpdateOnly"
+          required: false
+          type: "boolean"
+          description: "Update only existing wafers"
+      example:
+        input:
+          container_name: "LOT001"
+          gen_wafer_scribe: true
+          bypass_scribe_validation: false
+        output:
+          Container:
+            Name: "LOT001"
+          TI_GenWfrScribe: true
+          TI_BypassScribeValidation: false
+
+# =============================================================================
+# EquipmentMaterialsSetup - Setup materials on equipment
+# Parent: ResourceTxn
+# =============================================================================
+EquipmentMaterialsSetup:
+  description: "Setup or manage materials on equipment"
+  endpoint: "/api/EquipmentMaterialsSetup"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic equipment materials setup"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: resource_name
+          path: "Resource.Name"
+          required: true
+          type: "string"
+          description: "Equipment/Resource name"
+        - name: material_lot_name
+          path: "MaterialLotName"
+          required: false
+          type: "string"
+          description: "Material lot name to setup"
+      example:
+        input:
+          resource_name: "EQUIP01"
+          material_lot_name: "MAT001"
+        output:
+          Resource:
+            Name: "EQUIP01"
+          MaterialLotName: "MAT001"
+
+    with_auto_return:
+      description: "Setup with auto return material"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: resource_name
+          path: "Resource.Name"
+          required: true
+          type: "string"
+          description: "Equipment name"
+        - name: material_lot_name
+          path: "MaterialLotName"
+          required: false
+          type: "string"
+          description: "Material lot name"
+        - name: auto_return_material
+          path: "AutoReturnMaterial"
+          required: false
+          type: "boolean"
+          description: "Auto return material when done"
+        - name: auto_combine_inventory
+          path: "AutoCombineInventory"
+          required: false
+          type: "boolean"
+          description: "Auto combine inventory"
+      example:
+        input:
+          resource_name: "EQUIP01"
+          material_lot_name: "MAT001"
+          auto_return_material: true
+          auto_combine_inventory: false
+        output:
+          Resource:
+            Name: "EQUIP01"
+          MaterialLotName: "MAT001"
+          AutoReturnMaterial: true
+          AutoCombineInventory: false
+
+# =============================================================================
+# LotBinsInProcess - Record bins during lot processing
+# Parent: LotTxn
+# =============================================================================
+LotBinsInProcess:
+  description: "Record bin data during lot processing"
+  endpoint: "/api/LotBinsInProcess"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic bins in process recording"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: process_type_status
+          path: "ProcessTypeStatus"
+          required: false
+          type: "string"
+          description: "Process type status"
+        - name: wip_flag
+          path: "WIPFlag"
+          required: false
+          type: "number"
+          description: "WIP flag value"
+      example:
+        input:
+          container_name: "LOT001"
+          process_type_status: "ACTIVE"
+          wip_flag: 1
+        output:
+          Container:
+            Name: "LOT001"
+          ProcessTypeStatus: "ACTIVE"
+          WIPFlag: 1
+
+    with_qty:
+      description: "Bins with quantity tracking"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container name"
+        - name: unprocessed_qty
+          path: "TI_UnprocessedQty"
+          required: false
+          type: "number"
+          description: "Unprocessed quantity"
+        - name: unit_loss_qty
+          path: "TI_UnitLossQty"
+          required: false
+          type: "number"
+          description: "Unit loss quantity"
+        - name: max_bins_qty
+          path: "MaxBinsQty"
+          required: false
+          type: "number"
+          description: "Maximum bins quantity"
+      example:
+        input:
+          container_name: "LOT001"
+          unprocessed_qty: 50
+          unit_loss_qty: 2
+          max_bins_qty: 100
+        output:
+          Container:
+            Name: "LOT001"
+          TI_UnprocessedQty: 50
+          TI_UnitLossQty: 2
+          MaxBinsQty: 100
+
+# =============================================================================
+# CarrierSetup - Setup carrier properties
+# Parent: ResourceTxn
+# =============================================================================
+CarrierSetup:
+  description: "Setup carrier properties and assignments"
+  endpoint: "/api/CarrierSetup"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic carrier setup"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: resource_name
+          path: "Resource.Name"
+          required: true
+          type: "string"
+          description: "Carrier name to setup"
+        - name: update_carriers
+          path: "UpdateCarriers"
+          required: false
+          type: "boolean"
+          description: "Update carriers flag"
+      example:
+        input:
+          resource_name: "CST001"
+          update_carriers: true
+        output:
+          Resource:
+            Name: "CST001"
+          UpdateCarriers: true
+
+    with_parent:
+      description: "Setup carrier with parent carrier"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: resource_name
+          path: "Resource.Name"
+          required: true
+          type: "string"
+          description: "Carrier name"
+        - name: parent_resource_name
+          path: "ParentResource.Name"
+          required: false
+          type: "string"
+          description: "Parent carrier name"
+        - name: resource_group_name
+          path: "ResourceGroup.Name"
+          required: false
+          type: "string"
+          description: "Carrier group name"
+      example:
+        input:
+          resource_name: "CST001"
+          parent_resource_name: "FOUP001"
+          resource_group_name: "CARRIER_GRP"
+        output:
+          Resource:
+            Name: "CST001"
+          ParentResource:
+            Name: "FOUP001"
+          ResourceGroup:
+            Name: "CARRIER_GRP"
+
+# =============================================================================
+# TI_SchedulePlanMaint - Create/maintain schedule plans
+# Parent: Maint service
+# =============================================================================
+TI_SchedulePlanMaint:
+  description: "Create or maintain schedule plans"
+  endpoint: "/api/TI_SchedulePlanMaint"
+  method: "POST"
+
+  scenarios:
+    create:
+      description: "Create new schedule plan"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: name
+          path: "ObjectChanges.Name"
+          required: true
+          type: "string"
+          description: "Schedule plan name"
+        - name: factory_name
+          path: "ObjectChanges.Factory.Name"
+          required: true
+          type: "string"
+          description: "Factory name"
+        - name: product_name
+          path: "ObjectChanges.ScheduleProduct.Name"
+          required: true
+          type: "string"
+          description: "Product to schedule"
+        - name: workflow_name
+          path: "ObjectChanges.ScheduleWorkflow.Name"
+          required: false
+          type: "string"
+          description: "Workflow for schedule"
+        - name: commit_qty
+          path: "ObjectChanges.CommitQty"
+          required: false
+          type: "number"
+          description: "Committed quantity"
+      example:
+        input:
+          name: "SP001"
+          factory_name: "FAB1"
+          product_name: "PRODUCT_A"
+          workflow_name: "MAIN_WF"
+          commit_qty: 100
+        output:
+          ObjectChanges:
+            Name: "SP001"
+            Factory:
+              Name: "FAB1"
+            ScheduleProduct:
+              Name: "PRODUCT_A"
+            ScheduleWorkflow:
+              Name: "MAIN_WF"
+            CommitQty: 100
+
+    with_dates:
+      description: "Create schedule plan with dates"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: name
+          path: "ObjectChanges.Name"
+          required: true
+          type: "string"
+          description: "Schedule plan name"
+        - name: factory_name
+          path: "ObjectChanges.Factory.Name"
+          required: true
+          type: "string"
+          description: "Factory name"
+        - name: product_name
+          path: "ObjectChanges.ScheduleProduct.Name"
+          required: true
+          type: "string"
+          description: "Product name"
+        - name: expected_start_date
+          path: "ObjectChanges.ExpectedStartDate"
+          required: false
+          type: "string"
+          description: "Expected start date (ISO format)"
+        - name: expected_end_date
+          path: "ObjectChanges.ExpectedEndDate"
+          required: false
+          type: "string"
+          description: "Expected end date (ISO format)"
+        - name: plan_expiry_date
+          path: "ObjectChanges.PlanExpiryDate"
+          required: false
+          type: "string"
+          description: "Plan expiry date"
+      example:
+        input:
+          name: "SP001"
+          factory_name: "FAB1"
+          product_name: "PRODUCT_A"
+          expected_start_date: "2026-04-01T08:00:00Z"
+          expected_end_date: "2026-04-15T17:00:00Z"
+        output:
+          ObjectChanges:
+            Name: "SP001"
+            Factory:
+              Name: "FAB1"
+            ScheduleProduct:
+              Name: "PRODUCT_A"
+            ExpectedStartDate: "2026-04-01T08:00:00Z"
+            ExpectedEndDate: "2026-04-15T17:00:00Z"
+
+# =============================================================================
+# TI_AutoGenerateNumbers - Auto-generate lot/container numbers
+# Parent: Service
+# =============================================================================
+TI_AutoGenerateNumbers:
+  description: "Auto-generate numbers using numbering rules"
+  endpoint: "/api/TI_AutoGenerateNumbers"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Generate numbers using numbering rule"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: numbering_rule_name
+          path: "NumberingRule.Name"
+          required: true
+          type: "string"
+          description: "Numbering rule name"
+        - name: number_count
+          path: "NumberCount"
+          required: true
+          type: "number"
+          description: "How many numbers to generate"
+      example:
+        input:
+          numbering_rule_name: "LOT_NUMBERING"
+          number_count: 5
+        output:
+          NumberingRule:
+            Name: "LOT_NUMBERING"
+          NumberCount: 5
+
+# =============================================================================
+# CarrierValidationSetup - Configure carrier validation settings
+# Parent: SetupBase
+# =============================================================================
+CarrierValidationSetup:
+  description: "Configure carrier validation settings for a spec"
+  endpoint: "/api/CarrierValidationSetup"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic carrier validation setup"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: name
+          path: "Name"
+          required: true
+          type: "string"
+          description: "Validation setup name"
+        - name: spec_name
+          path: "Spec.Name"
+          required: true
+          type: "string"
+          description: "Spec to associate with"
+        - name: is_validate_all
+          path: "IsValidateAll"
+          required: false
+          type: "boolean"
+          description: "Validate all carriers"
+        - name: min_carriers_to_validate
+          path: "MinCarriersToValidate"
+          required: false
+          type: "number"
+          description: "Minimum carriers to validate"
+      example:
+        input:
+          name: "CV_SETUP_01"
+          spec_name: "MAIN_SPEC"
+          is_validate_all: false
+          min_carriers_to_validate: 2
+        output:
+          Name: "CV_SETUP_01"
+          Spec:
+            Name: "MAIN_SPEC"
+          IsValidateAll: false
+          MinCarriersToValidate: 2
+
+    with_wafer_validation:
+      description: "Setup with wafer ring validation"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: name
+          path: "Name"
+          required: true
+          type: "string"
+          description: "Validation setup name"
+        - name: spec_name
+          path: "Spec.Name"
+          required: true
+          type: "string"
+          description: "Spec name"
+        - name: is_carrier_validate_required
+          path: "TI_IsCarrierValidateRequired"
+          required: false
+          type: "boolean"
+          description: "Is carrier validation required"
+        - name: is_wr_validate_required
+          path: "TI_IsWRValidateRequired"
+          required: false
+          type: "boolean"
+          description: "Is wafer ring validation required"
+        - name: min_wafer_rings_to_validate
+          path: "TI_MinWaferRingsToValidate"
+          required: false
+          type: "number"
+          description: "Minimum wafer rings to validate"
+      example:
+        input:
+          name: "CV_SETUP_01"
+          spec_name: "MAIN_SPEC"
+          is_carrier_validate_required: true
+          is_wr_validate_required: true
+          min_wafer_rings_to_validate: 3
+        output:
+          Name: "CV_SETUP_01"
+          Spec:
+            Name: "MAIN_SPEC"
+          TI_IsCarrierValidateRequired: true
+          TI_IsWRValidateRequired: true
+          TI_MinWaferRingsToValidate: 3
+
+# =============================================================================
+# WIPMain - Main interface for Track In, Track Out, Move Out
+# Parent: WIPTrackingTxn
+# Description: Main WIP transaction service. WIPFlag determines operation type.
+# NOTE: Uses Containers[] list field, not Container.Name (from LotScript.cfg)
+# =============================================================================
+WIPMain:
+  description: "Main interface for Lot Track In, Track Out and Move Out"
+  endpoint: "/api/WIPMain"
+  method: "POST"
+
+  scenarios:
+    track_in:
+      description: "Track in lot to equipment (WIPFlag=1)"
+      created: "2026-04-02"
+      source: "cfg_verified"
+      success_count: 0
+      params:
+        - name: selection_id
+          path: "SelectionId"
+          required: true
+          type: "string"
+          description: "Selection ID (usually same as container name)"
+        - name: containers
+          path: "Containers[].Name"
+          required: true
+          type: "list"
+          description: "List of container/lot names to track in"
+        - name: equipment_name
+          path: "Equipment.Name"
+          required: true
+          type: "string"
+          description: "Equipment name"
+        - name: wip_flag
+          path: "WIPFlag"
+          required: true
+          type: "number"
+          description: "WIP operation flag (1=Track In)"
+        - name: track_in_qty
+          path: "TrackInQty"
+          required: false
+          type: "number"
+          description: "Track in quantity"
+      example:
+        input:
+          selection_id: "LOT001"
+          containers: ["LOT001"]
+          equipment_name: "EQUIP01"
+          wip_flag: 1
+          track_in_qty: 100
+        output:
+          SelectionId: "LOT001"
+          Containers:
+            - Name: "LOT001"
+          Equipment:
+            Name: "EQUIP01"
+          WIPFlag: 1
+          TrackInQty: 100
+
+    track_out:
+      description: "Track out lot from equipment (WIPFlag=2)"
+      created: "2026-04-02"
+      source: "cfg_verified"
+      success_count: 0
+      params:
+        - name: selection_id
+          path: "SelectionId"
+          required: true
+          type: "string"
+          description: "Selection ID"
+        - name: containers
+          path: "Containers[].Name"
+          required: true
+          type: "list"
+          description: "List of container/lot names"
+        - name: equipment_name
+          path: "Equipment.Name"
+          required: true
+          type: "string"
+          description: "Equipment name"
+        - name: wip_flag
+          path: "WIPFlag"
+          required: true
+          type: "number"
+          description: "WIP operation flag (2=Track Out)"
+        - name: process_type_name
+          path: "ProcessType.Name"
+          required: true
+          type: "string"
+          description: "Process type name (e.g., NORMAL)"
+          default: "NORMAL"
+        - name: track_out_qty
+          path: "TrackOutQty"
+          required: false
+          type: "number"
+          description: "Track out quantity"
+        - name: remain_in_equipment
+          path: "RemainInEquipment"
+          required: false
+          type: "boolean"
+          description: "Keep lot in equipment after partial track out"
+      example:
+        input:
+          selection_id: "LOT001"
+          containers: ["LOT001"]
+          equipment_name: "EQUIP01"
+          wip_flag: 2
+          process_type_name: "NORMAL"
+        output:
+          SelectionId: "LOT001"
+          Containers:
+            - Name: "LOT001"
+          Equipment:
+            Name: "EQUIP01"
+          WIPFlag: 2
+          ProcessType:
+            Name: "NORMAL"
+
+    move_out:
+      description: "Move out lot to next step (WIPFlag=4)"
+      created: "2026-04-02"
+      source: "verified"
+      success_count: 1
+      params:
+        - name: selection_id
+          path: "SelectionId"
+          required: true
+          type: "string"
+          description: "Selection ID"
+        - name: containers
+          path: "Containers[].Name"
+          required: true
+          type: "list"
+          description: "List of container/lot names"
+        - name: wip_flag
+          path: "WIPFlag"
+          required: true
+          type: "number"
+          description: "WIP operation flag (4=Move Out)"
+        - name: move_out_qty
+          path: "MoveOutQty"
+          required: false
+          type: "number"
+          description: "Move out quantity"
+        - name: next_step_name
+          path: "NextStep.Name"
+          required: false
+          type: "string"
+          description: "Next step name (optional, uses default if not specified)"
+      example:
+        input:
+          selection_id: "LOT001"
+          containers: ["LOT001"]
+          wip_flag: 4
+        output:
+          SelectionId: "LOT001"
+          Containers:
+            - Name: "LOT001"
+          WIPFlag: 4
+
+# NOTE: WIPFlag 3, 5, 6 are not supported in this system
+# Supported WIPFlags: 1=Track In, 2=Track Out, 4=Move Out
+
+# =============================================================================
+# ValidateCarrier - Validate carrier(s) before WIP operations
+# Parent: LotTxn
+# =============================================================================
+ValidateCarrier:
+  description: "Validate carrier(s) for a lot"
+  endpoint: "/api/ValidateCarrier"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic carrier validation"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+        - name: spec_name
+          path: "Spec.Name"
+          required: false
+          type: "string"
+          description: "Spec name for validation rules"
+        - name: wip_main_txn
+          path: "WIPMainTxn"
+          required: false
+          type: "string"
+          description: "WIP transaction type"
+      example:
+        input:
+          container_name: "LOT001"
+          spec_name: "MAIN_SPEC"
+        output:
+          Container:
+            Name: "LOT001"
+          Spec:
+            Name: "MAIN_SPEC"
+
+    with_carriers:
+      description: "Validate specific carriers"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container name"
+        - name: carriers_to_validate
+          path: "CarriersToValidate[].Name"
+          required: true
+          type: "list"
+          description: "List of carrier names to validate"
+        - name: wafer_rings_to_validate
+          path: "TI_WaferRingsToValidate[].Name"
+          required: false
+          type: "list"
+          description: "List of wafer ring names to validate"
+      example:
+        input:
+          container_name: "LOT001"
+          carriers_to_validate: ["CST001", "CST002"]
+        output:
+          Container:
+            Name: "LOT001"
+          CarriersToValidate:
+            - Name: "CST001"
+            - Name: "CST002"
+
+# =============================================================================
+# AssemblyMotherLotSchePrep - Prepare assembly mother lot schedule
+# Parent: LotScheduleBase
+# =============================================================================
+AssemblyMotherLotSchePrep:
+  description: "Prepare assembly mother lot schedule"
+  endpoint: "/api/AssemblyMotherLotSchePrep"
+  method: "POST"
+
+  scenarios:
+    basic:
+      description: "Basic schedule prep"
+      created: "2026-04-02"
+      source: "cdo_verified"
+      success_count: 0
+      params:
+        - name: container_name
+          path: "Container.Name"
+          required: true
+          type: "string"
+          description: "Container/Lot name"
+      example:
+        input:
+          container_name: "LOT001"
+        output:
+          Container:
+            Name: "LOT001"

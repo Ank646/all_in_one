@@ -1,0 +1,300 @@
+TI_RackIn:
+  description: Auto-learned from successful call
+  endpoint: /api/TI_RackIn
+  method: POST
+  scenarios:
+    scenario_1:
+      description: 'Learned scenario with params: [''selection_id'', ''rack_name'',
+        ''carrier_name'']'
+      created: '2026-04-02T14:28:17.723734'
+      source: learned
+      success_count: 1
+      last_success: '2026-04-02T14:28:17.723762'
+      params:
+      - name: selection_id
+        path: SelectionId
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: rack_name
+        path: Rack.Name
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: carrier_name
+        path: SelectionId
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      example:
+        input:
+          selection_id: CST002
+          rack_name: R1
+          carrier_name: CST002
+        output:
+          SelectionId: CST002
+          Rack:
+            Name: R1
+          TI_Carriers:
+          - Name: CST002
+TI_RackOut:
+  description: Auto-learned from successful call
+  endpoint: /api/TI_RackOut
+  method: POST
+  scenarios:
+    scenario_1:
+      description: Learned from raw JSON
+      created: '2026-04-02T14:30:42.892963'
+      source: learned
+      success_count: 1
+      last_success: '2026-04-02T14:30:42.892970'
+      params:
+      - name: type
+        path: '@odata.type'
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: selection_id
+        path: SelectionId
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: name
+        path: Container.Name
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      example:
+        input:
+          selection_id: CST002
+          name: 24042024LOT1
+        output:
+          '@odata.type': '#shopfloor.TI_RackOut'
+          SelectionId: CST002
+          TI_Carriers:
+          - Name: CST002
+          Container:
+            Name: 24042024LOT1
+WIPMain:
+  description: Auto-learned from successful call
+  endpoint: /api/WIPMain
+  method: POST
+  scenarios:
+    scenario_1:
+      description: 'Learned scenario with params: [''selection_id'', ''containers'',
+        ''equipment_name'', ''wip_flag'', ''track_in_qty'']'
+      created: '2026-04-02T18:28:26.284879'
+      source: learned
+      success_count: 1
+      last_success: '2026-04-02T18:28:26.284909'
+      params:
+      - name: selection_id
+        path: SelectionId
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: containers
+        path: Containers[0].Name
+        required: true
+        type: list
+        description: Auto-detected from successful call
+      - name: equipment_name
+        path: Equipment.Name
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: wip_flag
+        path: WIPFlag
+        required: true
+        type: integer
+        description: Auto-detected from successful call
+      - name: track_in_qty
+        path: WIPFlag
+        required: true
+        type: integer
+        description: Auto-detected from successful call
+      example:
+        input:
+          selection_id: AMLOT_01
+          containers:
+          - AMLOT_01
+          equipment_name: MNT001
+          wip_flag: 1
+          track_in_qty: 1
+        output:
+          SelectionId: AMLOT_01
+          Containers:
+          - Name: AMLOT_01
+          Equipment:
+            Name: MNT001
+          WIPFlag: 1
+          TrackInQty: 1
+    scenario_2:
+      description: Learned from raw JSON
+      created: '2026-04-05T15:34:02.287581'
+      source: learned
+      success_count: 3
+      last_success: '2026-04-05T15:47:15.369237'
+      params:
+      - name: selection_id
+        path: SelectionId
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: name
+        path: ProcessType.Name
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: w_i_p_flag
+        path: WIPFlag
+        required: true
+        type: integer
+        description: Auto-detected from successful call
+      example:
+        input:
+          selection_id: AMLOT_01
+          name: NORMAL
+          w_i_p_flag: 2
+        output:
+          SelectionId: AMLOT_01
+          Containers:
+          - Name: AMLOT_01
+          Equipment:
+            Name: MNT001
+          WIPFlag: 2
+          ProcessType:
+            Name: NORMAL
+    scenario_3:
+      description: Learned from raw JSON
+      created: '2026-04-05T15:35:44.047572'
+      source: learned
+      success_count: 2
+      last_success: '2026-04-05T15:49:19.642617'
+      params:
+      - name: selection_id
+        path: SelectionId
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: name
+        path: Equipment.Name
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: w_i_p_flag
+        path: WIPFlag
+        required: true
+        type: integer
+        description: Auto-detected from successful call
+      - name: track_in_qty
+        path: TrackInQty
+        required: true
+        type: integer
+        description: Auto-detected from successful call
+      example:
+        input:
+          selection_id: AMLOT_01
+          name: MNT001
+          w_i_p_flag: 1
+          track_in_qty: 10000
+        output:
+          SelectionId: AMLOT_01
+          Containers:
+          - Name: AMLOT_01
+          Equipment:
+            Name: MNT001
+          WIPFlag: 1
+          TrackInQty: 10000
+    scenario_4:
+      description: Learned from raw JSON
+      created: '2026-04-05T15:36:12.977953'
+      source: learned
+      success_count: 1
+      last_success: '2026-04-05T15:36:12.977961'
+      params:
+      - name: selection_id
+        path: SelectionId
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: name
+        path: ProcessType.Name
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: w_i_p_flag
+        path: WIPFlag
+        required: true
+        type: integer
+        description: Auto-detected from successful call
+      - name: track_out_qty
+        path: TrackOutQty
+        required: true
+        type: integer
+        description: Auto-detected from successful call
+      example:
+        input:
+          selection_id: AMLOT_01
+          name: NORMAL
+          w_i_p_flag: 2
+          track_out_qty: 10000
+        output:
+          SelectionId: AMLOT_01
+          Containers:
+          - Name: AMLOT_01
+          Equipment:
+            Name: MNT001
+          WIPFlag: 2
+          TrackOutQty: 10000
+          ProcessType:
+            Name: NORMAL
+WIPData:
+  description: Auto-learned from successful call
+  endpoint: /api/WIPData
+  method: POST
+  scenarios:
+    scenario_1:
+      description: Learned from raw JSON
+      created: '2026-04-05T15:49:12.398822'
+      source: learned
+      success_count: 1
+      last_success: '2026-04-05T15:49:12.398830'
+      params:
+      - name: selection_id
+        path: SelectionId
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: name
+        path: Details[0].WIPDataName.Name
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: service_name
+        path: ServiceName
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      - name: w_i_p_data_value
+        path: Details[0].WIPDataValue
+        required: true
+        type: string
+        description: Auto-detected from successful call
+      example:
+        input:
+          selection_id: AMLOT_01
+          name: DATA02
+          service_name: TrackInLot
+          w_i_p_data_value: '1'
+        output:
+          SelectionId: AMLOT_01
+          Container:
+            Name: AMLOT_01
+          ServiceName: TrackInLot
+          ProcessType:
+            Name: NORMAL
+          Details:
+          - WIPDataName:
+              Name: DATA02
+            WIPDataValue: '1'

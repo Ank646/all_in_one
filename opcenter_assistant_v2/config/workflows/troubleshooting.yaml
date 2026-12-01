@@ -1,0 +1,104 @@
+name: "troubleshooting"
+version: "1.0"
+description: "Troubleshoot failures - trace execution, check data state, validate logic"
+intent_types:
+  - "troubleshooting"
+
+inputs:
+  - name: cdo_name
+    required: true
+    type: string
+  - name: event_name
+    required: false
+    type: string
+    default: "Execute"
+  - name: error_message
+    required: false
+    type: string
+  - name: max_depth
+    required: false
+    type: integer
+    default: 4
+
+steps:
+  # Phase 1: Search for error in CLF code and queries
+  - id: "search_error"
+    tool: "global_search"
+    params:
+      keyword: "{{ inputs.error_message }}"
+      entity_types: "clf_content,query_content"
+      names_only: true
+      limit: 10
+    condition: "{{ inputs.error_message is not none and inputs.error_message != '' }}"
+    parallel_group: "phase1"
+    cacheable: true
+
+  # Phase 2: Get event CLFs and execution flow
+  - id: "get_event_clfs"
+    tool: "get_event_clfs"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      event_name: "{{ inputs.event_name }}"
+      include_inherited: true
+    parallel_group: "phase1"
+    cacheable: true
+
+  - id: "get_execution_flow"
+    tool: "get_clf_execution_flow"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      method_name: "{{ inputs.event_name }}"
+      max_depth: "{{ inputs.max_depth }}"
+    depends_on: ["get_event_clfs"]
+    parallel_group: "phase2"
+    cacheable: true
+
+  # Phase 3: Get CLF details and validate
+  - id: "get_clf_details"
+    tool: "get_clf"
+    params:
+      clf_name: "{{ item.clf_name }}"
+      include_code: true
+      include_description: true
+    depends_on: ["get_execution_flow"]
+    foreach: "steps.get_execution_flow.result.clfs"
+    parallel_group: "phase3"
+    max_parallel: 5
+    cacheable: true
+
+  - id: "validate_clfs"
+    tool: "validate_clf"
+    params:
+      clf_code: "{{ item.clf_code }}"
+    depends_on: ["get_clf_details"]
+    foreach: "steps.get_clf_details.results"
+    parallel_group: "phase4"
+    max_parallel: 5
+    cacheable: true
+
+  # Phase 4: Check data state (common validation fields)
+  - id: "check_data_state"
+    tool: "query_adhoc"
+    params:
+      query_text: "SELECT * FROM {{ inputs.cdo_name }} WHERE 1=0"
+      max_rows: 1
+      dry_run: true
+    depends_on: ["get_event_clfs"]
+    parallel_group: "phase3"
+    cacheable: false
+
+outputs:
+  - name: "error_search"
+    from: "search_error"
+  - name: "event_clfs"
+    from: "get_event_clfs"
+  - name: "execution_flow"
+    from: "get_execution_flow"
+  - name: "clf_details"
+    from: "get_clf_details.results"
+  - name: "validations"
+    from: "validate_clfs.results"
+  - name: "data_state_check"
+    from: "check_data_state"
+
+answer_contract: "troubleshooting"

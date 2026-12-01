@@ -1,0 +1,111 @@
+name: "data_query"
+version: "1.0"
+description: "Investigate database schema, named queries, and execute live queries"
+intent_types:
+  - "database_schema"
+  - "sql_investigation"
+  - "live_data_query"
+
+inputs:
+  - name: table_name
+    required: false
+    type: string
+  - name: query_name
+    required: false
+    type: string
+  - name: sql_query
+    required: false
+    type: string
+  - name: max_rows
+    required: false
+    type: integer
+    default: 100
+
+steps:
+  # Phase 1: Table schema (if table specified)
+  - id: "get_table_schema"
+    tool: "get_table_schema"
+    params:
+      table_name: "{{ inputs.table_name }}"
+      include_columns: true
+      include_indexes: true
+      columns_full: true
+      indexes_full: true
+    condition: "{{ inputs.table_name != '' }}"
+    parallel_group: "phase1"
+    cacheable: true
+
+  # Phase 2: Search queries (if table or query specified)
+  - id: "search_queries"
+    tool: "search_queries"
+    params:
+      pattern: "%{{ inputs.query_name or inputs.table_name }}%"
+      include_description: true
+      names_only: false
+      limit: 20
+    condition: "{{ inputs.query_name != '' or inputs.table_name != '' }}"
+    parallel_group: "phase1"
+    cacheable: true
+
+  - id: "get_queries_by_table"
+    tool: "get_queries_by_table"
+    params:
+      table_name: "{{ inputs.table_name }}"
+      offset: 0
+      limit: 20
+    condition: "{{ inputs.table_name != '' }}"
+    parallel_group: "phase1"
+    cacheable: true
+
+  # Phase 3: Get query details
+  - id: "get_query"
+    tool: "get_query"
+    params:
+      name: "{{ inputs.query_name }}"
+      include_description: true
+      include_sql: true
+      include_parameters: true
+    condition: "{{ inputs.query_name != '' }}"
+    parallel_group: "phase2"
+    cacheable: true
+
+  # Phase 4: Execute query (if SQL provided or query selected)
+  - id: "execute_query"
+    tool: "query_advanced"
+    params:
+      query_name: "{{ inputs.query_name }}"
+      query_type: "system"
+      parameters_json: "[]"
+      dry_run: false
+    condition: "{{ inputs.query_name != '' and inputs.sql_query == '' }}"
+    depends_on: ["get_query"]
+    parallel_group: "phase3"
+    cacheable: false
+
+  - id: "execute_adhoc"
+    tool: "query_adhoc"
+    params:
+      query_text: "{{ inputs.sql_query }}"
+      parameters_json: "[]"
+      max_rows: "{{ inputs.max_rows }}"
+      dry_run: true
+    condition: "{{ inputs.sql_query != '' }}"
+    depends_on: ["get_table_schema"]
+    parallel_group: "phase3"
+    cacheable: false
+
+outputs:
+  - name: "table_schema"
+    from: "get_table_schema"
+  - name: "queries"
+    from: "search_queries"
+  - name: "queries_by_table"
+    from: "get_queries_by_table"
+  - name: "query_definition"
+    from: "get_query"
+  - name: "query_results"
+    from: "execute_query"
+  - name: "adhoc_results"
+    from: "execute_adhoc"
+
+answer_contract: "data_query"

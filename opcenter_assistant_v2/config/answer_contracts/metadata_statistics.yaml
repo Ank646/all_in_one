@@ -1,0 +1,21 @@
+name: "metadata_statistics"
+intent_types:
+  - "metadata_statistics"
+
+required_evidence:
+  - tool: "get_statistics"
+    min_count: 1
+    description: "Statistics must be retrieved"
+    key_fields: ["statistics"]
+
+forbidden_claims: []
+
+required_sections:
+  - "statistics_summary"
+
+uncertainty_markers: []
+
+confidence_thresholds:
+  high: 0.9
+  medium: 0.7
+  low: 0.4

@@ -1,0 +1,43 @@
+{
+  "tool_groups": {
+    "designer": true,
+    "api_shopfloor": true,
+    "api_modeling": true,
+    "api_query": true,
+    "cd_tools": false,
+    "transaction_log": true
+  },
+  "database": {
+    "sqlite_path": "data/database/YOUR_DATABASE.sqlite",
+    "mdb_path": "C:\\Path\\To\\Your\\Designer\\InSiteSemi.mdb",
+    "enable_watcher": false
+  },
+  "output": {
+    "path": "output"
+  },
+  "jobs": {
+    "path": "data/jobs/async_jobs.json"
+  },
+  "designer": {
+    "import_metadata_exe": "C:\\Program Files (x86)\\Camstar\\InSite Administration\\Designer\\ImportMetaData.exe",
+    "username": "YOUR_USERNAME",
+    "password": "YOUR_PASSWORD",
+    "backup_mdb": "C:\\Path\\To\\Your\\Designer\\InSiteSemi.mdb",
+    "site_info_mdb": "C:\\Path\\To\\Your\\SiteInfo.mdb"
+  },
+  "api": {
+    "base_url": "https://localhost",
+    "service_paths": {
+      "shopfloor": "/Shopfloor",
+      "modeling": "/modeling",
+      "query": "/query"
+    },
+    "token": "",
+    "token_env": "OPCENTER_TOKEN",
+    "timeout_seconds": 30,
+    "verify_ssl": false,
+    "save_successful_calls": true,
+    "log_requests": false,
+    "min_match_score": 70
+  }
+}

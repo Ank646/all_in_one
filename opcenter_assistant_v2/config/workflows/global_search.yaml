@@ -1,0 +1,86 @@
+name: "global_search"
+version: "1.0"
+description: "Global search across all Opcenter entities"
+intent_types:
+  - "global_search"
+
+inputs:
+  - name: keyword
+    required: true
+    type: string
+  - name: entity_types
+    required: false
+    type: string
+    default: "cdo,clf,function,query,table"
+  - name: count_only
+    required: false
+    type: boolean
+    default: false
+  - name: names_only
+    required: false
+    type: boolean
+    default: false
+
+steps:
+  - id: "global_search"
+    tool: "global_search"
+    params:
+      keyword: "{{ inputs.keyword }}"
+      entity_types: "{{ inputs.entity_types }}"
+      count_only: "{{ inputs.count_only }}"
+      names_only: "{{ inputs.names_only }}"
+      offset: 0
+      limit: 20
+    parallel_group: "phase1"
+    cacheable: true
+
+  # Follow-up: Get details for top results
+  - id: "get_cdo_details"
+    tool: "get_cdo"
+    params:
+      name: "{{ item }}"
+      include_description: true
+    depends_on: ["global_search"]
+    foreach: "steps.global_search.result.cdos"
+    condition: "{{ inputs.entity_types contains 'cdo' and not inputs.names_only }}"
+    parallel_group: "phase2"
+    max_parallel: 3
+    cacheable: true
+
+  - id: "get_clf_details"
+    tool: "get_clf"
+    params:
+      clf_name: "{{ item }}"
+      include_code: true
+      include_description: true
+    depends_on: ["global_search"]
+    foreach: "steps.global_search.result.clfs"
+    condition: "{{ inputs.entity_types contains 'clf' and not inputs.names_only }}"
+    parallel_group: "phase2"
+    max_parallel: 3
+    cacheable: true
+
+  - id: "get_table_details"
+    tool: "get_table_schema"
+    params:
+      table_name: "{{ item }}"
+      include_columns: true
+      include_indexes: true
+    depends_on: ["global_search"]
+    foreach: "steps.global_search.result.tables"
+    condition: "{{ inputs.entity_types contains 'table' and not inputs.names_only }}"
+    parallel_group: "phase2"
+    max_parallel: 3
+    cacheable: true
+
+outputs:
+  - name: "search_results"
+    from: "global_search"
+  - name: "cdo_details"
+    from: "get_cdo_details.results"
+  - name: "clf_details"
+    from: "get_clf_details.results"
+  - name: "table_details"
+    from: "get_table_details.results"
+
+answer_contract: "global_search"

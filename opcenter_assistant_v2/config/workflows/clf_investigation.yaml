@@ -1,0 +1,115 @@
+name: "clf_investigation"
+version: "1.0"
+description: "Investigate a CLF - definition, code, functions called, execution flow"
+intent_types:
+  - "clf_definition"
+  - "clf_execution_flow"
+  - "function_discovery"
+  - "function_parameters"
+
+inputs:
+  - name: clf_name
+    required: true
+    type: string
+  - name: trace_flow
+    required: false
+    type: boolean
+    default: false
+  - name: max_depth
+    required: false
+    type: integer
+    default: 3
+
+steps:
+  # Phase 1: Get CLF definition
+  - id: "get_clf"
+    tool: "get_clf"
+    params:
+      clf_name: "{{ inputs.clf_name }}"
+      include_code: true
+      include_description: true
+    parallel_group: "phase1"
+    cacheable: true
+
+  # Phase 2: Validate CLF syntax
+  - id: "validate_clf"
+    tool: "validate_clf"
+    params:
+      clf_code: "{{ steps.get_clf.result.clf_code }}"
+    depends_on: ["get_clf"]
+    parallel_group: "phase2"
+    cacheable: true
+
+  # Phase 3: Get function definitions
+  - id: "get_functions"
+    tool: "get_functions"
+    params:
+      names: "{{ extract_function_names([steps.get_clf.result]) }}"
+      include_description: true
+      include_parameters: true
+    depends_on: ["get_clf"]
+    parallel_group: "phase2"
+    cacheable: true
+
+  # Phase 4: Find CLFs that call same functions (related)
+  - id: "get_clfs_by_function"
+    tool: "get_clfs_by_function"
+    params:
+      names: "{{ extract_function_names([steps.get_clf.result]) }}"
+      offset: 0
+      limit: 20
+    depends_on: ["get_clf"]
+    parallel_group: "phase3"
+    cacheable: true
+
+  # Phase 5: Find similar CLFs
+  - id: "find_similar_clfs"
+    tool: "find_similar_clfs"
+    params:
+      clf_name: "{{ inputs.clf_name }}"
+      offset: 0
+      limit: 10
+    depends_on: ["get_clf"]
+    parallel_group: "phase3"
+    cacheable: true
+
+  # Phase 6: Execution flow (optional)
+  - id: "get_execution_flow"
+    tool: "get_clf_execution_flow"
+    params:
+      cdo_name: "{{ steps.get_clf.result.cdo_name }}"
+      method_name: "{{ steps.get_clf.result.event_name }}"
+      max_depth: "{{ inputs.max_depth }}"
+    depends_on: ["get_clf"]
+    condition: "{{ inputs.trace_flow }}"
+    parallel_group: "phase4"
+    cacheable: true
+
+  # Phase 7: Find triggers for this CLF
+  - id: "find_clf_triggers"
+    tool: "find_clf_triggers"
+    params:
+      clf_name: "{{ inputs.clf_name }}"
+      offset: 0
+      limit: 20
+    depends_on: ["get_clf"]
+    parallel_group: "phase4"
+    cacheable: true
+
+outputs:
+  - name: "clf_definition"
+    from: "get_clf"
+  - name: "validation"
+    from: "validate_clf"
+  - name: "functions"
+    from: "get_functions"
+  - name: "related_clfs"
+    from: "get_clfs_by_function"
+  - name: "similar_clfs"
+    from: "find_similar_clfs"
+  - name: "execution_flow"
+    from: "get_execution_flow"
+  - name: "triggers"
+    from: "find_clf_triggers"
+
+answer_contract: "clf_definition"

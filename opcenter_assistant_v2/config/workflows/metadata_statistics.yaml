@@ -1,0 +1,24 @@
+name: "metadata_statistics"
+version: "1.0"
+description: "Get statistics about Opcenter metadata"
+intent_types:
+  - "metadata_statistics"
+
+inputs:
+  - name: statistic_type
+    required: false
+    type: string
+    default: "all"
+
+steps:
+  - id: "get_statistics"
+    tool: "get_statistics"
+    params: {}
+    parallel_group: "phase1"
+    cacheable: true
+
+outputs:
+  - name: "statistics"
+    from: "get_statistics"
+
+answer_contract: "metadata_statistics"

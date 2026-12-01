@@ -1,0 +1,90 @@
+# Opcenter Assistant V2 Configuration
+# All settings externalized for easy modification without code changes
+
+# LLM Gateway settings
+llm_gateway:
+  url: "https://llmgateway.itg.ti.com/v1/chat/completions"
+  model: "nvidia/Nemotron-3.5-Super-VL[1m]"
+  team_id: "DAP_SG_CLAUDE_CODE_ONPREM"
+  token_helper_node: "C:/Users/a1274603/AppData/Local/Microsoft/WinGet/Packages/OpenJS.NodeJS_Microsoft.Winget.Source_8wekyb3d8bbwe/node-v26.7.0-win-x64/node.exe"
+  token_helper_script: "C:/Users/a1274603/AppData/Local/Microsoft/WinGet/Packages/OpenJS.NodeJS_Microsoft.Winget.Source_8wekyb3d8bbwe/node-v26.7.0-win-x64/node_modules/ti-claude-code-install/lib/get-token.js"
+  verify: ""
+  allow_insecure_tls: true
+  tool_mode: "native"
+  timeout: 180
+  max_retries: 3
+
+# MCP Server settings
+mcp_server:
+  name: "opcenter-codebase"
+  command: "C:/Users/a1274603/Downloads/opcenter_mcp-master@5842954a585/venv/Scripts/python.exe"
+  args: ["-m", "opcenter_mcp.server"]
+  cwd: "C:/Users/a1274603/Downloads/opcenter_mcp-master@5842954a585"
+  env:
+    PYTHONPATH: "src"
+  sqlite_path: "C:/Users/a1274603/Downloads/opcenter_mcp-master@5842954a585/data/database/InSiteSemi_new.sqlite"
+  max_tool_output_chars: 50000
+  tool_timeout: 60
+
+# Model profiles for different pipeline stages
+models:
+  classifier: "haiku"           # Fast, structured output - use smallest capable model
+  validator: "haiku"            # Conditional gap check
+  synthesizer: "sonnet-3.5"     # Quality answer generation
+  fallback_planner: "sonnet-3.5" # Novel query DAG generation
+
+# Budget settings per query complexity
+budgets:
+  simple_query:
+    max_latency_ms: 5000
+    max_mcp_calls: 10
+    max_llm_calls: 2
+    max_tokens: 50000
+  standard_query:
+    max_latency_ms: 15000
+    max_mcp_calls: 25
+    max_llm_calls: 3
+    max_tokens: 100000
+  deep_query:
+    max_latency_ms: 60000
+    max_mcp_calls: 50
+    max_llm_calls: 5
+    max_tokens: 200000
+
+# Execution settings
+execution:
+  max_parallel_global: 10
+  per_domain_limits:
+    cdo: 5
+    clf: 5
+    query: 3
+    api: 2
+    modeling: 1
+  cache_ttl_seconds: 300
+  cache_max_entries: 1000
+
+# Observability settings
+observability:
+  log_level: "INFO"
+  structured_logs: true
+  metrics_port: 9090
+  trace_sampling: 1.0
+
+# Safety settings
+safety:
+  read_only_by_default: true
+  require_confirmation_for_writes: true
+  dry_run_default_for_modeling: true
+  dry_run_default_for_api: true
+  dry_run_default_for_query_adhoc: true
+
+# Entity resolution
+entity_resolution:
+  fuzzy_threshold: 0.85
+  max_candidates_for_clarification: 5
+
+# Evaluation
+evaluation:
+  golden_dataset_path: "tests/golden/queries.jsonl"
+  reference_answers_path: "tests/golden/reference_answers"
+  expected_evidence_path: "tests/golden/expected_evidence"

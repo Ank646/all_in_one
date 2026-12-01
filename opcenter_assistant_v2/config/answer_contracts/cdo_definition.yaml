@@ -1,0 +1,50 @@
+name: "cdo_definition"
+intent_types:
+  - "cdo_definition"
+  - "cdo_fields"
+  - "cdo_inheritance"
+  - "cdo_relationships"
+
+required_evidence:
+  - tool: "get_cdo"
+    min_count: 1
+    description: "CDO definition must be retrieved"
+    key_fields: ["name", "parent", "table_name", "is_abstract"]
+
+  - tool: "get_cdo_hierarchy"
+    min_count: 1
+    description: "CDO hierarchy must be retrieved"
+    key_fields: ["ancestors", "children"]
+
+  - tool: "get_cdo_fields"
+    min_count: 1
+    description: "CDO fields must be retrieved when fields requested"
+    key_fields: ["fields"]
+    condition: "intent in ['cdo_fields', 'cdo_definition']"
+
+  - tool: "get_cdo_to_table_mapping"
+    min_count: 1
+    description: "Table mapping must be retrieved for DB mapping queries"
+    key_fields: ["mapping"]
+    condition: "intent == 'cdo_db_mapping'"
+
+forbidden_claims:
+  - "CDO does not exist"
+  - "CDO has no parent"
+  - "CDO has no fields"
+
+required_sections:
+  - "cdo_identity"
+  - "inheritance"
+  - "fields_summary"
+  - "database_mapping"
+
+uncertainty_markers:
+  - "fields_not_fully_retrieved"
+  - "inheritance_beyond_depth"
+  - "methods_not_investigated"
+
+confidence_thresholds:
+  high: 0.9
+  medium: 0.7
+  low: 0.4

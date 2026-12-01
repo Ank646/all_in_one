@@ -1,0 +1,45 @@
+name: "clf_definition"
+intent_types:
+  - "clf_definition"
+  - "clf_execution_flow"
+  - "function_discovery"
+  - "function_parameters"
+
+required_evidence:
+  - tool: "get_clf"
+    min_count: 1
+    description: "CLF definition must be retrieved"
+    key_fields: ["clf_name", "clf_type", "code", "functions"]
+
+  - tool: "validate_clf"
+    min_count: 1
+    description: "CLF syntax must be validated"
+    key_fields: ["valid"]
+    all_must_pass: true
+
+  - tool: "get_functions"
+    min_count: 1
+    description: "Called functions must be defined"
+    key_fields: ["functions"]
+
+forbidden_claims:
+  - "CLF does not exist"
+  - "CLF has no executable code"
+  - "Function is not defined"
+
+required_sections:
+  - "clf_identity"
+  - "code_summary"
+  - "functions_called"
+  - "validation_status"
+  - "related_clfs"
+
+uncertainty_markers:
+  - "nested_calls_not_traced"
+  - "function_parameters_not_verified"
+  - "similar_clfs_not_compared"
+
+confidence_thresholds:
+  high: 0.9
+  medium: 0.7
+  low: 0.4

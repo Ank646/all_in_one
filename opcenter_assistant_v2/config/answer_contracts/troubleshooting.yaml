@@ -1,0 +1,56 @@
+name: "troubleshooting"
+intent_types:
+  - "troubleshooting"
+
+required_evidence:
+  - tool: "get_event_clfs"
+    min_count: 1
+    description: "Must identify event CLFs for the CDO"
+    key_fields: ["methods"]
+
+  - tool: "get_clf_execution_flow"
+    min_count: 1
+    condition: "cdo_name provided"
+    description: "Must trace execution flow"
+    key_fields: ["flow", "clfs"]
+
+  - tool: "get_clf"
+    min_count: 1
+    condition: "execution_flow returned clfs"
+    description: "Must get CLF details for validation"
+    key_fields: ["clf_name", "clf_type", "code"]
+
+  - tool: "validate_clf"
+    min_count: 1
+    condition: "clf_code available"
+    description: "Must validate CLF syntax"
+    key_fields: ["valid", "error_count"]
+
+  - tool: "query_adhoc"
+    min_count: 1
+    description: "Should check data state"
+    key_fields: ["rows", "row_count"]
+
+forbidden_claims:
+  - "Root cause confirmed without evidence"
+  - "Fix recommended without validation"
+  - "Error message fabricated"
+
+required_sections:
+  - "event_and_cdo"
+  - "attached_clfs"
+  - "execution_sequence"
+  - "conditional_logic_noted"
+  - "data_impact"
+  - "validation_status"
+  - "key_findings"
+
+uncertainty_markers:
+  - "root_cause_not_confirmed"
+  - "live_data_not_checked"
+  - "clf_code_not_validated"
+
+confidence_thresholds:
+  high: 0.85
+  medium: 0.6
+  low: 0.35

@@ -1,0 +1,146 @@
+name: "modeling_crud"
+version: "1.0"
+description: "Modeling CRUD operations - get, list, create, update, delete, events"
+intent_types:
+  - "modeling_get"
+  - "modeling_list"
+  - "modeling_create"
+  - "modeling_update"
+  - "modeling_delete"
+  - "modeling_event"
+
+inputs:
+  - name: cdo_name
+    required: true
+    type: string
+  - name: entity_name
+    required: false
+    type: string
+  - name: revision
+    required: false
+    type: string
+  - name: data_json
+    required: false
+    type: string
+  - name: event_name
+    required: false
+    type: string
+  - name: filter
+    required: false
+    type: string
+  - name: dry_run
+    required: false
+    type: boolean
+    default: true
+
+steps:
+  # Phase 1: Get CDO info for validation
+  - id: "query_cdo_info"
+    tool: "query_cdo_info"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+    parallel_group: "phase1"
+    cacheable: true
+
+  # Phase 2: CRUD operations (mutually exclusive based on intent)
+  - id: "modeling_get"
+    tool: "modeling_get"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      name: "{{ inputs.entity_name }}"
+      revision: "{{ inputs.revision }}"
+      dry_run: "{{ inputs.dry_run }}"
+    condition: "{{ intent == 'modeling_get' }}"
+    depends_on: ["query_cdo_info"]
+    parallel_group: "phase2"
+    cacheable: false
+
+  - id: "modeling_list"
+    tool: "modeling_list"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      filter: "{{ inputs.filter }}"
+      dry_run: "{{ inputs.dry_run }}"
+    condition: "{{ intent == 'modeling_list' }}"
+    depends_on: ["query_cdo_info"]
+    parallel_group: "phase2"
+    cacheable: false
+
+  - id: "modeling_create"
+    tool: "modeling_create"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      data_json: "{{ inputs.data_json }}"
+      dry_run: "{{ inputs.dry_run }}"
+    condition: "{{ intent == 'modeling_create' }}"
+    depends_on: ["query_cdo_info"]
+    parallel_group: "phase2"
+    cacheable: false
+
+  - id: "modeling_create_revision"
+    tool: "modeling_create_revision"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      data_json: "{{ inputs.data_json }}"
+      dry_run: "{{ inputs.dry_run }}"
+    condition: "{{ intent == 'modeling_create' and steps.query_cdo_info.result.has_revision }}"
+    depends_on: ["query_cdo_info"]
+    parallel_group: "phase2"
+    cacheable: false
+
+  - id: "modeling_update"
+    tool: "modeling_update"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      name: "{{ inputs.entity_name }}"
+      data_json: "{{ inputs.data_json }}"
+      revision: "{{ inputs.revision }}"
+      dry_run: "{{ inputs.dry_run }}"
+    condition: "{{ intent == 'modeling_update' }}"
+    depends_on: ["query_cdo_info"]
+    parallel_group: "phase2"
+    cacheable: false
+
+  - id: "modeling_delete"
+    tool: "modeling_delete"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      name: "{{ inputs.entity_name }}"
+      delete_all_revisions: false
+      dry_run: "{{ inputs.dry_run }}"
+    condition: "{{ intent == 'modeling_delete' }}"
+    depends_on: ["query_cdo_info"]
+    parallel_group: "phase2"
+    cacheable: false
+
+  - id: "modeling_perform_event"
+    tool: "modeling_perform_event"
+    params:
+      cdo_name: "{{ inputs.cdo_name }}"
+      name: "{{ inputs.entity_name }}"
+      event_name: "{{ inputs.event_name }}"
+      dry_run: "{{ inputs.dry_run }}"
+    condition: "{{ intent == 'modeling_event' }}"
+    depends_on: ["query_cdo_info"]
+    parallel_group: "phase2"
+    cacheable: false
+
+outputs:
+  - name: "cdo_info"
+    from: "query_cdo_info"
+  - name: "entity"
+    from: "modeling_get"
+  - name: "entities"
+    from: "modeling_list"
+  - name: "created"
+    from: "modeling_create"
+  - name: "created_revision"
+    from: "modeling_create_revision"
+  - name: "updated"
+    from: "modeling_update"
+  - name: "deleted"
+    from: "modeling_delete"
+  - name: "event_result"
+    from: "modeling_perform_event"
+
+answer_contract: "modeling_crud"

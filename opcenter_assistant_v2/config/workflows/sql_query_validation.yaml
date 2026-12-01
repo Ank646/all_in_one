@@ -1,0 +1,76 @@
+name: "sql_query_validation"
+version: "1.0"
+description: "Validate and execute SQL queries with schema checking"
+intent_types:
+  - "live_data_query"
+  - "sql_investigation"
+
+inputs:
+  - name: sql_query
+    required: true
+    type: string
+    description: "SQL query to validate and execute"
+  - name: max_rows
+    required: false
+    type: integer
+    default: 100
+  - name: dry_run_first
+    required: false
+    type: boolean
+    default: true
+
+steps:
+  # Phase 1: Extract tables from query (simple keyword extraction)
+  - id: "extract_tables"
+    tool: "none"
+    params:
+      operation: "extract_tables_from_sql"
+      sql: "{{ inputs.sql_query }}"
+    parallel_group: "phase1"
+
+  # Phase 2: Get schema for referenced tables
+  - id: "get_table_schemas"
+    tool: "get_table_schema"
+    params:
+      table_name: "{{ item }}"
+      include_columns: true
+      include_indexes: true
+      columns_full: true
+      indexes_full: false
+    depends_on: ["extract_tables"]
+    foreach: "steps.extract_tables.result.tables"
+    parallel_group: "phase2"
+    max_parallel: 5
+    cacheable: true
+
+  # Phase 3: Dry run the query to validate syntax
+  - id: "dry_run_query"
+    tool: "query_adhoc"
+    params:
+      query_text: "{{ inputs.sql_query }}"
+      dry_run: true
+    depends_on: ["get_table_schemas"]
+    condition: "{{ inputs.dry_run_first }}"
+    parallel_group: "phase3"
+    cacheable: false
+
+  # Phase 4: Execute the query if dry run passes
+  - id: "execute_query"
+    tool: "query_adhoc"
+    params:
+      query_text: "{{ inputs.sql_query }}"
+      max_rows: "{{ inputs.max_rows }}"
+      dry_run: false
+    depends_on: ["dry_run_query"]
+    parallel_group: "phase4"
+    cacheable: false
+
+outputs:
+  - name: "table_schemas"
+    from: "get_table_schemas.results"
+  - name: "dry_run_result"
+    from: "dry_run_query"
+  - name: "query_results"
+    from: "execute_query"
+
+answer_contract: "data_query"

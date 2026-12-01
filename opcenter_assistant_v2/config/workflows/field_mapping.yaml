@@ -1,0 +1,79 @@
+name: "field_mapping"
+version: "1.0"
+description: "Trace field to database column mapping"
+intent_types:
+  - "cdo_db_mapping"
+
+inputs:
+  - name: cdo_name
+    required: true
+    type: string
+  - name: field_name
+    required: true
+    type: string
+
+steps:
+  # Phase 1: Verify CDO and field exist
+  - id: "get_cdo"
+    tool: "get_cdo"
+    params:
+      name: "{{ inputs.cdo_name }}"
+      include_description: true
+    parallel_group: "phase1"
+    cacheable: true
+
+  - id: "get_cdo_fields"
+    tool: "get_cdo_fields"
+    params:
+      name: "{{ inputs.cdo_name }}"
+      include_inherited: true
+      fields_only: true
+    depends_on: ["get_cdo"]
+    parallel_group: "phase1"
+    cacheable: true
+
+  # Phase 2: Get field-to-column mapping
+  - id: "get_field_to_column_mapping"
+    tool: "get_field_to_column_mapping"
+    params:
+      class_name: "{{ inputs.cdo_name }}"
+      field_name: "{{ inputs.field_name }}"
+    depends_on: ["get_cdo_fields"]
+    parallel_group: "phase2"
+    cacheable: true
+
+  # Phase 3: Get table schema for context
+  - id: "get_table_schema"
+    tool: "get_table_schema"
+    params:
+      table_name: "{{ steps.get_field_to_column_mapping.result.table_name }}"
+      include_columns: true
+      include_indexes: true
+      columns_full: true
+      indexes_full: false
+    depends_on: ["get_field_to_column_mapping"]
+    parallel_group: "phase3"
+    cacheable: true
+
+  # Phase 4: Find related CDOs using same table
+  - id: "get_cdos_by_table"
+    tool: "get_cdos_by_table"
+    params:
+      table_name: "{{ steps.get_field_to_column_mapping.result.table_name }}"
+    depends_on: ["get_field_to_column_mapping"]
+    parallel_group: "phase3"
+    cacheable: true
+
+outputs:
+  - name: "cdo_definition"
+    from: "get_cdo"
+  - name: "field_definition"
+    from: "get_cdo_fields"
+  - name: "column_mapping"
+    from: "get_field_to_column_mapping"
+  - name: "table_schema"
+    from: "get_table_schema"
+  - name: "related_cdos"
+    from: "get_cdos_by_table"
+
+answer_contract: "field_mapping"
