@@ -1,0 +1,45 @@
+# PAC project repos (Groovy DEOs + DeoWiringConfig + Java services).
+name: pac
+extends: generic
+detect: ["**/DeoWiringConfig*.xml", "config/common-deo*"]
+exclude:
+  - "**/bin/**"
+  - "**/codegeneration/*.jar"
+  - "**/javadoc/**"
+  - "**/frontend/generated/**"
+extractors:
+  # order matters: specific before generic
+  - {name: deo_wiring,  glob: "**/DeoWiringConfig*.xml"}
+  - {name: pac_groovy,  glob: "**/*.groovy"}
+  - {name: xmi_service, glob: "**/*.xmi"}
+  - {name: pac_java,    glob: "**/*.java"}
+  - {name: properties,  glob: "**/*.properties"}
+  - {name: spring_xml,  glob: ["**/Esa-*.xml", "**/AppContext-*.xml"]}
+  - {name: code_lines,  glob: ["**/pom.xml", "**/Jenkinsfile", "**/*.mwe", "**/META-INF/*.xml"]}
+  - {name: text,        glob: ["**/*.md", "**/*.txt"]}
+  - {name: secs_machine_tree, glob: ["**/config/xml/pac.xml"]}   # SECS EC/SV/DV, CEIDs, reports, alarms
+conventions: |
+  PAC DEO conventions (derived from pac-common; verify against exemplars with search_code):
+  - One DEO per file: <category>/<DeoName>/<DeoName>_<N>.groovy, class <DeoName>_<N>,
+    `package <category>.<DeoName>`. New DEOs start at _1; a changed contract means a new _N+1.
+  - Class is annotated @CompileStatic and @Deo(description = '''...''') with an HTML-ish description.
+  - Inputs/outputs are fields annotated @DeoBinding(id = "..."); the Logger binding is
+    `@DeoBinding(id = "Logger") private Log logger = LogFactory.getLog(getClass())`.
+  - Exactly one method annotated @DeoExecute (public void execute()).
+  - Fail with `throw new DeoExecutionException(...)`; user-visible text goes through
+    PacAllI18n.localize / TiCommonI18n keys, not hardcoded strings.
+  - Opcenter/Camstar calls: build a *Request (gen-once class), set getInputData()/getPerform(),
+    call the bound service (e.g. CamstarService), check response.isSuccessful().
+  - Every new DEO must be wired in the integration's config/DeoWiringConfig_1.xml:
+    a <deoReference deoId=... deoCategory=...> under the trigger's <deoWiring>, with
+    inputBindingParameterDefinitions whose id matches each @DeoBinding id and whose
+    bindingParameterSource is DEO | GLOBAL | TRIGGER (also DEOREF = result of an earlier step, RUNTIME).
+  - New triggers are @DeoTrigger methods on a TiOutbound_* / Ti* provider in
+    common/de/znt/ti/scenario/, dispatching via getDeoEventDispatcher().notifyEvent(...).
+  - New Camstar service DTOs come from an .xmi ServiceDefinition under src/main/mdd + the
+    generator; hand-edit only the gen-once/ subclasses, never src/main/gen/.
+verify: [deo_lint, wiring, groovy_syntax]
+toolsets: [pac]
+exemplars:
+  - "config/common-deo-*/deos/*/*/*_1.groovy"
+  - "config/common-deo-*/config/DeoWiringConfig_1.xml"

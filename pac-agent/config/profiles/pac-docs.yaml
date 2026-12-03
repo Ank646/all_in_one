@@ -1,0 +1,11 @@
+# Vendor PAC delivery folder: PDFs, release notes, module jars.
+name: pac-docs
+extends: generic
+extractors:
+  - {name: pdf,          glob: "**/*.pdf"}
+  - {name: release_notes, glob: "**/*release-notes*.html"}
+  - {name: html,         glob: "**/*.html"}
+  - {name: jar,          glob: "**/*.jar"}       # extracts .groovy DEO sources + javadoc HTML inside
+  - {name: text,         glob: ["**/*.TXT", "**/*.txt", "**/*.md"]}
+conventions: ""
+verify: []

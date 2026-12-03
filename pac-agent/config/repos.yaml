@@ -1,0 +1,28 @@
+# Knowledge sources. Add a repo here and run `pac-agent ingest` — the agent will
+# answer questions about it and write code following its conventions.
+#
+#   name:     unique id (used in citations and the `repo` filter)
+#   path:     local checkout (absolute, or relative to this file)
+#   kind:     "code" (agent may edit it, in a worktree) or "docs" (read-only)
+#   profile:  which extractor set + conventions to use (see config/profiles/*.yaml).
+#             Use "generic" for any repo without a dedicated profile.
+#   exclude:  extra glob patterns to skip, on top of the profile's
+#   description: one line the router/agent sees to decide which repo is relevant
+
+repos:
+  - name: pac-common
+    path: ../../pac-common
+    kind: code
+    profile: pac
+    description: >-
+      TI custom PAC (znt Production Automation Cockpit) project: Groovy DEOs per integration
+      (opcenter/camstar, secs, tims, rms, sms, emap, eap, kafka...), DeoWiringConfig trigger
+      wiring, Java services (XService/XServiceImpl), Vaadin UI pages, XMI service models.
+
+  - name: pac-docs
+    path: ../../PAC_22.2.0001
+    kind: docs
+    profile: pac-docs
+    description: >-
+      Vendor PAC 22.2.0001 delivery: product documentation PDFs (PAC, Module-DMM, PAC-OM,
+      WinRC), release notes, and module jars containing reference DEO sources and javadoc.

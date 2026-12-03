@@ -1,0 +1,39 @@
+# Route every role through the TI LLM Gateway instead of direct model servers.
+#
+# Use:  cp config/models.gateway.yaml config/models.local.yaml
+#       (models.local.yaml is deep-merged over models.yaml; delete it to go back to direct calls)
+#
+# Auth: the gateway wants a short-lived bearer token + your team id on every request.
+#   - token: PAC_GATEWAY_TOKEN if set, otherwise the token helper is run (and cached ~1h,
+#     refreshed 5 min early, and re-fetched once on a 401):
+#       TOKEN_HELPER_CMD="node /path/to/ti-claude-code-install/lib/get-token.js"
+#     or token_helper_node / token_helper_script below.
+#   - team id: sent as the x-litellm-team-id header.
+#
+# Model ids must match the gateway's catalogue: check  GET https://llmgateway.itg.ti.com/v1/models
+# The "[1m]" suffix selects the 1M-context variant where the gateway offers one.
+
+defaults:
+  backend: ti_gateway
+  base_url: ${PAC_GATEWAY_URL:-https://llmgateway.itg.ti.com/v1}
+  team_id: ${PAC_GATEWAY_TEAM_ID:-DAP_SG_CLAUDE_CODE_ONPREM}
+  token: ${PAC_GATEWAY_TOKEN:-}
+  token_helper_node: ${PAC_TOKEN_HELPER_NODE:-}
+  token_helper_script: ${PAC_TOKEN_HELPER_SCRIPT:-}
+  token_ttl_s: 3600
+  allow_insecure_tls: ${PAC_GATEWAY_INSECURE_TLS:-false}   # true only if the TI CA is not installed;
+  ca_bundle: ${PAC_GATEWAY_CA_BUNDLE:-}                    # prefer pointing this at the TI root CA
+  timeout_s: 300
+
+roles:
+  router:   {base_url: "${PAC_GATEWAY_URL:-https://llmgateway.itg.ti.com/v1}", model: google/gemma-4-26B-A4B-it}
+  answer:   {base_url: "${PAC_GATEWAY_URL:-https://llmgateway.itg.ti.com/v1}", model: "nvidia/Nemotron-3.5-Super-VL[1m]"}
+  coder:    {base_url: "${PAC_GATEWAY_URL:-https://llmgateway.itg.ti.com/v1}", model: nvidia/Nemotron-3-Ultra}
+  repair:   {base_url: "${PAC_GATEWAY_URL:-https://llmgateway.itg.ti.com/v1}", model: meta-models/Muse-Glimmer-30B}
+  reviewer: {base_url: "${PAC_GATEWAY_URL:-https://llmgateway.itg.ti.com/v1}", model: openai/gpt-oss-120b}
+  vision:   {base_url: "${PAC_GATEWAY_URL:-https://llmgateway.itg.ti.com/v1}", model: "nvidia/Nemotron-3.5-Super-VL[1m]"}
+  # Embeddings / rerank go through the gateway's /v1/embeddings and /v1/rerank. If the gateway
+  # does not expose them, the agent degrades to BM25 + symbols + graph; or keep these two roles
+  # on direct servers by deleting those two lines (models.yaml values then apply).
+  embed:    {base_url: "${PAC_GATEWAY_URL:-https://llmgateway.itg.ti.com/v1}", backend: ti_gateway, model: google/embeddinggemma-300m}
+  rerank:   {base_url: "${PAC_GATEWAY_URL:-https://llmgateway.itg.ti.com/v1}", backend: ti_gateway, model: mixedbread-ai/mxbai-rerank-large-v1}

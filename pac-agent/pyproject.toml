@@ -1,0 +1,31 @@
+[project]
+name = "pac-agent"
+version = "0.1.0"
+description = "Retrieval + coding agent for PAC (znt Production Automation Cockpit) codebases and documentation"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27",
+  "pydantic>=2.6",
+  "pyyaml>=6",
+  "numpy>=1.26",
+  "pypdf>=4",
+  "beautifulsoup4>=4.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+local = ["sentence-transformers>=3"]
+
+[project.scripts]
+pac-agent = "pac_agent.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pac_agent"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

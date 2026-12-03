@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/*.db
+data/*.db-*
+config/models.local.yaml
+.env
+data/eval-*.json
+data/proposal-*.diff
+.pytest_cache/

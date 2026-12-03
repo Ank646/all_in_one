@@ -1,0 +1,101 @@
+# Model roles -> open-source models, called directly on their own serving endpoints.
+#
+# Code references models ONLY by role. Change a model/endpoint here; no code changes.
+# Per-machine overrides: config/models.local.yaml (gitignored, same shape, deep-merged).
+# ${VAR:-default} is expanded from the environment.
+#
+# backend:
+#   openai        - any OpenAI-compatible server: vLLM (`vllm serve <hf-id>`), SGLang, TGI,
+#                   llama.cpp server, Ollama (base_url http://host:11434/v1), LM Studio.
+#   local_st      - in-process sentence-transformers (embed / rerank only). Needs
+#                   `pip install pac-agent[local]`. Model is downloaded from HF / local path.
+#   tei           - HuggingFace text-embeddings-inference (/embed, /rerank).
+#
+# Model ids are the HF ids the server was launched with (vLLM: --served-model-name).
+
+defaults:
+  backend: openai
+  api_key: ${PAC_LLM_API_KEY:-EMPTY}
+  timeout_s: 300
+  verify_tls: true
+
+roles:
+  # Fast MoE (26B, ~4B active). Query rewriting, decomposition, judge-of-relevance.
+  router:
+    base_url: ${PAC_ROUTER_URL:-http://localhost:8001/v1}
+    model: google/gemma-4-26B-A4B-it
+    max_tokens: 2048
+
+  # Generalist with tool use + vision. Drives the agent loop for questions, plans, debugging.
+  answer:
+    base_url: ${PAC_ANSWER_URL:-http://localhost:8002/v1}
+    model: nvidia/Nemotron-3.5-Super-VL
+    max_tokens: 8192
+
+  # Coding model (1M ctx). Drives the agent loop for code changes.
+  coder:
+    base_url: ${PAC_CODER_URL:-http://localhost:8003/v1}
+    model: nvidia/Nemotron-3-Ultra
+    max_tokens: 16384
+
+  # Agentic task model. Applies fixes from lint/compile output (cheap inner loop).
+  repair:
+    base_url: ${PAC_REPAIR_URL:-http://localhost:8004/v1}
+    model: meta-models/Muse-Glimmer-30B
+    max_tokens: 8192
+
+  # Different model family than coder (less self-preference bias). Reviews diffs and
+  # checks answer grounding. Served by vLLM it supports chat; tools are not needed here.
+  reviewer:
+    base_url: ${PAC_REVIEWER_URL:-http://localhost:8005/v1}
+    model: openai/gpt-oss-120b
+    max_tokens: 4096
+
+  # Optional: caption PDF screenshots at ingest time (slow). Same server as `answer`.
+  vision:
+    base_url: ${PAC_ANSWER_URL:-http://localhost:8002/v1}
+    model: nvidia/Nemotron-3.5-Super-VL
+    enabled: ${PAC_VISION_ENABLED:-false}
+    max_tokens: 512
+
+  # 768-dim, 2048-token input. Alternative for long chunks: nomic-ai/nomic-embed-text-v1.5.
+  embed:
+    backend: ${PAC_EMBED_BACKEND:-openai}      # openai (vLLM --task embed / Infinity) | tei | local_st
+    base_url: ${PAC_EMBED_URL:-http://localhost:8006/v1}
+    model: google/embeddinggemma-300m
+    enabled: ${PAC_EMBED_ENABLED:-true}
+    batch_size: 32
+    max_chars: 6000
+    query_prefix: "task: search result | query: "
+    doc_prefix: "title: none | text: "
+
+  rerank:
+    backend: ${PAC_RERANK_BACKEND:-openai}     # openai (vLLM/Infinity /v1/rerank) | tei | local_st
+    base_url: ${PAC_RERANK_URL:-http://localhost:8007/v1}
+    model: mixedbread-ai/mxbai-rerank-large-v1
+    enabled: ${PAC_RERANK_ENABLED:-true}
+    top_n: 40
+
+# "native": OpenAI `tools` API (vLLM: --enable-auto-tool-choice --tool-call-parser <p>).
+# "prompted": JSON-in-text tool calls, for servers launched without a tool parser.
+# "auto": native, falling back to prompted if the server rejects `tools`.
+tool_mode: ${PAC_TOOL_MODE:-auto}
+
+# Sizes used by retrieval and the agent loop. Top-level values apply everywhere; `answer:` /
+# `code:` override them per mode. Raise them for big multi-repo questions, lower for speed.
+limits:
+  initial_k: 10            # chunks prefetched into the first prompt
+  search_k: 8              # default k of the agent's `search` tool (the model may pass its own k)
+  per_file: 2              # max chunks per file in one result list (diversity)
+  pool: 40                 # fused candidates sent to the reranker (rerank.top_n still wins if set)
+  bm25_k: 40               # BM25 hits per query
+  dense_k: 40              # vector hits per query
+  graph_seeds: 8           # top hits whose graph neighbours are pulled in
+  max_steps: 24            # tool-loop budget
+  revise_steps: 8          # tool budget when fixing reviewer findings
+  context_chars: 220000    # history size before old tool outputs get truncated
+  answer:
+    max_steps: 24
+  code:
+    initial_k: 12
+    max_steps: 36

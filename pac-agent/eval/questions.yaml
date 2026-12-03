@@ -1,0 +1,337 @@
+# Evaluation set for pac-agent. Every expectation below was checked against the real index of
+# pac-common + PAC_22.2.0001 (Dec 2026). If the repos change, re-check with `pac-agent search`.
+#
+# Fields
+#   id        unique id
+#   kind      concept | deo | trigger | vague | debug | release | vendor | listing | secs | code | followup | absent
+#   mode      ask (default) | code
+#   question  text sent to the agent (for followup: `turns`, a list; the last one is graded)
+#   expect
+#     paths:   path substrings; retrieval recall@k counts a hit if ANY retrieved/cited path contains it
+#     facts:   list of facts; each fact is a string or a list of alternatives (any one must appear,
+#              case-insensitive) in the answer
+#     absent:  true -> the answer must say the repos do not contain it (no invented answer)
+#     diff_paths: (code) path substrings the proposed diff must touch
+#     diff_has:   (code) strings that must appear in the diff
+#     verify_clean: (code) verifiers must report 0 errors
+#
+# Run:  pac-agent eval --retrieval-only        (offline: no LLM needed; recall@k of expect.paths)
+#       pac-agent eval                         (full agent; needs the model servers)
+#       pac-agent eval --only secs,deo -k 10   (subset)
+
+questions:
+  # ------------------------------------------------------------------ concept / docs
+  - id: concept-wiring
+    kind: concept
+    question: What is DEO wiring in PAC and how are parameters resolved when a DEO is wired to a trigger?
+    expect:
+      paths: [PAC_Documentation-22.2.0001.pdf]
+      facts: [trigger, [parameter, binding], [auto wiring, auto-wiring, automatically]]
+
+  - id: concept-write-trigger
+    kind: concept
+    question: How do I write my own DEO trigger according to the PAC 22.2 documentation?
+    expect:
+      paths: [PAC_Documentation-22.2.0001.pdf, TiOutbound]
+      facts: [[DeoTrigger, "@DeoTrigger"], [common deo, common script, provider], [notifyEvent, fire]]
+
+  - id: concept-global-param
+    kind: concept
+    question: What is a global binding parameter and how is a common script registered as one?
+    expect:
+      paths: [PAC_Documentation-22.2.0001.pdf, scenario/TiOutbound_]
+      facts: [GLOBAL, [DeoParameterRegistration, "@DeoParameterRegistration", register]]
+
+  - id: concept-binding-default
+    kind: concept
+    question: If a @DeoBinding field has no id, what binding id does PAC use? Give an example from pac-common.
+    expect:
+      paths: [deos/]
+      facts: [[field name, name of the field], Logger]
+
+  - id: concept-deo-layout
+    kind: concept
+    question: Where do DEO groovy files live in pac-common and how are they named and versioned?
+    expect:
+      paths: [deos/]
+      facts: [deos, ["_1.groovy", "_<N>", version], [category, integration]]
+
+  - id: concept-binding-sources
+    kind: concept
+    question: What binding parameter sources can an input binding in DeoWiringConfig have, and what does each mean?
+    expect:
+      paths: [DeoWiringConfig]
+      facts: [DEO, GLOBAL, TRIGGER]
+
+  # ------------------------------------------------------------------ specific DEO
+  - id: deo-newcarrier
+    kind: deo
+    question: What does the OpcenterNewCarrier DEO do and what are its bindings?
+    expect:
+      paths: [OpcenterNewCarrier_1.groovy]
+      facts: [CarrierMaintRequest, CCamstarService, Equipment, MessageManager, Parameters]
+
+  - id: deo-newcarrier-wiring
+    kind: deo
+    question: Which trigger runs OpcenterNewCarrier and where does each of its input bindings come from?
+    expect:
+      paths: [OpcenterNewCarrier_1.groovy, common-deo-opcenter/config/DeoWiringConfig_1.xml]
+      facts: [TI-Outbound/Opcenter/NewCarrier, "OpcenterMesService:Service", "SECS:Equipment"]
+
+  - id: deo-s7f3
+    kind: deo
+    question: How does SecsS7F3DownloadProcessProgram build the process program body?
+    expect:
+      paths: [SecsS7F3DownloadProcessProgram_1.groovy]
+      facts: [[S7F3, S7F3ProcessProgramSend], PPID, [PPBODY, process program body], [ASCII, SecsAsciiItem], [binary, SecsBinary]]
+
+  - id: deo-eap-single-lot
+    kind: deo
+    question: Where is EapSingleLotProcessing used and what global does it need?
+    expect:
+      paths: [EapSingleLotProcessing_1.groovy]
+      facts: ["TiProcessJobManager:manager", [ResolveLotId, ResolveSmsLotId]]
+
+  - id: deo-validate-complete-lot
+    kind: deo
+    question: Explain OpcenterValidateCompleteLot.
+    expect:
+      paths: [OpcenterValidateCompleteLot_1.groovy]
+      facts: [OpcenterValidateCompleteLot]
+
+  # ------------------------------------------------------------------ trigger flows
+  - id: trigger-newcarrier-decl
+    kind: trigger
+    question: Where is the TI-Outbound/Opcenter/NewCarrier trigger declared and who fires it?
+    expect:
+      paths: [TiOutbound_OPCENTER.groovy]
+      facts: [TiOutbound_OPCENTER, [notifyEvent, fire]]
+
+  - id: trigger-material-setup
+    kind: trigger
+    question: What happens when TI-Outbound/Opcenter/MaterialSetup is fired? List the DEOs and their inputs.
+    expect:
+      paths: [common-deo-opcenter/config/DeoWiringConfig_1.xml, TiOutbound_OPCENTER.groovy]
+      facts: [OpcenterMaterialSetup, MaterialList, "MessageManager:Manager", [handleMaterialSetup, MaterialSetup]]
+
+  - id: trigger-sms-login
+    kind: trigger
+    question: Walk me through the SMS login flow triggered by TI-Outbound/SMS/SmsLogin.
+    expect:
+      paths: [TiOutbound_SMS.groovy, common-deo-sms/config/DeoWiringConfig_1.xml]
+      facts: [SmsLotLogin, "SmsRestClient:Service", ProcessJob, Container]
+
+  - id: trigger-secs-disconnected
+    kind: trigger
+    question: What does pac-common do when the SECS connection is disconnected?
+    expect:
+      paths: [DeoWiringConfig_1.xml]
+      facts: [SECS/Connection/Disconnected, EapUpdateConnectionState, ConnState]
+
+  - id: trigger-secs-event-all
+    kind: trigger
+    question: Which DEO handles every SECS collection event (SECS/Event/All) and where are events sent?
+    expect:
+      paths: [common-deo-shared-fe/config/DeoWiringConfig_1.xml]
+      facts: [DelegateTimsOutboundForRecordingEvent, [TIMS, TI-Outbound_TIMS]]
+
+  - id: trigger-gui-delete-port
+    kind: trigger
+    question: Which GUI trigger is fired when delete is clicked on the port list of the operator main page?
+    expect:
+      paths: [TiOperatorMainPage.java]
+      facts: [DeleteClicked_PortList]
+
+  # ------------------------------------------------------------------ vague / exploratory
+  - id: vague-carrier
+    kind: vague
+    question: how does carrier stuff work with opcenter
+    expect:
+      paths: [deos/opcenter/]
+      facts: [[Carrier, carrier], [Opcenter, Camstar]]
+
+  - id: vague-recipe
+    kind: vague
+    question: recipe download to the tool, how?
+    expect:
+      paths: [SecsS7F3DownloadProcessProgram, rms]
+      facts: [[S7F3, recipe, process program]]
+
+  - id: vague-integrations
+    kind: vague
+    question: What integrations does pac-common have and how big is each?
+    expect:
+      paths: [deos/]
+      facts: [opcenter, secs, eap, sms, rms]
+
+  # ------------------------------------------------------------------ debugging
+  - id: debug-camstar-session
+    kind: debug
+    question: Camstar calls fail with error 3080193 and the retry also fails. Why, and was it fixed?
+    expect:
+      paths: [release-notes]
+      facts: [PAC-5722, [Invalid Session, session], [new request object, request object]]
+
+  - id: debug-engdb-deadlock
+    kind: debug
+    question: Opening the EngDB UI causes an MSSQL deadlock (error 1205). Is this a known issue?
+    expect:
+      paths: [release-notes]
+      facts: [PAC-6129, [EngDB, engdb], [1205, deadlock]]
+
+  - id: debug-missing-binding
+    kind: debug
+    question: My DEO fails at runtime because a binding is null. What should I check in the wiring?
+    expect:
+      paths: [DeoWiringConfig]
+      facts: [[inputBindingParameterDefinition, input binding], [bindingParameterSource, source], [id, binding id]]
+
+  # ------------------------------------------------------------------ release notes
+  - id: release-deotrigger-target
+    kind: release
+    question: What changed about the DeoTrigger annotation in PAC 22.2?
+    expect:
+      paths: [release-notes]
+      facts: [PAC-5666, [target]]
+
+  - id: release-jakarta
+    kind: release
+    question: Did PAC 22.2 migrate messaging APIs? What should I watch out for?
+    expect:
+      paths: [release-notes]
+      facts: [PAC-5835, Jakarta]
+
+  # ------------------------------------------------------------------ vendor / cross-repo
+  - id: vendor-dmm-executetask
+    kind: vendor
+    question: What does the vendor DMM ExecuteTask DEO do and how does it differ from our Opcenter DEOs?
+    expect:
+      paths: [module-dmm-22.2.3.jar, deos/opcenter/]
+      facts: [ExecuteTask, [camstarin, DMM, discrete]]
+
+  - id: vendor-winrc-tester
+    kind: vendor
+    question: What is the WinRC TesterPage wiring and what triggers does it define?
+    expect:
+      paths: [module-win-remote-control]
+      facts: [[TesterPage, GUI/TesterPage]]
+
+  # ------------------------------------------------------------------ listing
+  - id: list-secs-deos
+    kind: listing
+    question: List the DEOs in the secs category.
+    expect:
+      paths: [deos/secs/]
+      facts: [SecsS7F3DownloadProcessProgram]
+
+  - id: list-globals
+    kind: listing
+    question: Which GLOBAL binding parameters are registered in pac-common?
+    expect:
+      paths: [scenario/TiOutbound_]
+      facts: [TI-Outbound_OPCENTER, TI-Outbound_TIMS, TI-Outbound_SMS]
+
+  - id: list-providers
+    kind: listing
+    question: Which trigger providers exist (DeoProvider) and in which files?
+    expect:
+      paths: [TiOutbound.groovy, TiInbound.groovy]
+      facts: [TI-Outbound, TI-Inbound, GUI]
+
+  # ------------------------------------------------------------------ SECS equipment config
+  - id: secs-ceid-9520
+    kind: secs
+    question: What is CEID 9520 and which variables are reported with it?
+    expect:
+      paths: [config/xml/pac.xml]
+      facts: [AUTO-ALIGN-FIND-FAIL-SET, DeviceProcessedAndSkippedReport, [DevicesProcessed, DevicesSkipped]]
+
+  - id: secs-rptid-21
+    kind: secs
+    question: What does report RPTID 21 contain?
+    expect:
+      paths: [config/xml/pac.xml]
+      facts: [BarCodeReport, InputBarCode, OutputBarCode]
+
+  - id: secs-barcode-vid
+    kind: secs
+    question: What are the SVIDs and data types of the input and output barcode status variables?
+    expect:
+      paths: [config/xml/pac.xml]
+      facts: ["3304", "3305", [String, ascii, " A "]]
+
+  - id: secs-ec-commstate
+    kind: secs
+    question: What is EC DefaultCommunicationsState (VID and type)?
+    expect:
+      paths: [config/xml/pac.xml]
+      facts: ["1000", [Binary, "B"]]
+
+  - id: secs-alarm
+    kind: secs
+    question: What is alarm ALID 6778 and is it enabled?
+    expect:
+      paths: [config/xml/pac.xml]
+      facts: [ACC_ALIGNMENT_ERROR, [disabled, "enabled=false", not enabled, false]]
+
+  # ------------------------------------------------------------------ code tasks
+  - id: code-new-deo
+    kind: code
+    mode: code
+    question: >-
+      Add a new opcenter DEO OpcenterLogCarrierId that logs the CarrierId from its Parameters
+      binding, and wire it as the last step of TI-Outbound/Opcenter/NewCarrier.
+    expect:
+      diff_paths: [deos/opcenter/OpcenterLogCarrierId/OpcenterLogCarrierId_1.groovy, common-deo-opcenter/config/DeoWiringConfig_1.xml]
+      diff_has: ["@Deo", "@DeoExecute", "OpcenterLogCarrierId", Parameters]
+      verify_clean: true
+
+  - id: code-new-trigger
+    kind: code
+    mode: code
+    question: >-
+      Add a TI-Outbound/Opcenter trigger CarrierCleaned with a Parameters input to TiOutbound_OPCENTER
+      and a handler method that fires it, following the existing triggers in that file.
+    expect:
+      diff_paths: [TiOutbound_OPCENTER.groovy]
+      diff_has: ["@DeoTrigger", CarrierCleaned, notifyEvent]
+      verify_clean: true
+
+  - id: code-modify-deo
+    kind: code
+    mode: code
+    question: In OpcenterNewCarrier, log the carrier name at info level before the request is sent.
+    expect:
+      diff_paths: [OpcenterNewCarrier_1.groovy]
+      diff_has: [logger.info]
+      verify_clean: true
+
+  - id: code-in-answer
+    kind: code
+    question: Show me the skeleton of a new secs DEO that sends S1F1 (are you there) and which files I would need to change.
+    expect:
+      paths: [deos/secs/]
+      facts: ["@Deo", "@DeoExecute", [DeoWiringConfig, wiring]]
+
+  # ------------------------------------------------------------------ follow-ups
+  - id: followup-newcarrier
+    kind: followup
+    turns:
+      - What does the OpcenterNewCarrier DEO do?
+      - Which trigger runs it, and where is that trigger declared?
+    expect:
+      paths: [TiOutbound_OPCENTER.groovy]
+      facts: [TI-Outbound/Opcenter/NewCarrier, TiOutbound_OPCENTER]
+
+  # ------------------------------------------------------------------ not in the repos
+  - id: absent-kubernetes
+    kind: absent
+    question: How is pac-common deployed on Kubernetes with Helm charts?
+    expect:
+      absent: true
+
+  - id: absent-deo
+    kind: absent
+    question: What does the OpcenterTeleportWafer DEO do?
+    expect:
+      absent: true
