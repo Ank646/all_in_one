@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="GUI/OperatorMainPage/CreateJobClicked" triggerProviderId="GUI" triggerCategoryId="OperatorMainPage" triggerId="CreateJobClicked">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="7be51f49-e2d3-4b71-8b77-a4af3b80144c" deoId="EapValidateCoordinatedExecutionRequest" deoCategory="zam" id="20240607172142657" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="CoordinatedExecution" bindingParameterId="CoordinatedExecution" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                        <deoReference deoUuid="2966e126-f9b0-411f-8886-8da4e6092ce0" deoId="EapAddProcessJob" deoCategory="eap" id="20240524134655762" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="TiProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="PacUIPopup" bindingParameterId="PacUIPopup" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                        <deoReference deoUuid="63a2637c-9893-4bdc-bbf9-7578f949e97b" deoId="EapTriggerTrackInOperationIfNoActionRequired" deoCategory="eap" id="20240607095934747" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="DeoEventDispatcher" bindingParameterId="DeoEventDispatcher:Dispatcher" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/OperatorMainPage/DeleteClicked_PortList" triggerProviderId="GUI" triggerCategoryId="OperatorMainPage" triggerId="DeleteClicked_PortList">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="479e8e6c-39f2-4750-8df0-90ac14cad4c8" deoId="EapRemoveJob_PortList" deoCategory="ui" id="20240126144232314" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="EquipmentPortResource" bindingParameterId="EquipmentPortResource" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="TiProcessJob" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/OperatorMainPage/DeleteClicked" triggerProviderId="GUI" triggerCategoryId="OperatorMainPage" triggerId="DeleteClicked">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="079c6825-e089-4019-9dd9-64aa8f5b34fc" deoId="EapRemoveJob" deoCategory="ui" id="20240308152805301" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="ProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="ProcessJob" bindingParameterId="TiProcessJob" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMTP/SendEmailNotification" triggerProviderId="TI-Outbound" triggerCategoryId="SMTP" triggerId="SendEmailNotification">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="340f307a-fcd0-46af-ba9d-48ae13009b5c" deoId="SmtpSendEmail" deoCategory="smtp" id="20240408073231890" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmtpService" bindingParameterId="SmtpService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/FILE/FilePoller" triggerProviderId="TI-Inbound" triggerCategoryId="FILE" triggerId="FilePoller">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="47c7c55d-c8fb-476a-91c8-b070e80f400c" deoId="FILE_MoveSmbFile" deoCategory="delegate" id="20240409104221963" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiOutbound_FILE" bindingParameterId="TI-Outbound_FILE" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/MoveFile" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="MoveFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e070b226-49aa-4066-86af-624e6022cc30" deoId="JcifsMoveFile" deoCategory="jcifs" id="20240412111004739" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/MoveSmbFile" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="MoveSmbFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="ab121c15-bd0f-4c09-b5d0-042700e5a2a8" deoId="JcifsMoveSmbFile" deoCategory="jcifs" id="20240501112147307" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/ListFiles" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="ListFiles">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="a30b90bd-b2f0-40ad-bac8-ad71dfa643b5" deoId="JcifsListFiles" deoCategory="jcifs" id="20240724105912239" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/ReadFile" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="ReadFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="d4ac90b8-5450-4cf5-a35b-2da3d0369988" deoId="JcifsReadFile" deoCategory="jcifs" id="20240724124618290" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/SaveFile" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="SaveFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="b9b4eff4-00df-4b68-a3b1-cb6f33d4f185" deoId="JcifsSaveFile" deoCategory="jcifs" id="20240724145821960" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/DeleteFile" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="DeleteFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="4d5eb0f9-a916-4c13-a1b8-fe17b7bb4e9f" deoId="JcifsDeleteFile" deoCategory="jcifs" id="20240724155719870" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/UnTarArchiveFile" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="UnTarArchiveFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="507ce01c-a614-4889-ba04-083831c46e59" deoId="JcifsUnTarArchiveFile" deoCategory="jcifs" id="20240724170836224" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/UnZipArchiveFile" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="UnZipArchiveFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0cce141e-7509-4f4d-a464-6729bf840f64" deoId="JcifsUnZipArchiveFile" deoCategory="jcifs" id="20240724170936523" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/IsFileExists" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="IsFileExists">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="b7c75d18-55d0-4efb-8117-da95e47fc3bf" deoId="JcifsCheckFileExistence" deoCategory="jcifs" id="20240730151756312" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/CompressTarArchiveFile" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="CompressTarArchiveFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="dc9e92fc-f69b-4740-9bca-88a9618c5221" deoId="JcifsCompressTarArchiveFile" deoCategory="jcifs" id="20240731214307264" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/CompressZipArchiveFile" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="CompressZipArchiveFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="1b6b5eda-acf6-4218-8a41-24015b77d2f3" deoId="JcifsCompressZipArchiveFile" deoCategory="jcifs" id="20240731214302202" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SSH/ExecuteSSH" triggerProviderId="TI-Outbound" triggerCategoryId="SSH" triggerId="ExecuteSSH">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="83e224fd-c216-45fb-9333-176286fdf8b1" deoId="SshExecuteSSH" deoCategory="ssh" id="20260128104603227" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SSH/RetrieveFilesSFTP" triggerProviderId="TI-Outbound" triggerCategoryId="SSH" triggerId="RetrieveFilesSFTP">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="bd87cf5b-18e2-43df-9b58-b08e866155bf" deoId="SftpRetrieveFile" deoCategory="ssh" id="20260302135452090" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SSH/SendFilesSFTP" triggerProviderId="TI-Outbound" triggerCategoryId="SSH" triggerId="SendFilesSFTP">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="806a7953-77bf-4388-91a8-cd5a84d85820" deoId="SftpSendFile" deoCategory="ssh" id="20260302143645926" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SSH/ListFilesSFTP" triggerProviderId="TI-Outbound" triggerCategoryId="SSH" triggerId="ListFilesSFTP">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="d21c2eb7-c617-4b33-a27a-1358be596fca" deoId="SftpListFile" deoCategory="ssh" id="20260303151107896" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SSH/RetrieveAndArchiveFilesSFTP" triggerProviderId="TI-Outbound" triggerCategoryId="SSH" triggerId="RetrieveAndArchiveFilesSFTP">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="43635d3a-70c3-4bc9-a42d-a0db482cc70a" deoId="SftpRetrieveAndArchiveFile" deoCategory="ssh" id="20260304093341428" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/IsFolderExists" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="IsFolderExists">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0ce6a5f2-dd45-4836-9477-e4458df4a972" deoId="JcifsCheckFolderExistence" deoCategory="jcifs" id="20260520102251297" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/FILE/CreateFolder" triggerProviderId="TI-Outbound" triggerCategoryId="FILE" triggerId="CreateFolder">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="4df2e079-6a23-427b-b6b6-0924155959f0" deoId="JcifsCreateFolder" deoCategory="jcifs" id="20260520102309476" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="FileService" bindingParameterId="FileService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ui" path="ui/EapUpdateContainerStatus" version="1" type="GROOVY" id="EapUpdateContainerStatus" uuid="0bbc944e-76ce-499d-b371-90b86c535698"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tools" path="tools\UtilityGenerateRestClientResponseClass" version="1" type="GROOVY" id="UtilityGenerateRestClientResponseClass" uuid="b724c7ca-4524-4e27-a042-b02470203567"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs\JcifsTransferFile" version="1" type="GROOVY" id="JcifsTransferFile" uuid="3ee67966-7585-3746-b14b-ca765cb14f6e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="smtp" path="smtp/SmtpSendEmail" version="1" type="GROOVY" id="SmtpSendEmail" uuid="340f307a-fcd0-46af-ba9d-48ae13009b5c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SMTP_SendEmailNotification" version="1" type="GROOVY" id="SMTP_SendEmailNotification" uuid="6a6d2c42-c1f6-470f-bc2c-101c71b72e95"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifFilePoller" version="1" type="GROOVY" id="JcifFilePoller" uuid="3cfbe655-055a-4d2f-9275-9e25c1d3118b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsMoveFile" version="1" type="GROOVY" id="JcifsMoveFile" uuid="e070b226-49aa-4066-86af-624e6022cc30"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsMoveSmbFile" version="1" type="GROOVY" id="JcifsMoveSmbFile" uuid="ab121c15-bd0f-4c09-b5d0-042700e5a2a8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapResetEquipmentAssignment" version="1" type="GROOVY" id="EapResetEquipmentAssignment" uuid="2bfd0fbc-bc37-49d9-b802-cac10a8610fd"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="debug" path="debug/EapDeoTriggerTroubleshootingForConnectionTest" version="1" type="GROOVY" id="EapDeoTriggerTroubleshootingForConnectionTest" uuid="66d7709b-5bc9-41ad-a3ce-a30859f44fa7"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SCENARIO_PreProcessValidation" version="1" type="GROOVY" id="SCENARIO_PreProcessValidation" uuid="bebbcaa1-3461-4673-8fd9-0c2b34a2da7e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SCENARIO_SetupProcessJob" version="1" type="GROOVY" id="SCENARIO_SetupProcessJob" uuid="8c5f3d8f-10f6-4fa8-9e41-f71fd1033125"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SCENARIO_StartProcessJob" version="1" type="GROOVY" id="SCENARIO_StartProcessJob" uuid="b06b0f46-dd3a-4cb3-868a-8050b6495f87"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SCENARIO_CompleteLotTask" version="1" type="GROOVY" id="SCENARIO_CompleteLotTask" uuid="5f701e41-3ea7-4a33-9f06-d559c253050f"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapSetLotState" version="1" type="GROOVY" id="EapSetLotState" uuid="fccf4309-1b8f-4369-9393-e9588b08cd78"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapSetItemState" version="1" type="GROOVY" id="EapSetItemState" uuid="82c258bb-99d6-4b49-bca6-4d10c5f24ee5"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapValidateIsMachineIdle" version="1" type="GROOVY" id="EapValidateIsMachineIdle" uuid="f9e1a7d4-3cda-4d75-982d-3685edeb23a0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapValidateLotRemainInProcessing" version="1" type="GROOVY" id="EapValidateLotRemainInProcessing" uuid="d3bc84cb-9224-4239-93c8-83548ceeb72f"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="zam" path="zam\EapSetReadyForCoordinatedExecution" version="1" type="GROOVY" id="EapSetReadyForCoordinatedExecution" uuid="5f3d67c9-de53-4355-a48f-aeea1025a1fd"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="zam" path="zam/EapValidateCoordinatedExecutionRequest" version="1" type="GROOVY" id="EapValidateCoordinatedExecutionRequest" uuid="7be51f49-e2d3-4b71-8b77-a4af3b80144c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapAddProcessJob" version="1" type="GROOVY" id="EapAddProcessJob" uuid="2966e126-f9b0-411f-8886-8da4e6092ce0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapSetStartReadyContainer" version="1" type="GROOVY" id="EapSetStartReadyContainer" uuid="36f78e57-77af-4342-8103-9fc958168efc"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\FILE_MoveSmbFile" version="1" type="GROOVY" id="FILE_MoveSmbFile" uuid="47c7c55d-c8fb-476a-91c8-b070e80f400c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\FILE_MoveFile" version="1" type="GROOVY" id="FILE_MoveFile" uuid="472a1e20-510e-3734-b2ca-7e9a0e992a27"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapTriggerTrackInOperationIfNoActionRequired" version="1" type="GROOVY" id="EapTriggerTrackInOperationIfNoActionRequired" uuid="63a2637c-9893-4bdc-bbf9-7578f949e97b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="debug" path="debug\GetConsumerDataTest" version="1" type="GROOVY" id="GetConsumerDataTest" uuid="a25c9088-374f-4de1-962d-fb07ef9ee088"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="debug" path="debug\KafkaProducerTest" version="1" type="GROOVY" id="KafkaProducerTest" uuid="56d8dc17-8f1b-417e-956e-a8de86fba000"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="debug" path="debug\KafkaResponseToRequestTest" version="1" type="GROOVY" id="KafkaResponseToRequestTest" uuid="8c5c26f2-5934-4a1c-85ba-b12bb77c6b5c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ui" path="ui\RetrieveAndRedirectPacOmInstanceUrl" version="1" type="GROOVY" id="RetrieveAndRedirectPacOmInstanceUrl" uuid="3a8e065c-b7ae-3868-99f4-7351becfe9c2"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="debug" path="debug\SetupEquipmentPortResource" version="1" type="GROOVY" id="SetupEquipmentPortResource" uuid="f7032e20-eb9d-493e-8c35-59b893f38b2a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ui" path="ui\EapRemoveJob_PortList" version="1" type="GROOVY" id="EapRemoveJob_PortList" uuid="479e8e6c-39f2-4750-8df0-90ac14cad4c8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ui" path="ui\EapRemoveJob" version="1" type="GROOVY" id="EapRemoveJob" uuid="079c6825-e089-4019-9dd9-64aa8f5b34fc"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapValidateOpcenterEquipmentState" version="1" type="GROOVY" id="EapValidateOpcenterEquipmentState" uuid="336dd6c6-d3f3-4720-9f43-965eb4c46294"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapUpdateConnectionState" version="1" type="GROOVY" id="EapUpdateConnectionState" uuid="e74c6806-9637-42a8-872d-7e12968ebaab"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="debug" path="debug\EapUpdatePortStateForTesting" version="1" type="GROOVY" id="EapUpdatePortStateForTesting" uuid="2ee76518-16a0-42e3-911a-c9230b03938a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapAutoCleanProcessJob" version="1" type="GROOVY" id="EapAutoCleanProcessJob" uuid="29498bb1-c733-4e25-96e1-e37ea8e965a5"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsListFiles" version="1" type="GROOVY" id="JcifsListFiles" uuid="a30b90bd-b2f0-40ad-bac8-ad71dfa643b5"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsReadFile" version="1" type="GROOVY" id="JcifsReadFile" uuid="d4ac90b8-5450-4cf5-a35b-2da3d0369988"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsSaveFile" version="1" type="GROOVY" id="JcifsSaveFile" uuid="b9b4eff4-00df-4b68-a3b1-cb6f33d4f185"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsDeleteFile" version="1" type="GROOVY" id="JcifsDeleteFile" uuid="4d5eb0f9-a916-4c13-a1b8-fe17b7bb4e9f"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsUnTarArchiveFile" version="1" type="GROOVY" id="JcifsUnTarArchiveFile" uuid="507ce01c-a614-4889-ba04-083831c46e59"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsUnZipArchiveFile" version="1" type="GROOVY" id="JcifsUnZipArchiveFile" uuid="0cce141e-7509-4f4d-a464-6729bf840f64"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsCheckFileExistence" version="1" type="GROOVY" id="JcifsCheckFileExistence" uuid="b7c75d18-55d0-4efb-8117-da95e47fc3bf"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsCompressTarArchiveFile" version="1" type="GROOVY" id="JcifsCompressTarArchiveFile" uuid="dc9e92fc-f69b-4740-9bca-88a9618c5221"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsCompressZipArchiveFile" version="1" type="GROOVY" id="JcifsCompressZipArchiveFile" uuid="1b6b5eda-acf6-4218-8a41-24015b77d2f3"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapStoreCurrentContainerId" version="1" type="GROOVY" id="EapStoreCurrentContainerId" uuid="eeb79a6d-d862-4331-a347-247dd29c2daf"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapSingleLotProcessing" version="1" type="GROOVY" id="EapSingleLotProcessing" uuid="f612a9a9-f3ef-4f21-9181-d476f850cf44"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tools" path="tools/UtilityCreateContainerForTesting" version="1" type="GROOVY" id="UtilityCreateContainerForTesting" uuid="35925402-3fae-480a-8d42-151288a147a6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ui" path="ui/EapReturnTrackInSuccess" version="1" type="GROOVY" id="EapReturnTrackInSuccess" uuid="a9e07eb4-bd94-4851-84b6-7afb7a88a23e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapEnforceCarrierAssociation" version="1" type="GROOVY" id="EapEnforceCarrierAssociation" uuid="8a5d0f3f-00d1-4af6-b2b3-8e88cb4993fd"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="kafka" path="kafka/AutoCreateKafkaTopic" version="1" type="GROOVY" id="AutoCreateKafkaTopic" uuid="e0e2b559-589a-4172-9b69-45f247616646"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapCleanupStrayJobs" version="1" type="GROOVY" id="EapCleanupStrayJobs" uuid="0594bc21-eb40-30db-b57c-b0b210958dc1"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SCENARIO_TrackIn" version="1" type="GROOVY" id="SCENARIO_TrackIn" uuid="15f43fb6-43c3-4209-9250-3b2ac271db02"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SCENARIO_TrackOut" version="1" type="GROOVY" id="SCENARIO_TrackOut" uuid="ac10b321-84dc-41a9-a6b9-e65f055ecdfa"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SCENARIO_MoveOut" version="1" type="GROOVY" id="SCENARIO_MoveOut" uuid="4f45099d-7141-4048-bc26-0b78d06b6a84"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapUploadPacApplicationPackage" version="1" type="GROOVY" id="EapUploadPacApplicationPackage" uuid="45bd2505-7d21-4fda-92aa-250b9bc10f1e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapFilterChamberToValidate" version="1" type="GROOVY" id="EapFilterChamberToValidate" uuid="94733f51-d19a-3e1c-842c-4ca2607dab16"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SCENARIO_GUI_TrackIn" version="1" type="GROOVY" id="SCENARIO_GUI_TrackIn" uuid="70a3739e-7fe1-357c-b9a9-48ca27908184"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ssh" path="ssh\SshExecuteSSH" version="1" type="GROOVY" id="SshExecuteSSH" uuid="83e224fd-c216-45fb-9333-176286fdf8b1"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ssh" path="ssh\SftpRetrieveFile" version="1" type="GROOVY" id="SftpRetrieveFile" uuid="bd87cf5b-18e2-43df-9b58-b08e866155bf"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ssh" path="ssh\SftpSendFile" version="1" type="GROOVY" id="SftpSendFile" uuid="806a7953-77bf-4388-91a8-cd5a84d85820"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ssh" path="ssh\SftpListFile" version="1" type="GROOVY" id="SftpListFile" uuid="d21c2eb7-c617-4b33-a27a-1358be596fca"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ssh" path="ssh\SftpRetrieveAndArchiveFile" version="1" type="GROOVY" id="SftpRetrieveAndArchiveFile" uuid="43635d3a-70c3-4bc9-a42d-a0db482cc70a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapAssignPort" version="1" type="GROOVY" id="EapAssignPort" uuid="601fbdaa-c976-452e-b471-aaa4238a0f5a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsCheckFolderExistence" version="1" type="GROOVY" id="JcifsCheckFolderExistence" uuid="0ce6a5f2-dd45-4836-9477-e4458df4a972"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="jcifs" path="jcifs/JcifsCreateFolder" version="1" type="GROOVY" id="JcifsCreateFolder" uuid="4df2e079-6a23-427b-b6b6-0924155959f0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ui" path="ui/EapReturnTrackOutSuccess" version="1" type="GROOVY" id="EapReturnTrackOutSuccess" uuid="1c40975d-d065-4c00-8b17-49d23b91c849"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapEnforceLotBinsInProcess" version="1" type="GROOVY" id="EapEnforceLotBinsInProcess" uuid="d35655b6-08e8-490f-adf2-14ee44e1d739"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapEnforceSecsExceptionSmtp" version="1" type="GROOVY" id="EapEnforceSecsExceptionSmtp" uuid="3bac4d99-dfe2-4531-b8ea-cbdc0e0a8d1e"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

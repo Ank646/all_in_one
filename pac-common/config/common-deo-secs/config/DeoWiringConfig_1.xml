@@ -1,0 +1,866 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/Equipment/S7F19_RequestProcessProgramList" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S7F19_RequestProcessProgramList">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="256ea344-5906-4112-81b3-be5ac154345e" deoId="SecsS7F19RequestProcessProgramList" deoCategory="secs" id="20240410143551020" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="PpidList" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S7F3_DownloadProcessProgram" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S7F3_DownloadProcessProgram">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="1414255b-2f77-4c3c-95b0-d74174b4a8e2" deoId="SecsS7F3DownloadProcessProgram" deoCategory="secs" id="20240306185249259" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S7F17_DeleteProcessProgram" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S7F17_DeleteProcessProgram">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="8fd7b554-663c-4127-be63-83f33d5a6aaa" deoId="SecsS7F17DeleteProcessProgram" deoCategory="secs" id="20240306200924913" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S7F5_UploadProcessProgram" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S7F5_UploadProcessProgram">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="91f66eeb-c386-4f4f-a218-f25e5a771515" deoId="SecsS7F5UploadProcessProgram" deoCategory="secs" id="20240410143832054" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2Fx_SynchronizeEventReport" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2Fx_SynchronizeEventReport">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="1a491c05-33d1-436f-9b1d-d8e4483f00cc" deoId="SecsS2F3xSyncEquipment" deoCategory="secs" id="20240412105046449" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S5F3_SynchronizeAlarm" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S5F3_SynchronizeAlarm">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="8bf1dd1d-33ad-4df0-a902-b62f2824e48d" deoId="SecsS5F3SyncAlarm" deoCategory="secs" id="20240412133027158" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F31_SetEquipmentTime" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F31_SetEquipmentTime">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="49e3aad5-cae9-4e2d-9e0a-8c509c1565df" deoId="SecsS2F31SetEquipmentTime" deoCategory="secs" id="20240412160551940" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S1F3_QueryVariableValue" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S1F3_QueryVariableValue">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0f15d2b7-3214-4c93-a8ad-10f62d761ef8" deoId="SecsS1F3QueryVariableValue" deoCategory="secs" id="20240413210042609" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F21_SendRemoteCommand" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F21_SendRemoteCommand">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="78740723-191c-402a-9a5f-a596c04f7499" deoId="SecsS2F21SendRemoteCommand" deoCategory="secs" id="20240414092530825" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S10F3_SendTerminalMessage" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S10F3_SendTerminalMessage">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="cd58bc6c-bfac-4f93-97c9-4f0b9f5053cc" deoId="SecsS10F3SendTerminalMessage" deoCategory="secs" id="20240414104140364" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F15_SetEquipmentConstant" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F15_SetEquipmentConstant">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="292b6fa2-a817-4a20-b345-bd22bafa9876" deoId="SecsS2F15SetEquipmentConstant" deoCategory="secs" id="20240414121228242" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F41_SelectProcessProgram" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F41_SelectProcessProgram">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="c552398e-b53b-48ba-a064-48045b5ac9b2" deoId="SecsS2F41SelectProcessProgram" deoCategory="secs" id="20240414142818385" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F41_StartEquipment" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F41_StartEquipment">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="1d53e7a0-926f-4a86-b095-d38b42cb5650" deoId="SecsS2F41StartEquipment" deoCategory="secs" id="20240414144614858" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F41_StopEquipment" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F41_StopEquipment">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="47b7e0dd-fbb8-46a2-bc3f-d2ecd4e2b113" deoId="SecsS2F41StopEquipment" deoCategory="secs" id="20240414144618832" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S3F17_ProceedWithCarrier" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S3F17_ProceedWithCarrier">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="05ad1fd8-ab3b-49f7-a8b7-2223be9b9e04" deoId="SecsS3F17ProceedWithCarrier" deoCategory="secs" id="20240414145919049" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F23_StartTraceData" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F23_StartTraceData">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="1085c7dc-e8c1-4f6b-a983-d7f6c59ab4cd" deoId="SecsS2F23StartTraceReport" deoCategory="secs" id="20240415132139124" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F23_StopTraceData" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F23_StopTraceData">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e127c139-98a1-4d65-bd1a-9bffcbd17daa" deoId="SecsS2F23StopTraceReport" deoCategory="secs" id="20240415132236973" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S3F25_ReserveAtPort" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S3F25_ReserveAtPort">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="99d6dc62-5691-41f4-af53-b72fdeac7587" deoId="SecsS3F25ReserveAtPort" deoCategory="secs" id="20240417150213492" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S16F27_ControlJobCommand" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S16F27_ControlJobCommand">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="50dc0ebb-f349-4850-8632-3a1e9d329a46" deoId="SecsS16F27ControlJobCommandRequest" deoCategory="secs" id="20240422110714071" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S14F9_CreateControlJob" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S14F9_CreateControlJob">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="ea4cb336-6008-4b35-9532-06e81f93ff17" deoId="SecsS14F9CreateControlJob" deoCategory="secs" id="20240422222818514" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S16F21_ProcessJobGetSpace" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S16F21_ProcessJobGetSpace">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="70446dfa-ccdd-450b-b4ca-a7a4039a9a7e" deoId="SecsS16F21ProcessJobGetSpace" deoCategory="secs" id="20240423094621943" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S16F15_ProcessJobMultiCreateWithCarriers" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S16F15_ProcessJobMultiCreateWithCarriers">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="4d2f9aec-5757-4b57-829b-3c180f0aeb73" deoId="SecsS16F15ProcessJobMultiCreateWithCarriers" deoCategory="secs" id="20240423094627903" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F41_ResetStatistic" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F41_ResetStatistic">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="06ab5793-1acb-41a9-bc49-70ecd1e48349" deoId="SecsS2F41ResetStatistic" deoCategory="secs" id="20240424112428338" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S3F17_CancelCarrier" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S3F17_CancelCarrier">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="2abb10b5-cea8-4793-9675-8841620c6b02" deoId="SecsS3F17CancelCarrier" deoCategory="secs" id="20240426154602852" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F41_GeneralHostCommand" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F41_GeneralHostCommand">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="4cda8c00-69c2-4076-acee-ab337996ef68" deoId="SecsS2F41SendGeneralHostCommand" deoCategory="secs" id="20240509160951935" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S10F5_SendTerminalMessageMultiBlock" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S10F5_SendTerminalMessageMultiBlock">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e2099bda-aebf-4625-8886-e6afa5cf362e" deoId="SecsS10F5SendTerminalMessageMultiBlock" deoCategory="secs" id="20240510141738746" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S7F1_ProcessProgramLoadInquire" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S7F1_ProcessProgramLoadInquire">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="a9e7db55-7c28-497f-8a27-4b1c093837b8" deoId="SecsS7F1ProcessProgramLoadInquire" deoCategory="secs" id="20240715120826995" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F41_GeneralHostCommandWithSecsComponent" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F41_GeneralHostCommandWithSecsComponent">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="7674fe97-1768-455d-b733-a382a44f7832" deoId="SecsS2F41RemoteCommandWithSecsComponent" deoCategory="secs" id="20240816181414276" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="ServiceName" type="java.lang.String" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:string"></value>
+</bindingParameter>
+                            </bindingParameters>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F13_EquipmentConstantRequest" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F13_EquipmentConstantRequest">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="ddbeaa80-7159-488e-8191-026ce9ccfbf2" deoId="SecsS2F13EquipmentConstantRequest" deoCategory="secs" id="20241105214417265" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S3F17_CarrierAction" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S3F17_CarrierAction">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="83158270-cddb-4f5e-95fa-a4613c649e32" deoId="SecsS3F17CarrierAction" deoCategory="secs" id="20250317085208545" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S16F3_ProcessJobCreate" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S16F3_ProcessJobCreate">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="c29e370c-da7e-46ab-b63c-5cd2e037f124" deoId="SecsS16F3ProcessJobCreate" deoCategory="secs" id="20250325083623431" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S16F11_ProcessJobCreateEnhance" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S16F11_ProcessJobCreateEnhance">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="fcca0e6f-4a44-4649-8069-46b40f85de2c" deoId="SecsS16F11ProcessJobCreateEnhance" deoCategory="secs" id="20250428174315305" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S16F5_ProcessJobCommand" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S16F5_ProcessJobCommand">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e9f1338c-7a0e-4b5e-b55d-5f8b71f94d50" deoId="SecsS16F5ProcessJobCommand" deoCategory="secs" id="20250429100007175" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S2F41_GeneralHostCommandWithReturnAck" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S2F41_GeneralHostCommandWithReturnAck">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="9ddc1cc6-05bc-4163-8aaf-d0508e962de3" deoId="SecsS2F41RemoteCommandWithReturnAck" deoCategory="secs" id="20250717093812243" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S7F23_FormattedProcessProgramSend" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S7F23_FormattedProcessProgramSend">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e7cca218-3fb6-3001-921b-1e0826044e99" deoId="SecsS7F23FormattedProcessProgramSend" deoCategory="secs" id="20250725092910468" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S7F25_FormattedProcessProgramRequest" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S7F25_FormattedProcessProgramRequest">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="4efb0ccd-e315-3d44-ae8b-934ea2edc160" deoId="SecsS7F25FormattedProcessProgramRequest" deoCategory="secs" id="20250725092917394" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S16F15_ProcessJobMultiCreateWithCarriersRecipeParam" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S16F15_ProcessJobMultiCreateWithCarriersRecipeParam">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="5b0f8eb5-1b06-41a1-a064-aa38ce2860c7" deoId="SecsS16F15ProcessJobMultiCreateWithCarriersRecipeParam" deoCategory="secs" id="20250727155712851" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S14F1_GetAttr" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S14F1_GetAttr">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="7f1512bf-7f33-3008-8667-59483feabce4" deoId="SecsS14F1GetAttr" deoCategory="secs" id="20250805142831350" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/Equipment/S16F17_ProcessJobDequeue" triggerProviderId="TI-Outbound" triggerCategoryId="Equipment" triggerId="S16F17_ProcessJobDequeue">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="68897804-1430-450d-a993-696143342f28" deoId="SecsS16F17PRJobDequeue" deoCategory="secs" id="20250805164641987" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="ServiceName" bindingParameterId="SecsServiceName" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="debug" path="debug/EapDeoTriggerTroubleshooting" version="1" type="GROOVY" id="EapDeoTriggerTroubleshooting" uuid="d84d380f-5d51-4215-b8f6-4ed6e11000a7"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="debug" path="debug\EapUpdateAccessModeTest" version="1" type="GROOVY" id="EapUpdateAccessModeTest" uuid="e75c245f-6cc7-48ae-a2c1-68de8ad4372b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="debug" path="debug\PopUpSecsMessage" version="1" type="GROOVY" id="PopUpSecsMessage" uuid="7dceb174-f0ee-4bd0-ae8a-4ec5d38275fa"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SECS_S2Fx_SynchronizeEventReport" version="1" type="GROOVY" id="SECS_S2Fx_SynchronizeEventReport" uuid="6fb90f12-f4c8-4089-8e1e-5203bca1c668"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SECS_S5F3_SynchronizeAlarm" version="1" type="GROOVY" id="SECS_S5F3_SynchronizeAlarm" uuid="fda51003-f672-4f6b-9a02-0d29790ca803"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SECS_S2F31_SetEquipmentTime" version="1" type="GROOVY" id="SECS_S2F31_SetEquipmentTime" uuid="63ff41a9-d152-4508-b186-f5ebc32c0ff6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS2F31SetEquipmentTime" version="1" type="GROOVY" id="SecsS2F31SetEquipmentTime" uuid="49e3aad5-cae9-4e2d-9e0a-8c509c1565df"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS2F3xSyncEquipment" version="1" type="GROOVY" id="SecsS2F3xSyncEquipment" uuid="1a491c05-33d1-436f-9b1d-d8e4483f00cc"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS5F3SyncAlarm" version="1" type="GROOVY" id="SecsS5F3SyncAlarm" uuid="8bf1dd1d-33ad-4df0-a902-b62f2824e48d"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS7F17DeleteProcessProgram" version="1" type="GROOVY" id="SecsS7F17DeleteProcessProgram" uuid="8fd7b554-663c-4127-be63-83f33d5a6aaa"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS7F19RequestProcessProgramList" version="1" type="GROOVY" id="SecsS7F19RequestProcessProgramList" uuid="256ea344-5906-4112-81b3-be5ac154345e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS7F3DownloadProcessProgram" version="1" type="GROOVY" id="SecsS7F3DownloadProcessProgram" uuid="1414255b-2f77-4c3c-95b0-d74174b4a8e2"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SCENARIO_AlarmHandler" version="1" type="GROOVY" id="SCENARIO_AlarmHandler" uuid="f29c7df3-a6f4-4390-9bc9-604b1967b6ea"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SCENARIO_EventHandler" version="1" type="GROOVY" id="SCENARIO_EventHandler" uuid="8d6e111f-f304-466a-bf84-19bdc92ceb13"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS7F5UploadProcessProgram" version="1" type="GROOVY" id="SecsS7F5UploadProcessProgram" uuid="91f66eeb-c386-4f4f-a218-f25e5a771515"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS1F3QueryVariableValue" version="1" type="GROOVY" id="SecsS1F3QueryVariableValue" uuid="0f15d2b7-3214-4c93-a8ad-10f62d761ef8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS2F21SendRemoteCommand" version="1" type="GROOVY" id="SecsS2F21SendRemoteCommand" uuid="78740723-191c-402a-9a5f-a596c04f7499"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS10F3SendTerminalMessage" version="1" type="GROOVY" id="SecsS10F3SendTerminalMessage" uuid="cd58bc6c-bfac-4f93-97c9-4f0b9f5053cc"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS2F15SetEquipmentConstant" version="1" type="GROOVY" id="SecsS2F15SetEquipmentConstant" uuid="292b6fa2-a817-4a20-b345-bd22bafa9876"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS2F41SelectProcessProgram" version="1" type="GROOVY" id="SecsS2F41SelectProcessProgram" uuid="c552398e-b53b-48ba-a064-48045b5ac9b2"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS2F41StartEquipment" version="1" type="GROOVY" id="SecsS2F41StartEquipment" uuid="1d53e7a0-926f-4a86-b095-d38b42cb5650"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS2F41StopEquipment" version="1" type="GROOVY" id="SecsS2F41StopEquipment" uuid="47b7e0dd-fbb8-46a2-bc3f-d2ecd4e2b113"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SECS_S2F41_StartEquipment" version="1" type="GROOVY" id="SECS_S2F41_StartEquipment" uuid="db37017e-1977-4fd8-8a01-8618c5196ba1"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SECS_S1F3_QueryVariableValue" version="1" type="GROOVY" id="SECS_S1F3_QueryVariableValue" uuid="52711fd1-bc1c-49ac-877d-72627211aebe"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SECS_S2F15_SetEquipmentConstant" version="1" type="GROOVY" id="SECS_S2F15_SetEquipmentConstant" uuid="672e04cd-2aee-4d95-ad4e-6cbb8e2c4f86"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SECS_S2F21_SendRemoteCommand" version="1" type="GROOVY" id="SECS_S2F21_SendRemoteCommand" uuid="10068b1d-faed-491a-a254-e4aea25afadf"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SECS_S2F41_SelectProcessProgram" version="1" type="GROOVY" id="SECS_S2F41_SelectProcessProgram" uuid="23f28ea5-b6b8-4e04-8de6-5cb5289d62b7"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SECS_S2F41_StopEquipment" version="1" type="GROOVY" id="SECS_S2F41_StopEquipment" uuid="0c66fd52-5397-4ed8-ad1e-0e3b5034bf2b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS3F17ProceedWithCarrier" version="1" type="GROOVY" id="SecsS3F17ProceedWithCarrier" uuid="05ad1fd8-ab3b-49f7-a8b7-2223be9b9e04"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS2F23StartTraceReport" version="1" type="GROOVY" id="SecsS2F23StartTraceReport" uuid="1085c7dc-e8c1-4f6b-a983-d7f6c59ab4cd"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS2F23StopTraceReport" version="1" type="GROOVY" id="SecsS2F23StopTraceReport" uuid="e127c139-98a1-4d65-bd1a-9bffcbd17daa"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SECS_S2F23_TraceReport" version="1" type="GROOVY" id="SECS_S2F23_TraceReport" uuid="9c65502e-5d75-4077-9b5a-fab7246a2110"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS3F25ReserveAtPort" version="1" type="GROOVY" id="SecsS3F25ReserveAtPort" uuid="99d6dc62-5691-41f4-af53-b72fdeac7587"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapRequestProcessJobCreation" version="1" type="GROOVY" id="EapRequestProcessJobCreation" uuid="85ea861e-350c-4b06-877a-d102b39f3e68"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS16F21ProcessJobGetSpace" version="1" type="GROOVY" id="SecsS16F21ProcessJobGetSpace" uuid="70446dfa-ccdd-450b-b4ca-a7a4039a9a7e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS16F15ProcessJobMultiCreateWithCarriers" version="1" type="GROOVY" id="SecsS16F15ProcessJobMultiCreateWithCarriers" uuid="4d2f9aec-5757-4b57-829b-3c180f0aeb73"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS16F27ControlJobCommandRequest" version="1" type="GROOVY" id="SecsS16F27ControlJobCommandRequest" uuid="50dc0ebb-f349-4850-8632-3a1e9d329a46"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapRequestControlJobStart" version="1" type="GROOVY" id="EapRequestControlJobStart" uuid="f2610b80-f8dd-40fb-bc15-517f9c572afd"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapRequestControlJobCreate" version="1" type="GROOVY" id="EapRequestControlJobCreate" uuid="5b53c2a8-76c5-4a8d-823a-bfa71625d09b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SCENARIO_S7F5_UploadProcessProgram" version="1" type="GROOVY" id="SCENARIO_S7F5_UploadProcessProgram" uuid="fe498b5f-971d-4fe6-a704-b5ffecc9eef0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS14F9CreateControlJob" version="1" type="GROOVY" id="SecsS14F9CreateControlJob" uuid="ea4cb336-6008-4b35-9532-06e81f93ff17"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SCENARIO_S14F1_GetCalibrationData" version="1" type="GROOVY" id="SCENARIO_S14F1_GetCalibrationData" uuid="9da437bf-7d76-4101-85c1-0eb4965076f7"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapResetEquipmentStatisticCounter" version="1" type="GROOVY" id="EapResetEquipmentStatisticCounter" uuid="53c21228-3113-4786-9852-e9dc29ebf62d"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS2F41ResetStatistic" version="1" type="GROOVY" id="SecsS2F41ResetStatistic" uuid="06ab5793-1acb-41a9-bc49-70ecd1e48349"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS3F17CancelCarrier" version="1" type="GROOVY" id="SecsS3F17CancelCarrier" uuid="2abb10b5-cea8-4793-9675-8841620c6b02"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS2F41SendGeneralHostCommand" version="1" type="GROOVY" id="SecsS2F41SendGeneralHostCommand" uuid="4cda8c00-69c2-4076-acee-ab337996ef68"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SECS_S2F41_SendGeneralHostCommand" version="1" type="GROOVY" id="SECS_S2F41_SendGeneralHostCommand" uuid="a86566d0-304a-452e-b007-f170d82277cb"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS10F5SendTerminalMessageMultiBlock" version="1" type="GROOVY" id="SecsS10F5SendTerminalMessageMultiBlock" uuid="e2099bda-aebf-4625-8886-e6afa5cf362e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapSetLotDetailsEquipmentConstant" version="1" type="GROOVY" id="EapSetLotDetailsEquipmentConstant" uuid="4900b9bf-7123-4353-8731-e2022025def8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SECS_S7F3_DownloadProcessProgram" version="1" type="GROOVY" id="SECS_S7F3_DownloadProcessProgram" uuid="0bcff94e-62db-48a0-a112-97ff362ae288"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SECS_S7F19_RequestProcessProgramList" version="1" type="GROOVY" id="SECS_S7F19_RequestProcessProgramList" uuid="03d4b1d5-e56a-4ec8-b2e7-8bf05103a733"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapValidateControlState" version="1" type="GROOVY" id="EapValidateControlState" uuid="4637fd53-dad2-4c2e-b97f-2a4aa00f7d16"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapUpdateProcessState" version="1" type="GROOVY" id="EapUpdateProcessState" uuid="30382578-6abb-4ac0-bf64-5a8a2165719b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapUpdateControlState" version="1" type="GROOVY" id="EapUpdateControlState" uuid="e5568009-fa12-469b-b642-af70ef08d1b5"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsReserveEquipmentPort" version="1" type="GROOVY" id="SecsReserveEquipmentPort" uuid="c9aec3b6-0ec9-44c1-ba4f-a96cb721a745"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsRequestLoadedProcessProgram" version="1" type="GROOVY" id="SecsRequestLoadedProcessProgram" uuid="79d0e8f2-6fbe-4dd0-9b3f-b0c7c4dedbae"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsPerformProcessProgramSelection" version="1" type="GROOVY" id="SecsPerformProcessProgramSelection" uuid="2114774a-4e7a-4532-a128-b499c39c43cb"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS7F1ProcessProgramLoadInquire" version="1" type="GROOVY" id="SecsS7F1ProcessProgramLoadInquire" uuid="a9e7db55-7c28-497f-8a27-4b1c093837b8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SECS_S7F1_ProcessProgramLoadInquire" version="1" type="GROOVY" id="SECS_S7F1_ProcessProgramLoadInquire" uuid="c0635bb0-77a2-45a3-babb-345c6a85b4ef"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapQueryControlState" version="1" type="GROOVY" id="EapQueryControlState" uuid="d6061aaa-c0d8-48bf-bdab-9219cc19668f"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\EqpLoadProcessProgram" version="1" type="GROOVY" id="EqpLoadProcessProgram" uuid="458f4c29-7a60-383a-9368-5b8a77dbe601"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsPerformPPSelect" version="1" type="GROOVY" id="SecsPerformPPSelect" uuid="a8e2ddf8-712c-3ba1-ad20-f11ad727bd37"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapQueryProcessState" version="1" type="GROOVY" id="EapQueryProcessState" uuid="8d46041f-181f-415d-8639-0673a8848c37"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\EqpVerifyAndSelectRecipe" version="1" type="GROOVY" id="EqpVerifyAndSelectRecipe" uuid="558d46e0-4361-3a63-b201-57aefe27cfca"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS2F41RemoteCommandWithSecsComponent" version="1" type="GROOVY" id="SecsS2F41RemoteCommandWithSecsComponent" uuid="7674fe97-1768-455d-b733-a382a44f7832"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\SECS_S2F41_SendGeneralHostCommandWithSecsComponent" version="1" type="GROOVY" id="SECS_S2F41_SendGeneralHostCommandWithSecsComponent" uuid="91c14279-4dd2-4e2e-993b-b7eb921520bc"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapSubmitApcDataToKafka" version="1" type="GROOVY" id="EapSubmitApcDataToKafka" uuid="a8773a09-edcb-4b97-b3e6-bac5cab60038"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS2F13EquipmentConstantRequest" version="1" type="GROOVY" id="SecsS2F13EquipmentConstantRequest" uuid="ddbeaa80-7159-488e-8191-026ce9ccfbf2"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS3F17CarrierAction" version="1" type="GROOVY" id="SecsS3F17CarrierAction" uuid="83158270-cddb-4f5e-95fa-a4613c649e32"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS16F3ProcessJobCreate" version="1" type="GROOVY" id="SecsS16F3ProcessJobCreate" uuid="c29e370c-da7e-46ab-b63c-5cd2e037f124"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS16F11ProcessJobCreateEnhance" version="1" type="GROOVY" id="SecsS16F11ProcessJobCreateEnhance" uuid="fcca0e6f-4a44-4649-8069-46b40f85de2c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS16F5ProcessJobCommand" version="1" type="GROOVY" id="SecsS16F5ProcessJobCommand" uuid="e9f1338c-7a0e-4b5e-b55d-5f8b71f94d50"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsSendMessageFromFile" version="1" type="GROOVY" id="SecsSendMessageFromFile" uuid="28ae107e-7b58-3a84-99ee-d1857baba8fa"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS2F41RemoteCommandWithReturnAck" version="1" type="GROOVY" id="SecsS2F41RemoteCommandWithReturnAck" uuid="9ddc1cc6-05bc-4163-8aaf-d0508e962de3"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS7F23FormattedProcessProgramSend" version="1" type="GROOVY" id="SecsS7F23FormattedProcessProgramSend" uuid="e7cca218-3fb6-3001-921b-1e0826044e99"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS7F25FormattedProcessProgramRequest" version="1" type="GROOVY" id="SecsS7F25FormattedProcessProgramRequest" uuid="4efb0ccd-e315-3d44-ae8b-934ea2edc160"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS16F15ProcessJobMultiCreateWithCarriersRecipeParam" version="1" type="GROOVY" id="SecsS16F15ProcessJobMultiCreateWithCarriersRecipeParam" uuid="5b0f8eb5-1b06-41a1-a064-aa38ce2860c7"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsS14F1GetAttr" version="1" type="GROOVY" id="SecsS14F1GetAttr" uuid="7f1512bf-7f33-3008-8667-59483feabce4"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsS16F17PRJobDequeue" version="1" type="GROOVY" id="SecsS16F17PRJobDequeue" uuid="68897804-1430-450d-a993-696143342f28"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapCleanCJPJ" version="1" type="GROOVY" id="EapCleanCJPJ" uuid="3315cc9b-8464-4806-b5fe-d37c44bf7e62"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapCloseCarrierPlaceCommonPopupMessage" version="1" type="GROOVY" id="EapCloseCarrierPlaceCommonPopupMessage" uuid="bcf5df7e-3593-36aa-b827-e67e76ffedf6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapEventLogging" version="1" type="GROOVY" id="EapEventLogging" uuid="84234bec-3ad4-309d-8902-59056a53c7a5"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsPerformProcessProgramSelectionMultiEqp" version="1" type="GROOVY" id="SecsPerformProcessProgramSelectionMultiEqp" uuid="af29a894-2943-342f-a974-f7270b650e95"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapAlarmLogging" version="1" type="GROOVY" id="EapAlarmLogging" uuid="3e96cd05-cc16-45ea-a16e-0cf06eada7c0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapValidateEquipmentCounter" version="1" type="GROOVY" id="EapValidateEquipmentCounter" uuid="47eaf363-ac64-483b-b500-41ac60ff75ac"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SCENARIO_CriticalEventHandler" version="1" type="GROOVY" id="SCENARIO_CriticalEventHandler" uuid="98794c05-3883-45a8-a179-2d201cd63993"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/SCENARIO_CriticalAlarmHandler" version="1" type="GROOVY" id="SCENARIO_CriticalAlarmHandler" uuid="6f2afe49-cc5b-474f-8ac7-98e91f85b401"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapEnforceSecsExceptionEqp" version="1" type="GROOVY" id="EapEnforceSecsExceptionEqp" uuid="2e3ad873-ce3e-442c-bc47-9b20ff470d9a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsEventAllPublishToKafka" version="1" type="GROOVY" id="SecsEventAllPublishToKafka" uuid="045804e3-5202-47f8-b7b7-03802084c1fc"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsAlarmAllPublishToKafka" version="1" type="GROOVY" id="SecsAlarmAllPublishToKafka" uuid="7a8b9c0d-1e2f-3a4b-5c6d-7e8f9a0b1c2d"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="system" path="system/ReloadKafkaMappingCache" version="1" type="GROOVY" id="ReloadKafkaMappingCache" uuid="653e3943-a2bd-4d7f-b123-7c83e4791860"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

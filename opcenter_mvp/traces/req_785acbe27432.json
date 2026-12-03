@@ -1,0 +1,31 @@
+{
+  "request_id": "req_785acbe27432",
+  "question": "write a query to find which container is in which ti_rack",
+  "intent": "Intent.INVESTIGATION",
+  "start_time": 1794998547.2054958,
+  "end_time": 1794998612.135092,
+  "total_duration_ms": 64929.596185684204,
+  "nodes": [],
+  "total_llm_calls": 0,
+  "total_tool_calls": 0,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "total_tokens": 0,
+  "final_intent": "Intent.INVESTIGATION",
+  "final_confidence": 0.0,
+  "validation_passed": true,
+  "validation_errors": [],
+  "stages_executed": [
+    "router",
+    "investigation",
+    "query_writer",
+    "synthesis",
+    "query_execution_success",
+    "query_result_merge_success",
+    "validation"
+  ],
+  "generated_sql": "SELECT a.InstanceId as @header:name=\"InstanceId\":datatype=Object, a.ContainerId as @header:name=\"ContainerId\":datatype=String, a.ContainerName as @header:name=\"ContainerName\":datatype=String, rack.TI_RackName as @header:name=\"TI_RackName\":datatype=String\nFROM Container a\n\nJOIN CurrentStatus cs ON a.CurrentStatusId = cs.CurrentStatusId\nJOIN WorkflowStep wfs ON cs.WorkflowStepId = wfs.WorkflowStepId\nJOIN Spec s ON wfs.SpecId = s.SpecId\nLEFT JOIN ContainerTI_LotRacks con ON a.ContainerId = con.ContainerId\nLEFT JOIN TI_LotRacks tlr ON con.LotRackId = tlr.LotRackId\nLEFT JOIN TI_Rack rack ON tlr.RackId = rack.RackId\nORDER BY o.OperationName",
+  "query_executed": true,
+  "query_success": true,
+  "truncation_events": []
+}

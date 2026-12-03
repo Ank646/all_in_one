@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/CMS/CarrierCheckIn" triggerProviderId="TI-Outbound" triggerCategoryId="CMS" triggerId="CarrierCheckIn">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="7f3a1b2c-d4e5-4f6a-b7c8-d9e0f1a2b3c4" deoId="CmsCarrierCheckIn" deoCategory="cms" id="20260729100000001" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="CmsService" bindingParameterId="CmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/CMS/AssignOutgoingCarrier" triggerProviderId="TI-Outbound" triggerCategoryId="CMS" triggerId="AssignOutgoingCarrier">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="8f4b2c3d-e5f6-4a7b-c8d9-e0f1a2b3c4d5" deoId="CmsAssignOutgoingCarrier" deoCategory="cms" id="20260805100000001" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="CmsService" bindingParameterId="CmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="cms" path="cms\CmsCarrierCheckIn" version="1" type="GROOVY" id="CmsCarrierCheckIn" uuid="7f3a1b2c-d4e5-4f6a-b7c8-d9e0f1a2b3c4"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="cms" path="cms\CmsAssignOutgoingCarrier" version="1" type="GROOVY" id="CmsAssignOutgoingCarrier" uuid="8f4b2c3d-e5f6-4a7b-c8d9-e0f1a2b3c4d5"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

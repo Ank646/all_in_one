@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/SAPLabel/GetLotSTC" triggerProviderId="TI-Outbound" triggerCategoryId="SAPLabel" triggerId="GetLotSTC">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="764b448c-31da-4608-b592-f211e56e0bb6" deoId="SapGetLotSTC" deoCategory="sap" id="20260921163637187" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="LotSTC" bindingParameterId="LotSTC" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="SapLabelService" bindingParameterId="SapLabelRestClient:Service" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SAPLabel/GetSTCLabel" triggerProviderId="TI-Outbound" triggerCategoryId="SAPLabel" triggerId="GetSTCLabel">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="c7062a8c-8216-45a5-b2fd-9f829894ec45" deoId="SapGetSTCLabel" deoCategory="sap" id="20260922172050930" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SapLabelService" bindingParameterId="SapLabelRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="STCLabel" bindingParameterId="STCLabel" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SAPLabel/GetLotSuffix" triggerProviderId="TI-Outbound" triggerCategoryId="SAPLabel" triggerId="GetLotSuffix">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="f392290b-4b91-416e-b2f9-fa95ba4d8b0f" deoId="SapGetLotSuffix" deoCategory="sap" id="20260928104107069" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SapLabelService" bindingParameterId="SapLabelRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="LotSuffix" bindingParameterId="LotSuffix" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sap" path="sap/SapGetLotSTC" version="1" type="GROOVY" id="SapGetLotSTC" uuid="764b448c-31da-4608-b592-f211e56e0bb6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sap" path="sap/SapGetSTCLabel" version="1" type="GROOVY" id="SapGetSTCLabel" uuid="c7062a8c-8216-45a5-b2fd-9f829894ec45"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sap" path="sap/SapGetLotSuffix" version="1" type="GROOVY" id="SapGetLotSuffix" uuid="f392290b-4b91-416e-b2f9-fa95ba4d8b0f"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

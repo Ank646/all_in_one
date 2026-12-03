@@ -1,0 +1,139 @@
+:root {
+    --ti_green: #00ff00;
+    --ti_red: #fe0000;
+    --ti_yellow: #ebff00;
+    --ti_grey: var(--z_light-grey);
+}
+
+.status-block {
+    flex-direction: column;
+    z-index: 1;
+    width: 140px;
+    text-align: center;
+}
+
+.status-block__caption {
+    background-color: var(--z_white);
+    font-size: var(--lumo-font-size-s);
+    padding-left: var(--lumo-space-s);
+    padding-right: var(--lumo-space-s);
+}
+
+.status-block__state-label {
+    background-color: var(--z_white);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-online {
+    background-color: var(--ti_green);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-offline {
+    background-color: var(--ti_red);
+    color: var(--z_white);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-onlinelocal {
+    background-color: var(--ti_yellow);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-onlineremote {
+    background-color: var(--ti_green);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-offline {
+    background-color: var(--ti_red);
+    color: var(--z_white);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-unknown {
+    background-color: var(--ti_grey);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-isready2start {
+    background-color: var(--ti_yellow);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-isprocessing {
+    background-color: var(--ti_green);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-error {
+    background-color: var(--ti_red);
+    color: var(--z_white);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-manual {
+    background-color: var(--ti_yellow);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-auto {
+    background-color: var(--ti_green);
+    font-size: var(--lumo-font-size-s);
+    width: 100%;
+}
+
+.status-block__state-label-ready-to-load {
+    text-align: center;
+    background-color: var(--ti_green);
+    font-size: var(--lumo-font-size-s);
+}
+
+.status-block__state-label-waiting-for-host {
+    text-align: center;
+    background-color: var(--ti_yellow);
+    font-size: var(--lumo-font-size-s);
+}
+
+.status-block__state-label-ready-to-unload {
+    text-align: center;
+    background-color: var(--ti_green);
+    font-size: var(--lumo-font-size-s);
+}
+
+.status-block__state-label-in-service {
+    text-align: center;
+    background-color: var(--ti_green);
+    font-size: var(--lumo-font-size-s);
+}
+
+.status-block__state-label-transfer-blocked {
+    text-align: center;
+    background-color: var(--ti_grey);
+    font-size: var(--lumo-font-size-s);
+}
+
+.status-block__state-label-out-of-service {
+    text-align: center;
+    background-color: var(--ti_red);
+    color: var(--z_white);
+    font-size: var(--lumo-font-size-s);
+}
+
+.status-block__state-label-invalid-state {
+    text-align: center;
+    background-color: var(--ti_red);
+    color: var(--z_white);
+    font-size: var(--lumo-font-size-s);
+}

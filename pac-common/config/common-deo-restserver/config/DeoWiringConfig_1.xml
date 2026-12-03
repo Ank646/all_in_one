@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TiRestServer/GET/api/secs/svid" triggerProviderId="TiRestServer" triggerCategoryId="GET" triggerId="api/secs/svid">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="5c2d7a90-b4d3-32ca-ad52-b7f2f400323c" deoId="RestServerQuerySvid" deoCategory="rest" id="20260525074435757" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SecsService" bindingParameterId="SECS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Request" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Response" bindingParameterId="Response" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TiRestServer/GET/api/secs/ecid" triggerProviderId="TiRestServer" triggerCategoryId="GET" triggerId="api/secs/ecid">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="6c9c348e-8a28-34eb-b03f-1fc63a071435" deoId="RestServerQueryEcid" deoCategory="rest" id="20260525074707276" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SecsService" bindingParameterId="SECS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Request" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Response" bindingParameterId="Response" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TiRestServer/POST/api/secs/execute" triggerProviderId="TiRestServer" triggerCategoryId="POST" triggerId="api/secs/execute">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="c6e31789-face-3a3d-869e-36473b1c5af3" deoId="RestServerExecuteRcmd" deoCategory="rest" id="20260525074848599" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SecsService" bindingParameterId="SECS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Request" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Response" bindingParameterId="Response" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TiRestServer/GET/api/status" triggerProviderId="TiRestServer" triggerCategoryId="GET" triggerId="api/status">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="961760c7-f8ef-331a-9018-0ee842c00e18" deoId="RestServerReturnStatus" deoCategory="rest" id="20260525075815193" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SecsService" bindingParameterId="SECS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Request" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Response" bindingParameterId="Response" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TiRestServer/POST/api/remote-login" triggerProviderId="TiRestServer" triggerCategoryId="POST" triggerId="api/remote-login">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="f9e1fc9e-a2c5-4c6e-ad64-ca7c4b28550a" deoId="RestServerTriggerRemoteLogin" deoCategory="delegate" id="20260525135900826" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Request" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Response" bindingParameterId="Response" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="DeoEventDispatcher" bindingParameterId="DeoEventDispatcher:Dispatcher" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="79b89f17-f17b-345c-afcb-d221d3c3bc60" deoId="DefaultErrorHandler" deoCategory="error" id="20260525150422226" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Exception" bindingParameterId="Exception" bindingParameterSource="RUNTIME"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TiRestServer/POST/api/remote-logout" triggerProviderId="TiRestServer" triggerCategoryId="POST" triggerId="api/remote-logout">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="a0e8e054-c754-4b75-b07e-91d84a17f960" deoId="RestServerTriggerRemoteLogout" deoCategory="delegate" id="20260526075607056" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Request" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Response" bindingParameterId="Response" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="DeoEventDispatcher" bindingParameterId="DeoEventDispatcher:Dispatcher" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="79b89f17-f17b-345c-afcb-d221d3c3bc60" deoId="DefaultErrorHandler" deoCategory="error" id="20260526075615228" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Exception" bindingParameterId="Exception" bindingParameterSource="RUNTIME"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TiRestServer/GET/api/recipe-list" triggerProviderId="TiRestServer" triggerCategoryId="GET" triggerId="api/recipe-list">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="7b13d67b-024c-4442-9262-59c9b5903edf" deoId="RestServerGetRecipeList" deoCategory="rest" id="20260526110434687" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Response" bindingParameterId="Response" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="79b89f17-f17b-345c-afcb-d221d3c3bc60" deoId="DefaultErrorHandler" deoCategory="error" id="20260526110443775" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Exception" bindingParameterId="Exception" bindingParameterSource="RUNTIME"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TiRestServer/POST/api/recipe-download" triggerProviderId="TiRestServer" triggerCategoryId="POST" triggerId="api/recipe-download">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="7d85b782-5631-48df-890c-435c12cbb503" deoId="RestServerPerformRecipeDownload" deoCategory="rest" id="20260526143842677" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Response" bindingParameterId="Response" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Request" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="IsS7f1Required" bindingParameterId="IsS7f1Required" bindingParameterSource="DEO"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="IsS7f1Required" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">true</value>
+</bindingParameter>
+                            </bindingParameters>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="79b89f17-f17b-345c-afcb-d221d3c3bc60" deoId="DefaultErrorHandler" deoCategory="error" id="20260526151627904" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Exception" bindingParameterId="Exception" bindingParameterSource="RUNTIME"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TiRestServer/POST/api/recipe-upload" triggerProviderId="TiRestServer" triggerCategoryId="POST" triggerId="api/recipe-upload">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="2e3c30a8-ad71-4f8c-866f-ec568e64c8cf" deoId="RestServerPerformRecipeUpload" deoCategory="rest" id="20260526145110283" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Response" bindingParameterId="Response" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Request" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="79b89f17-f17b-345c-afcb-d221d3c3bc60" deoId="DefaultErrorHandler" deoCategory="error" id="20260526151650118" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Exception" bindingParameterId="Exception" bindingParameterSource="RUNTIME"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TiRestServer/POST/api/ui-log" triggerProviderId="TiRestServer" triggerCategoryId="POST" triggerId="api/ui-log">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="b505fda6-f2b5-4896-b977-e76b8dd2936b" deoId="RestServerAddUiLog" deoCategory="rest" id="20260722143115439" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Request" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Response" bindingParameterId="Response" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rest" path="rest\RestServerExecuteRcmd" version="1" type="GROOVY" id="RestServerExecuteRcmd" uuid="c6e31789-face-3a3d-869e-36473b1c5af3"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rest" path="rest\RestServerQueryEcid" version="1" type="GROOVY" id="RestServerQueryEcid" uuid="6c9c348e-8a28-34eb-b03f-1fc63a071435"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rest" path="rest\RestServerReturnStatus" version="1" type="GROOVY" id="RestServerReturnStatus" uuid="961760c7-f8ef-331a-9018-0ee842c00e18"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rest" path="rest\RestServerQuerySvid" version="1" type="GROOVY" id="RestServerQuerySvid" uuid="5c2d7a90-b4d3-32ca-ad52-b7f2f400323c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\RestServerTriggerRemoteLogin" version="1" type="GROOVY" id="RestServerTriggerRemoteLogin" uuid="f9e1fc9e-a2c5-4c6e-ad64-ca7c4b28550a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\RestServerTriggerRemoteLogout" version="1" type="GROOVY" id="RestServerTriggerRemoteLogout" uuid="a0e8e054-c754-4b75-b07e-91d84a17f960"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rest" path="rest/RestServerGetRecipeList" version="1" type="GROOVY" id="RestServerGetRecipeList" uuid="7b13d67b-024c-4442-9262-59c9b5903edf"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rest" path="rest\RestServerPerformRecipeDownload" version="1" type="GROOVY" id="RestServerPerformRecipeDownload" uuid="7d85b782-5631-48df-890c-435c12cbb503"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rest" path="rest\RestServerPerformRecipeUpload" version="1" type="GROOVY" id="RestServerPerformRecipeUpload" uuid="2e3c30a8-ad71-4f8c-866f-ec568e64c8cf"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rest" path="rest/RestServerAddUiLog" version="1" type="GROOVY" id="RestServerAddUiLog" uuid="b505fda6-f2b5-4896-b977-e76b8dd2936b"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

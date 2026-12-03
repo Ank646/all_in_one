@@ -1,0 +1,11 @@
+/////////////////////////////////////////////////////////////////////
+// PAC JAAS Security Policy
+// No group-based authorization - All authenticated users get full access
+/////////////////////////////////////////////////////////////////////
+
+// Grant all permissions - no principal restrictions
+// This is used when Authorization.Enable=false, but provides fallback permissions
+grant {
+  permission de.znt.uiManager.UserInterfacePermission "pacAdminPermission";
+  permission de.znt.uiManager.UserInterfacePermission "operatorPermission";
+};

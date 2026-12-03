@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+	<context:annotation-config />
+	<bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+   <!-- CAMSTAR MES service using JMS interface through ZIF
+
+        Make properties configurable via ZAM, put them into the INSTANCE.properties and into META-INF/ZAM-DEPLOY.XML
+        
+        Mandatory
+        CamstarService.User
+        CamstarService.Password (the Camstar MES password)
+        CamstarService.Password.Encrypted (true/false - specifies if CamstarService.Password is Encrypted)
+        CamstarService.JmsBrokerUrl
+        CamstarService.JmsCamstarInboundQueue e.g.:TrackInLot:CAMSTAR.OUTBOUND
+        CamstarService.JmsCamstarOutboundQueues e.g.:TrackInLot_Pre:CAMSTAR.OUTBOUND.TrackInLot_Pre,TrackInLot_Post:CAMSTAR.OUTBOUND.TrackInLot_Post,TrackOutLot:CAMSTAR.OUTBOUND.TrackOutLot
+        CamstarService.JmsCamstarOutboundTopics e.g.:EqStateChanged:CAMSTAR.OUTBOUND.EquipmentSetStatus
+        CamstarService.JmsQueueMessageSelector=(EQID = '${Resource.MainEquipment.SystemId}')
+        CamstarService.JmsTopicMessageSelector=(EQID = '${Resource.MainEquipment.SystemId}')
+        
+        Optional (default values defined)
+        CamstarService.Domain
+        CamstarService.SessionModeEnabled
+        CamstarService.MaxSessionInactiveTimeMinutes
+        CamstarService.SessionPingTimeSeconds
+        CamstarService.TimeoutInSeconds
+        CamstarService.InitializeAsynchronous
+        
+        CamstarService.ImplClass: select implementation class to use, choose between following
+                                        Camstar Base: de.znt.services.camstar.manufacturing.CamstarServiceImpl
+                                        Camstar Electronics: de.znt.services.camstar.electronicsuite.CamstarServiceImpl
+                                        Camstar Semiconductor: de.znt.services.camstar.semisuite.CamstarServiceImpl
+                                        Custom Camstar Service (default): de.znt.services.camstar.CCamstarServiceImpl
+
+        CamstarService.InterfaceClass: select interface class to use, choose between following
+                                        Camstar Base: de.znt.services.camstar.manufacturing.CamstarService
+                                        Camstar Electronics: de.znt.services.camstar.electronicsuite.CamstarService
+                                        Camstar Semiconductor: de.znt.services.camstar.semisuite.CamstarService
+                                        Custom Camstar Service (default): de.znt.services.camstar.CCamstarService         
+    -->
+	<bean class="de.znt.pac.services.ServiceRegistration">
+		<constructor-arg name="service">
+			<bean class="${CamstarService.ImplClass:de.znt.services.camstar.CCamstarServiceImpl}">
+				<constructor-arg name="name" value="OpcenterMesService" />
+				<constructor-arg name="camstarConfig">
+					<bean class="de.znt.services.camstar.TiCamstarConfigImpl">
+
+						<constructor-arg name="jmsInterfaceConfig">
+							<bean class="de.znt.services.jms.JmsInterfaceConfigImpl">
+								<constructor-arg name="responseTopicDestination" value="Camstar.Response.PAC.#{ T(java.net.InetAddress).getLocalHost().getCanonicalHostName().replace('.', '_') }" />
+								<constructor-arg name="responseQueueDestination" value="Camstar.Response.PAC.#{ T(java.net.InetAddress).getLocalHost().getCanonicalHostName().replace('.', '_') }" />
+								<property name="responseQueueCleanupAgeMinutes" value="10" />
+							</bean>
+						</constructor-arg>
+						
+						<!-- common login settings -->
+						<property name="sessionUser" value="${CamstarService.User}" />
+						<property name="sessionPassword" value="${CamstarService.Password}" />
+						<property name="sessionPasswordEncrypted" value="${CamstarService.Password.Encrypted:true}" />
+						<property name="sessionDomain" value="${CamstarService.Domain:.}" />
+	
+						<!-- JMS connection settings -->
+						<property name="jmsBrokerURL" value="${CamstarService.JmsBrokerUrl}" />
+						<property name="jmsClientId" value="${Pac.Name}-CamstarMesService-#{ T(java.util.UUID).randomUUID().toString()}-${user.name}@#{ T(java.net.InetAddress).getLocalHost().toString() }" />
+						<property name="jmsCamstarInboundQueue" value="${CamstarService.JmsCamstarInboundQueue}" />
+						<property name="jmsCamstarOutboundQueues" value="${CamstarService.JmsCamstarOutboundQueues}" />
+						<property name="jmsCamstarOutboundTopics" value="${CamstarService.JmsCamstarOutboundTopics}" />
+	
+                        <property name="jmsQueueMessageSelector" value="${CamstarService.JmsQueueMessageSelector:}" />
+                        <property name="jmsTopicMessageSelector" value="${CamstarService.JmsTopicMessageSelector:}" />
+
+						<!-- Trust store settings for SSL connection -->
+						<property name="jmsConnectionFactory">
+							<bean class="org.apache.activemq.ActiveMQSslConnectionFactory">
+								<property name="BrokerURL" value="${CamstarService.JmsBrokerUrl}"/>
+								<property name="TrustStore" value="${CamstarService.JmsTrustStore:classpath:de/znt/camstar/security/client.ts}" />
+								<property name="TrustStorePassword" value="#{ T(de.znt.pac.crypto.PacCryptor).decryptAes('${CamstarService.JmsTrustStorePassword:NP0tpR/sQ2s6UwVkQRldpfhSsCl6fRtL}') }" />
+							</bean>
+						</property>
+
+						<!-- Session mode: define the session max valid time and max inactive time -->
+						<property name="sessionModeEnabled" value="${CamstarService.SessionModeEnabled:false}" />
+                        <!-- Auto logout if no Camstar service calls triggered by operator interaction -->
+						<property name="maxSessionInactiveTimeMinutes" value="${CamstarService.MaxSessionInactiveTimeMinutes:120}" />
+                        <!-- Timeout to send session ping request to Camstar (keep this time shorter then session expire time from Camstar) -->
+						<property name="sessionPingTimeSeconds" value="${CamstarService.SessionPingTimeSeconds:120}" />
+
+					</bean>
+				</constructor-arg>
+				<property name="ignoreInitializationError" value="true" />
+			</bean>
+		</constructor-arg>
+		<constructor-arg name="interfaceClass" value="${CamstarService.InterfaceClass:de.znt.services.camstar.CCamstarService}" />
+		<constructor-arg name="timeoutInSeconds" value="${CamstarService.TimeoutInSeconds:60}" />
+		<constructor-arg name="failOnError" value="false" />
+		<property name="initializeAsynchronous" value="${CamstarService.InitializeAsynchronous:false}" />
+	</bean>
+</beans>

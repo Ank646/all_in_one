@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="KafkaService/Consumer/SubscribeData" triggerProviderId="KafkaService" triggerCategoryId="Consumer" triggerId="SubscribeData">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="47a73728-f666-4680-9d41-a35890432f7d" deoId="EapHandleKafkaIncomingMessage" deoCategory="kafka" id="20240806092919112" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="ConsumerRecord" bindingParameterId="ConsumerRecord" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiInboundMfa" bindingParameterId="TI-Inbound_MFA" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiInboundEap" bindingParameterId="TI-Inbound_EAP" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/MFA/CarrierLoadRejectedOnToolPort" triggerProviderId="TI-Outbound" triggerCategoryId="MFA" triggerId="CarrierLoadRejectedOnToolPort">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="a588d526-38de-4e0d-99d9-026b4e3b4334" deoId="MfaSendCarrierLoadRejectedOnTool" deoCategory="mfa" id="20251113231145825" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/MFA/RequestLotDispatch" triggerProviderId="TI-Outbound" triggerCategoryId="MFA" triggerId="RequestLotDispatch">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="585f9afb-c1bf-42ae-b844-b18b3bc72c14" deoId="MfaSendRequestLotDispatch" deoCategory="mfa" id="20251114131107040" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/MFA/CarrierPlaceOnToolLoadPort" triggerProviderId="TI-Inbound" triggerCategoryId="MFA" triggerId="CarrierPlaceOnToolLoadPort">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="cdd1eb19-2be2-4bd7-98b7-c5265fde6b7b" deoId="MfaReceiveCarrierPlaceOnToolLoadPort" deoCategory="mfa" id="20251114214728645" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="KafkaMessage" bindingParameterId="KafkaMessage" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="DeoEventDispatcher" bindingParameterId="DeoEventDispatcher:Dispatcher" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiOutbound_MFA" bindingParameterId="TI-Outbound_MFA" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/MFA/DeviceStateChanged" triggerProviderId="TI-Outbound" triggerCategoryId="MFA" triggerId="DeviceStateChanged">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="c2ddcdae-8e5b-406e-b51a-d55bb9088c60" deoId="MfaSendControlState" deoCategory="mfa" id="20251209095745016" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/MFA/PortTransferStateChanged" triggerProviderId="TI-Outbound" triggerCategoryId="MFA" triggerId="PortTransferStateChanged">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="a4042c08-c2dd-489d-a1b7-1b902c5fb590" deoId="MfaSendPortTransferState" deoCategory="mfa" id="20251209172834235" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/MFA/AccessModeChanged" triggerProviderId="TI-Outbound" triggerCategoryId="MFA" triggerId="AccessModeChanged">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="35561c7c-6fec-4625-8ab4-722fb456f06b" deoId="MfaSendAccessMode" deoCategory="mfa" id="20251216095145309" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/MFA/EquipmentEvent" triggerProviderId="TI-Outbound" triggerCategoryId="MFA" triggerId="EquipmentEvent">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="c8314291-12a7-41b9-a8a9-f4b84553bd38" deoId="MfaSendEquipmentEvent" deoCategory="mfa" id="20260330145328569" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="kafka" path="kafka/EapHandleKafkaIncomingMessage" version="1" type="GROOVY" id="EapHandleKafkaIncomingMessage" uuid="47a73728-f666-4680-9d41-a35890432f7d"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mfa" path="mfa/MfaSendReqLotDispatch" version="1" type="GROOVY" id="MfaSendReqLotDispatch" uuid="a5e5b889-97f7-4c42-bf5e-066770257347"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mfa" path="mfa\MfaSetPortOperation" version="1" type="GROOVY" id="MfaSetPortOperation" uuid="1290cb1f-7b47-46f6-9455-6e3a3097cc42"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mfa" path="mfa/MfaSendCarrierLoadRejectedOnTool" version="1" type="GROOVY" id="MfaSendCarrierLoadRejectedOnTool" uuid="a588d526-38de-4e0d-99d9-026b4e3b4334"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mfa" path="mfa/MfaSendRequestLotDispatch" version="1" type="GROOVY" id="MfaSendRequestLotDispatch" uuid="585f9afb-c1bf-42ae-b844-b18b3bc72c14"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/MFA_RequestLotDispatch" version="1" type="GROOVY" id="MFA_RequestLotDispatch" uuid="6bd07db2-34fc-4801-a135-512b8ece0652"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mfa" path="mfa/MfaReceiveCarrierPlaceOnToolLoadPort" version="1" type="GROOVY" id="MfaReceiveCarrierPlaceOnToolLoadPort" uuid="cdd1eb19-2be2-4bd7-98b7-c5265fde6b7b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mfa" path="mfa/MfaSendControlState" version="1" type="GROOVY" id="MfaSendControlState" uuid="c2ddcdae-8e5b-406e-b51a-d55bb9088c60"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/MFA_DeviceStateChange" version="1" type="GROOVY" id="MFA_DeviceStateChange" uuid="1929405f-6517-439b-a536-abb2037d1c2c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mfa" path="mfa/MfaSendPortTransferState" version="1" type="GROOVY" id="MfaSendPortTransferState" uuid="a4042c08-c2dd-489d-a1b7-1b902c5fb590"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/MFA_PortTransferState" version="1" type="GROOVY" id="MFA_PortTransferState" uuid="1033b13f-90ff-4d52-ad32-4f6ee687c0d6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mfa" path="mfa/MfaSendAccessMode" version="1" type="GROOVY" id="MfaSendAccessMode" uuid="35561c7c-6fec-4625-8ab4-722fb456f06b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/MFA_PortAccessModeChange" version="1" type="GROOVY" id="MFA_PortAccessModeChange" uuid="029a7d84-b952-4f49-9697-a43958ba6221"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/MFA_SynchronizePort" version="1" type="GROOVY" id="MFA_SynchronizePort" uuid="b9f268e1-efdc-46a9-8e12-f29f6408925e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mfa" path="mfa\MfaSendEquipmentEvent" version="1" type="GROOVY" id="MfaSendEquipmentEvent" uuid="c8314291-12a7-41b9-a8a9-f4b84553bd38"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

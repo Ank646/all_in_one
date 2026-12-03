@@ -1,0 +1,12 @@
+# Ignore the following folders
+/.idea/
+/dat/
+/frontend/
+/target/
+/log/
+/node_modules/
+/tmp/
+/src/main/frontend/generated/
+**/*.iml
+**/*.class
+/.claude/

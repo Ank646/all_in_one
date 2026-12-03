@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="
+	http://www.springframework.org/schema/beans 
+	http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+    http://www.springframework.org/schema/context 
+    http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+    <context:annotation-config />
+    <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+    <bean id="JettyServer" class="org.eclipse.jetty.server.Server">
+        <constructor-arg name="port" value="${GUI.WebServer.SSLPort}" />
+        <property name="dumpBeforeStop" value="true" />
+    </bean>
+
+    <!-- Register Jetty -->
+    <bean class="de.znt.jetty.ServerWrapperFlow">
+        <constructor-arg name="server" ref="JettyServer" />
+
+        <property name="connectorList">
+            <list>
+                <!-- HTTPS connection -->
+                <bean class="de.znt.jetty.connector.HttpsConnector">
+                    <constructor-arg name="server" ref="JettyServer" />
+                    <constructor-arg name="httpsPort" value="${GUI.WebServer.SSLPort}" />
+                    <constructor-arg name="keyStoreConfig">
+                        <bean class="de.znt.jetty.config.ZKeystoreConfig">
+                            <constructor-arg name="keyStoreFile" value="${pacom.keystore.pacui.file}" />
+                            <constructor-arg name="encryptedKeyStorePassword" value="${pacom.keystore.pacui.password}" />
+                            <constructor-arg name="serverCertificateAlias" value="${pacom.keystore.pacui.servercertificate.alias:server}" />
+                            <constructor-arg name="encryptedServerCertificatePassword" value="${pacom.keystore.pacui.servercertificate.password}" />
+                        </bean>
+                    </constructor-arg>
+                </bean>
+            </list>
+        </property>
+        <property name="handlerList">
+            <list>
+                <bean class="de.znt.jetty.PacDocumentationServletContextHandler" />
+                <bean class="de.znt.jetty.VaadinServletContextHandlerFlow">
+                    <constructor-arg name="servletContextPath" value="/${Pac.Name}" />
+                    <property name="extractWAR" value="false" />
+                    <property name="parentLoaderPriority" value="true" />
+                    <property name="autoReloadOnSessionTimeout" value="false" />
+                    <!-- Option B: heartbeat-driven idle session closure.
+                         Servlet session expires after 180s of HTTP inactivity;
+                         Vaadin heartbeat fires every 300s. Since heartbeat > timeout,
+                         the next heartbeat arrives AFTER the session has already
+                         expired, so closeIdleSessions reaps the Vaadin session and
+                         frees the UI. Active users send Vaadin requests on every
+                         interaction and are never affected. -->
+                    <property name="initParameters">
+                        <map>
+                            <entry key="org.eclipse.jetty.servlet.SessionCookie" value="${Pac.Name}_session_id_${GUI.WebServer.SSLPort}"/>
+                            <entry key="org.eclipse.jetty.servlet.SessionIdPathParameterName" value="${Pac.Name}_session_id_${GUI.WebServer.SSLPort}"/>
+                            <entry key="productionMode" value="${GUI.Vaadin.ProductionMode:true}"/>
+                            <!-- Vaadin: heartbeat interval MUST be longer than servlet session timeout.
+                                 Target: 20-minute idle UI timeout, 30-minute heartbeat.
+                                 Servlet HttpSession timeout = 1200s (set in PacVaadinSessionInitListener).
+                                 Heartbeat = 1800s (30 min), so the next heartbeat after idle finds the
+                                 HttpSession already expired and closeIdleSessions reaps the UI. -->
+                            <entry key="heartbeatInterval" value="1800"/>
+                            <entry key="closeIdleSessions" value="true"/>
+                        </map>
+                    </property>
+                    <property name="cookieSameSite" value="NONE"/>
+                    <property name="cookieSecure" value="true" />
+                </bean>
+                <ref bean="RestApiJettyHandler"/>
+                <bean class="de.znt.jetty.handler.RedirectHandler">
+                    <constructor-arg name="pattern" value="/*" />
+                    <constructor-arg name="location" value="/${Pac.Name}/ui/" />
+                </bean>
+
+                <bean class="org.eclipse.jetty.server.handler.DefaultHandler" />
+            </list>
+        </property>
+    </bean>
+
+</beans>

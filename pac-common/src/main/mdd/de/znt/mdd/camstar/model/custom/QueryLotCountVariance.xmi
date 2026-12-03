@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore" 
+    package="de.znt.camstar.custom.service" name="QueryLotCountVariance">
+
+    <__service __serviceType="LotCountVariance">
+        <__inputData>
+            <parameter  name="SelectionId" />
+        </__inputData>
+        <__perform>
+            <parameter name="__eventName" />
+        </__perform>
+        <__requestData>
+            <parameter name="CompletionMsg" />
+            <parameter name="IsWaferProcessing" />
+            <node name="LotWafers">
+                <node name="GoodQty" />
+                <node name="NDPW" />
+                <node name="WaferNumber" />
+                <node name="WaferScribeNumber" />
+            </node>
+            <parameter name="ProcessTypeSelection" />
+            <parameter name="SelectionContainer" />
+        </__requestData>
+        <__responseData>
+            <parameter name="CompletionMsg" />
+            <parameter name="ProcessTypeSelection" />
+            <node name="SelectionContainer">
+              <parameter name="__name" optional="true" />
+              <nameParameter name="__level" optional="true" />
+              <parameter name="__Id" optional="true" />
+            </node>
+            <nodeList name="LotWafers" optional="true">
+                <__listItem name="LotWafers">
+                    <parameter name="GoodQty" optional="true" />
+                    <parameter name="NDPW" optional="true" />
+                    <parameter name="WaferNumber" optional="true" />
+                    <parameter name="WaferScribeNumber" optional="true" />
+                </__listItem>
+            </nodeList>
+        </__responseData>
+    </__service>
+</camstarNs:ServiceDefinition>

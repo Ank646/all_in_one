@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+                        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+    <context:annotation-config />
+    <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+  <!-- Load pac-common shared DEOs from jar file (must be in the classpath)
+		switch between different loading strategies by following property: SharedDeoResourceHandler
+		value 'SharedDeoClasspathResourceHandler': load the shared DEOs from jar file / classpath
+		value 'SharedDeoLocalFileResourceHandler': load the shared DEOs from local file system
+  -->
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-shared" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-opcenter" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-opcenter" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-rms" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-rms" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-oeu" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-oeu" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-tims" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-tims" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-secs" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-secs" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-emap" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-emap" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-wish" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-wish" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-genamq" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-genamq" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-eap" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-eap" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-mfa" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-mfa" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-epc" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-epc" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+    <property name="deoResourceHandler">
+      <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+        <constructor-arg name="name" value="ti-shared-be" />
+        <constructor-arg name="resourceConnector">
+          <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+            <constructor-arg name="source" value="${Commonlayer.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+            <constructor-arg name="basePath" value="common-deo-shared-be" />
+          </bean>
+        </constructor-arg>
+        <constructor-arg name="loadWirings" value="${Commonlayer.SharedResource.LoadWirings:true}"/>
+        <property name="usePreCompiledClass" value="true"/>
+      </bean>
+    </property>
+  </bean>
+
+</beans>

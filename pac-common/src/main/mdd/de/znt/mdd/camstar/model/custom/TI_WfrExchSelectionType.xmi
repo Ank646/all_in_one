@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore" 
+    package="de.znt.camstar.custom.service" name="TI_WfrExchSelectionType">
+
+    <__service __serviceType="TI_WfrExchStart">
+        <__inputData>
+            <parameter  name="SelectionId" />
+        </__inputData>
+        <__perform>
+            <parameter name="__eventName" />
+        </__perform>
+        <__requestData>
+            <parameter name="CompletionMsg" />
+            <node name="Carrier">
+                <node name="__requestSelectionValuesEx">
+                    <parameter name="__startRow" defaultValue="1" />
+                    <parameter name="__rowSetSize" defaultValue="50" />
+                    <parameter name="__requestRecordCount" defaultValue="false" />
+                    <parameter name="__requestRecordSetAndCount" defaultValue="false" />
+					<nodeList name="__queryParameters" optional="true">
+						<__listItem name="__parameter">
+							<parameter name="__name" />
+							<parameter name="__value" />
+						</__listItem>
+					</nodeList>
+                </node>
+            </node>
+            <parameter name="ProcessTypeSelection" />
+            <parameter name="SelectionContainer" />
+            <node name="SelectionType">
+                <node name="__requestSelectionValuesEx">
+                    <parameter name="__startRow" defaultValue="1" />
+                    <parameter name="__rowSetSize" defaultValue="50" />
+                    <parameter name="__requestRecordCount" defaultValue="false" />
+                    <parameter name="__requestRecordSetAndCount" defaultValue="false" />
+					<nodeList name="__queryParameters" optional="true">
+						<__listItem name="__parameter">
+							<parameter name="__name" />
+							<parameter name="__value" />
+						</__listItem>
+					</nodeList>
+                </node>
+            </node>
+            <node name="WaferExchanger">
+                <node name="__requestSelectionValuesEx">
+                    <parameter name="__startRow" defaultValue="1" />
+                    <parameter name="__rowSetSize" defaultValue="50" />
+                    <parameter name="__requestRecordCount" defaultValue="false" />
+                    <parameter name="__requestRecordSetAndCount" defaultValue="false" />
+					<nodeList name="__queryParameters" optional="true">
+						<__listItem name="__parameter">
+							<parameter name="__name" />
+							<parameter name="__value" />
+						</__listItem>
+					</nodeList>
+                </node>
+            </node>
+        </__requestData>
+        <__responseData>
+            <parameter name="CompletionMsg" />
+            <node name="Carrier">
+                <node name="__selectionValuesEx">
+                    <parameter name="__startRow" defaultValue="1" />
+                    <parameter name="__rowSetSize" defaultValue="50" />
+                    <parameter name="__recordSetHeader" defaultValue="false" />
+                    <parameter name="__recordSet" defaultValue="false" />
+                </node>
+            </node>
+            <parameter name="ProcessTypeSelection" />
+            <node name="SelectionContainer">
+              <parameter name="__name" optional="true" />
+              <nameParameter name="__level" optional="true" />
+              <parameter name="__Id" optional="true" />
+            </node>
+            <node name="SelectionType">
+                <node name="__selectionValuesEx">
+                    <nodeList name="__recordSetHeader" optional="true">
+						<__listItem name="__column">
+                            <parameter name="__name" optional="true" />
+							<node name="__fieldType">
+                                <parameter name="__genericType" optional="true" />
+                                <parameter name="__specificType" optional="true" />
+                                <parameter name="__referenceType" optional="true" />
+                                <parameter name="__isList" optional="true" />
+                            </node>
+							<node name="__label">
+                                <parameter name="__Id" optional="true" />
+                                <parameter name="__name" optional="true" />
+                                <parameter name="__defaultValue" optional="true" />
+                                <parameter name="__value" optional="true" />
+                            </node>
+						</__listItem>
+                    </nodeList>
+                    <nodeList name="__recordSet" optional="true">
+						<__listItem name="__row">
+                            <parameter name="Value" optional="true" />
+                            <parameter name="Name" optional="true" />
+                            <parameter name="Label" optional="true" />
+						</__listItem>
+                    </nodeList>
+                </node>
+            </node>
+        </__responseData>
+    </__service>
+</camstarNs:ServiceDefinition>

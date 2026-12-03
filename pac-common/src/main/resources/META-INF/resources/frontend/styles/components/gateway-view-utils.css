@@ -1,0 +1,24 @@
+:host([theme~="gateway-dialog"]) [part="content"]
+{
+    padding:0;
+}
+
+.highlighted {
+    background-color: yellow;
+    color: black;
+    font-weight: bold;
+}
+
+.scrollable-div {
+    max-height: 200px; /* Set the maximum height for scrolling */
+    overflow-y: auto; /* Enable vertical scrolling when content exceeds the maximum height */
+    border: 1px solid #ccc; /* Add a border for styling (optional) */
+}
+
+:host(.my-class-red) [part="input-field"]{
+    color:red
+}
+
+:host(.my-class-blue) [part="input-field"]{
+    color:blue
+}

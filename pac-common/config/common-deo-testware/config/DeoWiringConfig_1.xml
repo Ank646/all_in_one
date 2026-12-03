@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/TestWare/TwBinSum" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwBinSum">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="76b8ac98-f9a1-49bc-b650-593d1b1b6314" deoId="TwBinSum" deoCategory="tw" id="20240517142312136" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwLogin" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwLogin">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="94d95d9e-8275-4e65-ab35-9c6928c1c244" deoId="TwLogin" deoCategory="tw" id="20240517142541490" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwLogout" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwLogout">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="28b04232-b9f5-41bc-a6e0-9529fa7b0b66" deoId="TwLogout" deoCategory="tw" id="20240517142750285" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwLotClose" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwLotClose">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e6bef283-3e51-4717-92b2-459a650f2b0f" deoId="TwLotClose" deoCategory="tw" id="20240517143305968" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwGetCurrentWafers" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwGetCurrentWafers">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="8899f349-252b-4fbf-bbb9-f2fa9375402a" deoId="TwRunScriptGetCurrentWafers" deoCategory="tw" id="20250623113651460" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwHostID" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwHostID">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="fafda81f-7403-4967-8c64-0264f39937ee" deoId="TwRunScriptHostId" deoCategory="tw" id="20250623144149052" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwLoadPPOData" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwLoadPPOData">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="041ed8fb-d31f-469a-9b84-faa52b4a7fb0" deoId="TwRunScriptLoadPPOData" deoCategory="tw" id="20250623144143166" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwAviWrapper" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwAviWrapper">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e76fed2d-b520-4687-b1aa-6cfdbde6a61c" deoId="TwAviWrapper" deoCategory="tw" id="20250623175001810" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwAviShiftCheck" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwAviShiftCheck">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="a68e0464-6866-4b50-a992-319f4c209288" deoId="TwShiftCheck" deoCategory="tw" id="20250623175915574" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwParseWaferId" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwParseWaferId">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="6f80a13b-5582-48e9-9fa0-d159d04990bf" deoId="TwParseWaferId" deoCategory="tw" id="20250624091956481" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwConvertWaferMap" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwConvertWaferMap">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="da985d06-6f72-438c-a01d-8f5b042602a0" deoId="TwConvertWaferMap" deoCategory="tw" id="20250624092311082" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwGetGECS" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwGetGECS">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="f806e993-ad26-4365-ae6e-ef00c6cf206d" deoId="TwGetGecs" deoCategory="tw" id="20250624100012641" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwGenAvi" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwGenAvi">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="67fea164-1637-4fe1-b450-72f669af6edb" deoId="TwGenAvi" deoCategory="tw" id="20250624100024942" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwLockLot" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwLockLot">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="1590f315-7320-377a-af47-79a190129469" deoId="TwLockLot" deoCategory="tw" id="20250715175510951" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TestWare/TwSetupCpw" triggerProviderId="TI-Outbound" triggerCategoryId="TestWare" triggerId="TwSetupCpw">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="4f598df3-fde6-396d-803e-558beb3e3f4d" deoId="TwSetupCpw" deoCategory="tw" id="20250716160442774" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TwService" bindingParameterId="TwRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw\TwBinSum" version="1" type="GROOVY" id="TwBinSum" uuid="76b8ac98-f9a1-49bc-b650-593d1b1b6314"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw\TwLogin" version="1" type="GROOVY" id="TwLogin" uuid="94d95d9e-8275-4e65-ab35-9c6928c1c244"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw\TwLogout" version="1" type="GROOVY" id="TwLogout" uuid="28b04232-b9f5-41bc-a6e0-9529fa7b0b66"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw\TwLotClose" version="1" type="GROOVY" id="TwLotClose" uuid="e6bef283-3e51-4717-92b2-459a650f2b0f"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw\TwRunScript" version="1" type="GROOVY" id="TwRunScript" uuid="18dad544-46ed-48ae-af84-0df14b11216c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="" path="TwRequestTest" version="1" type="GROOVY" id="TwRequestTest" uuid="c257720a-320e-41c0-be71-5a2f6f722212"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw/EapHandleTestWareStatusUpdate" version="1" type="GROOVY" id="EapHandleTestWareStatusUpdate" uuid="7788c431-a21f-47f7-a4ef-a7ad9f1fe612"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw/TwRunScriptGetCurrentWafers" version="1" type="GROOVY" id="TwRunScriptGetCurrentWafers" uuid="8899f349-252b-4fbf-bbb9-f2fa9375402a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw/TwRunScriptLoadPPOData" version="1" type="GROOVY" id="TwRunScriptLoadPPOData" uuid="041ed8fb-d31f-469a-9b84-faa52b4a7fb0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw/TwRunScriptHostId" version="1" type="GROOVY" id="TwRunScriptHostId" uuid="fafda81f-7403-4967-8c64-0264f39937ee"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw/TwAviWrapper" version="1" type="GROOVY" id="TwAviWrapper" uuid="e76fed2d-b520-4687-b1aa-6cfdbde6a61c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw/TwShiftCheck" version="1" type="GROOVY" id="TwShiftCheck" uuid="a68e0464-6866-4b50-a992-319f4c209288"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw/TwParseWaferId" version="1" type="GROOVY" id="TwParseWaferId" uuid="6f80a13b-5582-48e9-9fa0-d159d04990bf"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw/TwConvertWaferMap" version="1" type="GROOVY" id="TwConvertWaferMap" uuid="da985d06-6f72-438c-a01d-8f5b042602a0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw/TwGetGecs" version="1" type="GROOVY" id="TwGetGecs" uuid="f806e993-ad26-4365-ae6e-ef00c6cf206d"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw/TwGenAvi" version="1" type="GROOVY" id="TwGenAvi" uuid="67fea164-1637-4fe1-b450-72f669af6edb"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw\TwSetupCpw" version="1" type="GROOVY" id="TwSetupCpw" uuid="4f598df3-fde6-396d-803e-558beb3e3f4d"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tw" path="tw\TwLockLot" version="1" type="GROOVY" id="TwLockLot" uuid="1590f315-7320-377a-af47-79a190129469"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

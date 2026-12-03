@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Inbound/EPC/EMAPENABLERINFO" triggerProviderId="TI-Inbound" triggerCategoryId="EPC" triggerId="EMAPENABLERINFO">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e4e14fc5-157a-4ed1-8b8a-2f04395b4309" deoId="EpcEmapEnablerInfo" deoCategory="epc" id="20260320103255036" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/EPC/CHKUSER" triggerProviderId="TI-Inbound" triggerCategoryId="EPC" triggerId="CHKUSER">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="517d496d-cc3d-42bb-8efc-113d01a5b079" deoId="EpcChkUser" deoCategory="epc" id="20260320160902184" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/EPC/WISHENABLERINFO" triggerProviderId="TI-Inbound" triggerCategoryId="EPC" triggerId="WISHENABLERINFO">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="7c3a56b0-1926-4301-83a0-d88477810a11" deoId="EpcWishEnablerInfo" deoCategory="epc" id="20260324111558591" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/EPC/INFORMRECIPEDOWNLOAD" triggerProviderId="TI-Inbound" triggerCategoryId="EPC" triggerId="INFORMRECIPEDOWNLOAD">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="ea7efef0-5f7a-4e8a-b5f2-1b8d9cfcf345" deoId="EpcInformRecipeDownload" deoCategory="epc" id="20260324145338322" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="epc" path="epc/EpcEmapEnablerInfo" version="1" type="GROOVY" id="EpcEmapEnablerInfo" uuid="e4e14fc5-157a-4ed1-8b8a-2f04395b4309"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/EPC_EmapEnablerInfo" version="1" type="GROOVY" id="EPC_EmapEnablerInfo" uuid="592826e0-bf32-47ea-91cf-6ebecbe26d35"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="epc" path="epc/EpcChkUser" version="1" type="GROOVY" id="EpcChkUser" uuid="517d496d-cc3d-42bb-8efc-113d01a5b079"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="epc" path="epc/EpcWishEnablerInfo" version="1" type="GROOVY" id="EpcWishEnablerInfo" uuid="7c3a56b0-1926-4301-83a0-d88477810a11"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="epc" path="epc/EpcInformRecipeDownload" version="1" type="GROOVY" id="EpcInformRecipeDownload" uuid="ea7efef0-5f7a-4e8a-b5f2-1b8d9cfcf345"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

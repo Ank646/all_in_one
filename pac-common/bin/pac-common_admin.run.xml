@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="pac-common_admin" type="Application" factoryName="Application" activateToolWindowBeforeRun="false">
+    <option name="MAIN_CLASS_NAME" value="de.znt.oistarter.swing.SwingOIStarter" />
+    <module name="custom-pac-common" />
+    <option name="PROGRAM_PARAMETERS" value="-host localhost -port 28100 -zlpService MNT004.processor" />
+    <shortenClasspath name="ARGS_FILE" />
+    <option name="VM_PARAMETERS" value="-Dswing.boldMetal=false -Dswing.plaf.metal.controlFont=Dialog-plain-11 -Dswing.plaf.metal.userFont=Dialog-plain-11" />
+    <option name="WORKING_DIRECTORY" value="$MODULE_DIR$" />
+    <method v="2" />
+  </configuration>
+</component>

@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore" 
+    package="de.znt.camstar.custom.service" name="QueryLotModifyWafers">
+
+    <__service __serviceType="LotModifyWafers">
+        <__inputData>
+            <parameter  name="SelectionId" />
+        </__inputData>
+        <__perform>
+            <parameter name="__eventName" />
+        </__perform>
+        <__requestData>
+            <parameter name="CompletionMsg" />
+            <node name="LotWafers">
+                <parameter name="Brightness" />
+                <parameter name="BrokenPieces" />
+                <parameter name="ChipGrade" />
+                <parameter name="Color" />
+                <parameter name="DieSize" />
+                <parameter name="FilmId" />
+                <parameter name="Flux" />
+                <parameter name="GoodQty" />
+                <parameter name="Grade" />
+                <parameter name="NDPW" />
+                <parameter name="OxideThickness" />
+                <parameter name="ProductionGrade" />
+                <parameter name="RequireDataCollection" />
+                <parameter name="RequireTracking" />
+                <parameter name="ResortNoteCode" />
+                <parameter name="SortComments" />
+                <parameter name="SortEquipment" />
+                <parameter name="SortIQCComments" />
+                <parameter name="SortIQCResult" />
+                <parameter name="SortNoteCode" />
+                <parameter name="SortSQAComments" />
+                <parameter name="SortSQAResult" />
+                <parameter name="TI_Carrier" />
+                <parameter name="TI_DefectQty" />
+                <parameter name="TI_DummyQty" />
+                <parameter name="TI_ProposedWfrScribeNum" />
+                <parameter name="TI_RequireXRay" />
+                <parameter name="TI_WaferIdentified" />
+                <parameter name="TxnTimestamp" />
+                <parameter name="Username" />
+                <parameter name="VendorLotNumber" />
+                <parameter name="VendorName" />
+                <parameter name="VF" />
+                <parameter name="WaferBatchId" />
+                <parameter name="WaferNumber" />
+                <parameter name="WaferProduct" />
+                <parameter name="WaferScribeNumber" />
+                <parameter name="WaferSequence" />
+                <parameter name="WaferSize" />
+                <parameter name="WaferThickness" />
+                <parameter name="TI_LAST_EQUIPMENT" />
+                <parameter name="TI_PreviousWeight" />
+                <parameter name="TI_CurrentWeight" />
+                <parameter name="TI_CU_PLATING_AMPMIN" />
+                <parameter name="TI_IQCResult" />
+                <parameter name="TI_IsSelected" />
+                <parameter name="TI_LAST_AVIGOODBINQTY" />
+                <parameter name="TI_SurveillanceMaxCount" />
+            </node>
+            <parameter name="Qty" />
+            <parameter name="Qty2" />
+            <parameter name="SelectionContainer" />
+        </__requestData>
+        <__responseData>
+            <parameter name="CompletionMsg" />
+            <nodeList name="LotWafers">
+                <__listItem name="LotWafers">
+                    <node name="__parent" optional="true">
+                        <parameter name="__name" />
+                        <nameParameter name="__level" />
+                        <parameter name="__Id" />
+                    </node>
+                    <parameter name="__Id" optional="true" />
+                    <parameter name="Brightness" />
+                    <parameter name="BrokenPieces" />
+                    <parameter name="ChipGrade" />
+                    <parameter name="Color" />
+                    <parameter name="DieSize" />
+                    <parameter name="FilmId" />
+                    <parameter name="Flux" />
+                    <parameter name="GoodQty" />
+                    <parameter name="Grade" />
+                    <parameter name="NDPW" />
+                    <parameter name="OxideThickness" />
+                    <parameter name="ProductionGrade" />
+                    <parameter name="RequireDataCollection" />
+                    <parameter name="RequireTracking" />
+                    <parameter name="ResortNoteCode" />
+                    <parameter name="SortComments" />
+                    <parameter name="SortEquipment" />
+                    <parameter name="SortIQCComments" />
+                    <parameter name="SortIQCResult" />
+                    <parameter name="SortNoteCode" />
+                    <parameter name="SortSQAComments" />
+                    <parameter name="SortSQAResult" />
+                    <parameter name="TI_Carrier" />
+                    <parameter name="TI_DefectQty" />
+                    <parameter name="TI_DummyQty" />
+                    <parameter name="TI_ProposedWfrScribeNum" />
+                    <parameter name="TI_RequireXRay" />
+                    <parameter name="TI_WaferIdentified" />
+                    <parameter name="TxnTimestamp" />
+                    <parameter name="Username" />
+                    <parameter name="VendorLotNumber" />
+                    <parameter name="VendorName" />
+                    <parameter name="VF" />
+                    <parameter name="WaferBatchId" />
+                    <parameter name="WaferNumber" />
+                    <parameter name="WaferProduct" />
+                    <parameter name="WaferScribeNumber" />
+                    <parameter name="WaferSequence" />
+                    <parameter name="WaferSize" />
+                    <parameter name="WaferThickness" />
+                    <parameter name="TI_LAST_EQUIPMENT" />
+                    <parameter name="TI_PreviousWeight" />
+                    <parameter name="TI_CurrentWeight" />
+                    <parameter name="TI_CU_PLATING_AMPMIN" />
+                    <parameter name="TI_IQCResult" />
+                    <parameter name="TI_IsSelected" />
+                    <parameter name="TI_LAST_AVIGOODBINQTY" />
+                    <parameter name="TI_SurveillanceMaxCount" />
+                </__listItem>
+            </nodeList>
+            <parameter name="Qty" />
+            <parameter name="Qty2" />
+            <node name="SelectionContainer">
+                  <parameter name="__name" optional="true" />
+                  <nameParameter name="__level" optional="true" />
+                  <parameter name="__Id" optional="true" />
+            </node>
+        </__responseData>
+    </__service>
+</camstarNs:ServiceDefinition>

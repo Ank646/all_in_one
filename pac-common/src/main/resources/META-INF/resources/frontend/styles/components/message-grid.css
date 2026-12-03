@@ -1,0 +1,13 @@
+[part~="cell"].Message-Success{
+    background-color: #d4edda;
+    color: #155724;
+}
+
+[part~="cell"].Message-Error{
+	color: var(--z_red);
+}
+
+[part~="cell"].Message-Warning,
+[part~="cell"].Message-Warn{
+	color: var(--z_blue);
+}

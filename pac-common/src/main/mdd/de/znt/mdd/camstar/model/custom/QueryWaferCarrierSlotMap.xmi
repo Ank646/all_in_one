@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore" 
+    package="de.znt.camstar.custom.service" name="QueryWaferCarrierSlotMap">
+
+    <__service __serviceType="CarrierAssignSlotMap">
+        <__inputData>
+            <parameter name="SelectionId" />
+        </__inputData>
+        <__perform>
+            <parameter name="__eventName" />
+        </__perform>
+        <__requestData>
+            <parameter name="CompletionMsg" />
+            <parameter name="AssignedCarrier" />
+            <parameter name="Containers" />
+            <node name="LotWafers">
+                <parameter name="Container" />
+                <parameter name="WaferNumber" />
+                <parameter name="WaferScribeNumber" />
+                <parameter name="WaferSequence" />
+            </node>
+            <node name="SlotMapSelection">
+                <parameter name="Lot" />
+                <parameter name="SlotNumber" />
+                <parameter name="Status" />
+                <parameter name="WaferNumber" />
+                <parameter name="WaferScribeNumber" />
+            </node>
+        </__requestData>
+        <__responseData>
+            <parameter name="CompletionMsg" />
+            <node name="AssignedCarrier">
+                <parameter name="__name" />
+                <parameter name="__Id" />
+            </node>
+            <nodeList name="Containers">
+                <__listItem name="Lot">
+                    <parameter name="__name" />
+                    <nameParameter name="__level" optional="true" />
+                    <parameter name="__Id" />
+                </__listItem>
+            </nodeList>
+            <nodeList name="LotWafers">
+                <__listItem name="LotWafers">
+                    <node name="__parent" optional="true" >
+                        <parameter name="__name" optional="true" />
+                        <nameParameter name="__level" optional="true" />
+                        <parameter name="__Id" optional="true" />
+                    </node>
+                    <parameter name="__Id" />
+                    <node name="Container">
+                        <parameter name="__name" />
+                        <nameParameter name="__level" optional="true" />
+                        <parameter name="__Id" />
+                    </node>
+                    <parameter name="WaferNumber" />
+                    <parameter name="WaferScribeNumber" />
+                    <parameter name="WaferSequence" />
+                </__listItem>
+            </nodeList>
+            <nodeList name="SlotMapSelection">
+                <__listItem name="SlotMapDetails">
+                    <node name="__parent" optional="true" >
+                        <parameter name="__Id" optional="true" />
+                    </node>
+                    <parameter name="__Id" />
+                    <node name="Lot">
+                        <parameter name="__name" />
+                        <nameParameter name="__level" optional="true" />
+                        <parameter name="__Id" />
+                    </node>
+                    <parameter name="SlotNumber" />
+                    <parameter name="Status" />
+                    <parameter name="WaferNumber" />
+                    <parameter name="WaferScribeNumber" />
+                </__listItem>
+            </nodeList>
+        </__responseData>
+    </__service>
+</camstarNs:ServiceDefinition>

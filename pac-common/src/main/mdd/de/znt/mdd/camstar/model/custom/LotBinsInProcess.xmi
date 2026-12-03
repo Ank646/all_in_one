@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0"
+	xmlns:xmi="http://www.omg.org/XMI"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore"
+    package="de.znt.camstar.custom.service" name="LotBinsInProcess">
+	<__service __serviceType="LotBinsInProcess">
+		<__inputData>
+			<node name="Container">
+				<parameter name="__name" />
+			</node>
+			<node name="Equipment" optional="true">
+				<parameter name="__name" />
+			</node>
+			<node name="ProcessType" optional="true">
+				<parameter name="__name" />
+			</node>
+			<nodeList name="Details" optional="true">
+				<__listItem>
+					<parameter name="Bin" optional="true" />
+					<parameter name="BinCategory" optional="true" />
+					<parameter name="BinComment" optional="true" />
+					<parameter name="BinLotId" optional="true" />
+					<node name="BinProduct" optional="true" >
+						<parameter name="__name" />
+						<parameter name="__rev" />
+					</node>
+					<parameter name="BinQty" optional="true" />
+				</__listItem>
+			</nodeList>
+			<parameter name="TI_UnitLossQty" optional="true" />
+			<parameter name="TI_UnprocessedQty" optional="true" />
+			<parameter name="TI_ResidueLot" optional="true" />
+		</__inputData>
+		<__execute />
+		<__requestData>
+			<parameter name="CompletionMsg" />
+			<node name="BinsSelection" optional="true">
+				<parameter name="Bin" />
+				<parameter name="BinCategory" />
+				<parameter name="BinProduct" />
+				<parameter name="TI_RejectType" />
+			</node>
+			<parameter name="Container" optional="true"/>
+			<node name="CurrentDetails" optional="true">
+				<parameter name="Bin" />
+				<parameter name="BinCategory" />
+				<parameter name="BinComment" />
+				<parameter name="BinLotId" />
+				<parameter name="BinProduct" />
+				<parameter name="BinQty" />
+				<parameter name="SubProduct" />
+				<parameter name="TI_RejectType" />
+				<parameter name="ToWaferScribeNumber" />
+				<parameter name="WaferScribeNumber" />
+			</node>
+			<parameter name="TI_UnitLossQty" optional="true" />
+			<parameter name="TI_UnprocessedQty" optional="true" />
+			<node name="WafersDetailsSelection" optional="true">
+					<parameter name="WaferScribeNumber" />
+			</node>
+		</__requestData>
+		<__responseData>
+			<parameter name="CompletionMsg" />
+			<nodeList name="BinsSelection">
+					<__listItem>
+						<parameter name="Bin" />
+						<parameter name="BinCategory" />
+						<node name="BinProduct">
+							<parameter name="__name" />
+							<parameter name="__rev" />
+							<parameter name="__useROR" />
+							<parameter name="__Id" />
+						</node>
+						<node name="TI_RejectType">
+							<parameter name="__name" />
+						</node>
+					</__listItem>
+			</nodeList>
+			<node name="Container">
+					<parameter name="__name" />
+					<node name="__level" >
+							<parameter name="__name" />
+					</node>
+			</node>
+			<parameter name="TI_UnitLossQty" />
+			<parameter name="TI_UnprocessedQty" />
+		</__responseData>
+	</__service>
+</camstarNs:ServiceDefinition>

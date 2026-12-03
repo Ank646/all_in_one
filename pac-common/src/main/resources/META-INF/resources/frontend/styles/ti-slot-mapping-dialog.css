@@ -1,0 +1,10 @@
+:host ::deep(td.highlighted-source) {
+    background-color: #e6f7ff !important;
+    font-weight: bold;
+    border-bottom: 1px solid #cce5ff;
+}
+
+:host ::deep(td.assigned-slot) {
+    background-color: #f7f7f7;
+    font-style: italic;
+}

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:MappingConfiguration xmlns:ns2="http://www.znt-richter.com/pacMapping/">
+    <MappingSet Name="Test4">
+        <Mapping>
+            <Source SchemaId="310b49f8-c70a-421e-a7cd-b41b9d7d6c16" SchemaComponentId="ef7e1446-a7b7-4305-af21-d64e639ba53f" SchemaItemId="0885e0c7-983f-4f25-8bb7-b6b1802f0d96"/>
+            <Target SchemaId="93a55356-3f95-4d8c-b012-3a1e3ebbaea7" SchemaComponentId="5740589f-c23e-4fc7-bcfa-c47e79fafe38" SchemaItemId="737bcd1c-eda4-4380-9002-72980503c84a"/>
+        </Mapping>
+        <Mapping>
+            <Source SchemaId="310b49f8-c70a-421e-a7cd-b41b9d7d6c16" SchemaComponentId="6879f33a-ee63-40c7-a502-32bf9d8100d5" SchemaItemId="7954c799-780e-4ea2-8674-87cf5cc3c99e"/>
+            <Target SchemaId="310b49f8-c70a-421e-a7cd-b41b9d7d6c16" SchemaComponentId="6879f33a-ee63-40c7-a502-32bf9d8100d5" SchemaItemId="7954c799-780e-4ea2-8674-87cf5cc3c99e"/>
+        </Mapping>
+    </MappingSet>
+    <Schema ServiceName="" Id="181d563d-e413-44b9-aa07-45e695127c24" Name="Tims" Description="">
+        <SchemaComponent Id="973db21d-3fed-4b21-91b2-c96793796a83" Name="Alarm" Description="">
+            <SchemaItem Type="Integer" Unit="" Id="cf507980-0ed3-4346-b596-ce259565ce66" Name="TestAlarm" Description=""/>
+        </SchemaComponent>
+    </Schema>
+    <Schema ServiceName="" Id="0f659116-c6aa-403c-b480-500f9f1cc2dc" Name="TiMappingSet" Description="">
+        <SchemaComponent Name="Test4" Description="Schema">
+            <SchemaItem Type="Integer" Unit="SourceTest1.Mapping4;SourceTest1.Mapping2" Id="f0505704-874f-460f-b375-f4c12de13253" Name="Source" Description=""/>
+            <SchemaItem Type="Integer" Unit="SourceTest1.Mapping2" Id="594810e8-5796-40be-b3b8-063b551a958e" Name="Target" Description=""/>
+        </SchemaComponent>
+    </Schema>
+    <Schema ServiceName="" Id="53854f7e-92a7-4cc0-a404-b400775c671d" Name="OpcenterOutbound" Description="">
+        <SchemaComponent Id="9e9eaaed-c46c-42fa-ae64-fca9b76ce2a2" Name="OutBound1" Description="">
+            <SchemaItem Type="Integer" Unit="" Id="65685f98-583a-43d2-95d5-9b05fbdf567e" Name="_inputData.item1" Description=""/>
+            <SchemaItem Type="String" Unit="" Id="e1ac5bd7-552d-4dcb-9d57-dcd8e55c99ce" Name="_inputData.item2" Description=""/>
+            <SchemaItem Type="String" Unit="" Id="f5375b62-3a17-4b5c-98e2-c83b82d10284" Name="item3" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="24f9465d-e3b7-47b5-a1c0-e4826ba7e964" Name="OutBound2" Description="">
+            <SchemaItem Type="String" Unit="" Id="129d3e9c-427c-4984-8cc4-dace17770d92" Name="Test1" Description="test123"/>
+            <SchemaItem Type="String" Unit="" Id="38473b5c-5bba-4baa-8daa-3bd6a9e6c95b" Name="Test2" Description=""/>
+        </SchemaComponent>
+    </Schema>
+    <Schema ServiceName="" Id="f7a8abee-cac9-4474-b704-dd19fcab80d3" Name="KafkaJson" Description="">
+        <SchemaComponent Id="416a6e32-4f71-4fa8-a233-d1e7d37a8d47" Name="Json1" Description="">
+            <SchemaItem Type="Integer" Unit="" Id="7e9ed716-79aa-4ffd-b719-37bfadc87916" Name="listItem.item1" Description=""/>
+            <SchemaItem Type="Integer" Unit="" Id="fe160009-3395-40d1-8c7b-e81a3ad6ea81" Name="listItem.item2" Description=""/>
+            <SchemaItem Type="String" Unit="" Id="481f850c-07e4-4931-8c5c-3f8e50782e9f" Name="item3" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="95cb1980-243d-49c3-ad74-c1e2e40b69ca" Name="Json2" Description="">
+            <SchemaItem Type="String" Unit="" Id="27ba18b3-d19e-4faf-bfc4-cd7c42289f59" Name="JsonTest1" Description="test12345"/>
+            <SchemaItem Type="String" Unit="" Id="e51a7099-a937-4f82-8f2a-eb5d7f2e5070" Name="JsonTest2" Description=""/>
+        </SchemaComponent>
+    </Schema>
+    <Schema ServiceName="" Id="6bbeefe0-0664-43e4-9374-ed94651c4bfb" Name="TiMapping" Description="">
+        <SchemaComponent Id="82f58f89-8eff-45f7-88ce-a5896b3966ee" Name="DefaultMapping" Description=""/>
+    </Schema>
+    <Schema ServiceName="" Id="310b49f8-c70a-421e-a7cd-b41b9d7d6c16" Name="SourceTest1" Description="">
+        <SchemaComponent Id="6879f33a-ee63-40c7-a502-32bf9d8100d5" Name="Mapping2" Description="">
+            <SchemaItem Type="Integer" Unit="" Id="7954c799-780e-4ea2-8674-87cf5cc3c99e" Name="Source1" Description=""/>
+            <SchemaItem Type="Integer" Unit="" Id="82282d44-3885-4c38-ad13-4d713a11b6cd" Name="Source2" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="8f640214-ba1f-4bce-a144-75d098163ce7" Name="Mapping3" Description=""/>
+        <SchemaComponent Id="ef7e1446-a7b7-4305-af21-d64e639ba53f" Name="Mapping4" Description="">
+            <SchemaItem Type="String" Unit="" Id="0885e0c7-983f-4f25-8bb7-b6b1802f0d96" Name="Test1" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="f2efb1bb-18f6-4f6a-9fc5-a16248e724c9" Name="Mapping5" Description=""/>
+    </Schema>
+    <Schema ServiceName="" Id="93a55356-3f95-4d8c-b012-3a1e3ebbaea7" Name="TargetTest1" Description="">
+        <SchemaComponent Id="5f2ca567-b9f3-4884-9081-19a0d66e4dd9" Name="Mapping1" Description="">
+            <SchemaItem Type="String" Unit="" Id="9b80e4d8-507a-4429-a477-27664c6f3fdd" Name="target.test1" Description=""/>
+            <SchemaItem Type="Short" Unit="" Id="a23725a0-b220-41b2-a99a-24578a9505e5" Name="Target1" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="03decbfe-fc2e-4463-b1c2-9c8b7d41d132" Name="Mapping3" Description=""/>
+        <SchemaComponent Id="5740589f-c23e-4fc7-bcfa-c47e79fafe38" Name="TargetTest1" Description="">
+            <SchemaItem Type="Boolean" Unit="" Id="737bcd1c-eda4-4380-9002-72980503c84a" Name="Test1" Description=""/>
+        </SchemaComponent>
+    </Schema>
+    <Schema ServiceName="" Id="b079fe45-53da-42a5-a798-0f968054c708" Name="TraceReport" Description="">
+        <SchemaComponent Id="2ed8967a-bc7b-4076-8451-ae3e5b64437e" Name="General" Description="">
+            <SchemaItem Type="String" Unit="" Id="ea251821-3405-44bc-83c4-47af3af2ffa6" Name="ControlStateReport99" Description="99"/>
+        </SchemaComponent>
+        <SchemaComponent Id="df8b430b-a969-4584-9f9c-1847504dff98" Name="LotStart" Description="">
+            <SchemaItem Type="Integer" Unit="" Id="78c49d40-6610-419a-804a-0b6a0d52b89e" Name="LotStartTraceReport" Description=""/>
+        </SchemaComponent>
+    </Schema>
+    <Schema ServiceName="" Id="9b2ded25-8471-47bd-84d2-1c9be13276ab" Name="AdhocWipData" Description="">
+        <SchemaComponent Id="773e2511-e556-49a8-b88a-995dc62ab273" Name="PrepareAndStartLot" Description="ADHOC_TI_1">
+            <SchemaItem Type="String" Unit="" Id="644277f4-a598-43ec-b120-2a6002ec5901" Name="Temperature" Description=""/>
+            <SchemaItem Type="Integer" Unit="" Id="e5a71a18-b1a1-4f08-88e0-24c40d08c107" Name="Preassure" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="c081b820-b558-463b-8986-de6783874cca" Name="Alarm" Description="ADHOC_TI_1"/>
+    </Schema>
+    <Schema ServiceName="" Id="5e43aee1-1138-42b2-b99f-67507546d15b" Name="OEU" Description="">
+        <SchemaComponent Id="de361113-640b-48a2-b8c7-e4079690240e" Name="Event" Description="">
+            <SchemaItem Type="String" Unit="" Id="750f2184-5964-4e72-ad9f-3baf0ced4ead" Name="ProcessStateChange" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="ad54ed58-9247-46dc-a013-9f288b8337b5" Name="Alarm" Description=""/>
+    </Schema>
+    <Schema ServiceName="" Id="824307fe-f154-4db1-8ef5-c89267c90ece" Name="MHSRecipeFilePath" Description="">
+        <SchemaComponent Id="4f693514-72ea-44b5-99b6-27dece087b61" Name="Source" Description="">
+            <SchemaItem Type="String" Unit="CamstarAdmin" Id="4af0b76d-1dae-4271-ba66-5c2acb986eff" Name="smb://PEN-PAC-01/TIMHSGlobalRecipeUpdate/" Description="xWqq+wv05t/G0nnTYqP1N0z/1IDceMlXSx2w0kcokZrXrnhuF62M6Q=="/>
+        </SchemaComponent>
+        <SchemaComponent Id="95e495ab-e816-4b96-8f3d-987ca02c6f2c" Name="History" Description="">
+            <SchemaItem Type="String" Unit="" Id="0ab69f80-b992-4ab0-a25b-0322d96e4359" Name="smb://PEN-PAC-01/TIMHSGlobalRecipeUpdate/History/" Description=""/>
+        </SchemaComponent>
+    </Schema>
+    <Schema ServiceName="" Id="fa66383b-9ba0-44b9-be16-12464c3f5ee7" Name="EventContext" Description="">
+        <SchemaComponent Id="5acdc4c4-43f1-44f4-8332-f1fdf41c8d12" Name="LotStarted" Description="">
+            <SchemaItem Type="String" Unit="UserEC4" Id="c58dd76a-b91c-43f6-b459-bed581e005d8" Name="LotId" Description=""/>
+        </SchemaComponent>
+    </Schema>
+    <Schema ServiceName="" Id="f23c9903-d73c-42ac-ac2c-2f36edc6534d" Name="EmailNotification" Description="">
+        <SchemaComponent Id="a85e8f6b-7153-4f7e-a378-f890b726f986" Name="EmailHeader" Description="">
+            <SchemaItem Type="Integer" Unit="This is the email header" Id="cee338d3-e2f2-4184-b84d-4c3576e0976f" Name="Header" Description="Default email header"/>
+        </SchemaComponent>
+        <SchemaComponent Id="7ff1e3d9-7cde-409a-b0a5-aaf9f249cf89" Name="EmailBody" Description="">
+            <SchemaItem Type="Integer" Unit="This is the email body" Id="dfe27d3b-9ea8-4938-95f2-1eae832bfcd2" Name="Body" Description="Default email body"/>
+        </SchemaComponent>
+        <SchemaComponent Id="302aa614-016f-4c8b-9c62-a392efceb25d" Name="EmailSender" Description="">
+            <SchemaItem Type="Integer" Unit="IT@ti.com" Id="39243120-9bfc-483e-9684-84375b582332" Name="Email" Description="Default@ti.com"/>
+        </SchemaComponent>
+        <SchemaComponent Id="2d31fe25-2def-4f03-abbb-9cb5dbe9ef0a" Name="EmailRecipient" Description="">
+            <SchemaItem Type="Integer" Unit="User1@ti.com" Id="e937021e-aca8-41d5-80c3-4b655e315e37" Name="Email1" Description="daron.tan@ti.com"/>
+            <SchemaItem Type="Integer" Unit="UserGroup1@ti.com" Id="de1a5104-0301-4830-b1b9-0a8b40f23229" Name="Email2" Description="jiun.yan@ti.com"/>
+            <SchemaItem Type="Integer" Unit="ly.tan@znt.de" Id="bd57b419-225e-4c88-8d35-d89a48f84a2c" Name="Email3" Description=""/>
+        </SchemaComponent>
+    </Schema>
+    <Schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns2:TesterPageSchema" Id="TesterPage" Name="TesterPage" Description="Represents Tester Trigger">
+        <SchemaComponent Id="a72a6a02-e4d5-417b-b2cb-a4ed51e384cf" Name="HoldRecipe" Description="">
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="bfb5022e-586d-48fa-9c2e-ec82d9df61ab" Name="Equipment" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="c2cb304b-a748-4f36-aa54-c05eeaf59a00" Name="RecipeName" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="a7ce5f8d-5c1d-480b-a864-959ecba53b8c" Name="Reason" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="b86b6ca3-7ef1-452a-b0d6-20fa23e8be04" Name="ReleaseRecipe" Description="">
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="2e2c0829-5ee9-43ef-ad5c-0cb9d67a7b99" Name="Equipment" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="6f2e792b-033c-4eff-82ab-aa0885f6eda4" Name="RecipeName" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="41517c7b-06d5-4aaa-a71b-4c325ea40705" Name="Reason" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="8351e950-fa24-4f9a-8e34-09992754375b" Name="RequestRecipe" Description="">
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="8bbf4e54-30b8-4efb-8c5e-944e01426e3a" Name="Equipment" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="54614b48-6646-4fe9-8153-b20efd4990c8" Name="RecipeName" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="Boolean" Unit="" Id="e88729a0-c908-46d2-9f5a-2ba6c129ec1f" Name="IsRecipeBodyRequired" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="cb8a0ed8-f54b-436a-99d7-f1cdcb0288b5" Name="RequestRMSStatus" Description="">
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="c739b2b0-bae4-4690-8cee-6d64fa81b93b" Name="Equipment" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="b2d09762-4ebc-44e5-be7a-7da8c9525abb" Name="RecipeName" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="970d783d-974b-44a1-8772-156f2bd6f87f" Name="UpdateRecipeUsage" Description="">
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="cc2b1ad2-4375-49b1-9e43-6a3e3393c7c2" Name="Equipment" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="3f9d70e7-bd80-47c9-902a-bfe911337c17" Name="RecipeName" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="2a11cf77-fa9e-42c6-afaf-5d7715d27af2" Name="UploadRecipe" Description="">
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="d3064441-b132-4004-b795-e0efb3604bff" Name="Equipment" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="0ce60c2e-3027-4cf3-a3b1-49b75c618652" Name="RecipeName" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="ByteArray" Unit="" Id="fdcd5610-50bf-49e2-8872-a2bb6c81938d" Name="RecipeBody" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="3ce24b35-6ae4-48e6-a7a0-62ba99acdb77" Name="RecipeType" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="3a950995-f4bd-48bc-ad25-9c9f9c035297" Name="RecipeFiles" Description="C:\folder\recipe1,C:\folder\recipe1"/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="6bfc172c-db6e-40d7-8810-412e4baac37e" Name="RecipeFilesZip" Description="AbosulteFilePath"/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="Boolean" Unit="" Id="9cc9a70e-483a-428e-ab11-decee580539e" Name="IsEquipmentSpecific" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="Boolean" Unit="" Id="1b8f2581-d145-48c7-8a71-157562da2cbc" Name="IsEngineering" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="3bb3d64f-4717-402c-94d1-3fa0df387310" Name="RecipeParameter_Name" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="403ff000-f715-499b-9fcc-f77c70694f79" Name="RecipeParameter_Description" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="cd563f9f-9a4a-4059-a892-ce35f4b4acb6" Name="RecipeParameter_Value" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="a70b30e7-c4e8-41b2-9b08-5a59b56e4ef3" Name="RecipeParameter_Max" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="6a4aeabf-31d3-4b7b-86f7-610697a06f7c" Name="RecipeParameter_Min" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="5c6f3311-d426-45b5-82a6-46ab1ab0c5cf" Name="RecipeParameter_UOM" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="4498902e-07a8-4942-8275-be3789670cee" Name="RecipeParameter_ValidationType" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="589e4991-503d-47aa-b47f-e18e41cdd37f" Name="RecipeParameter_ValidValues" Description=""/>
+        </SchemaComponent>
+        <SchemaComponent Id="13426f0e-47e3-4ef7-9e12-dc55bc73dcaf" Name="ValidateRecipe" Description="">
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="fff8dc3a-26dc-40cb-b15a-f801cf3492a9" Name="Equipment" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="09960de3-46c6-41d0-a864-2af6f652a575" Name="RecipeFileName" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="f626fb51-8d39-410d-b990-659f031287ba" Name="RecipeBody" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="7b01c270-b59d-423c-8f6d-3020a61ad812" Name="RecipeParameters" Description="Param:Value,Param:Value"/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="daae295f-9839-468e-85ff-31f3f815fb7b" Name="RecipeFiles" Description="C:\folder\recipe1,C:\folder\recipe1"/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="String" Unit="" Id="f2e3ba48-0764-436f-86e0-5a2f5a689087" Name="RecipeFilesZip" Description="AbosulteFilePath"/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="f140d744-73ff-4ef2-80e5-62cfffeb923d" Name="RecipeParameter_Name" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="e4bd2b3f-b115-41ba-ad32-e6e97608f325" Name="RecipeParameter_Description" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="bec3ce87-48d0-4145-a806-e381a5479167" Name="RecipeParameter_Value" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="1f0fe28f-1d7c-43e2-9a8d-535957936999" Name="RecipeParameter_Max" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="de3f67d4-78cc-4832-b52a-91c53630d64c" Name="RecipeParameter_Min" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="0f66e230-946c-4430-bd1d-5de1e229f306" Name="RecipeParameter_UOM" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="52513a8d-f52a-43d9-a4fe-5605839f9b64" Name="RecipeParameter_ValidationType" Description=""/>
+            <SchemaItem xsi:type="ns2:TesterPageSchemaItem" Type="StringArray" Unit="" Id="a40a8d13-3420-4b7c-b914-1926a5f15585" Name="RecipeParameter_ValidValues" Description=""/>
+        </SchemaComponent>
+    </Schema>
+    <Schema ServiceName="" Id="57dd457c-4cff-4b6a-8b03-38f90abe58e5" Name="SecsExceptionHandler" Description="">
+        <SchemaComponent Id="d9dae620-bb3a-43ef-8e46-960803145616" Name="Alarm" Description="">
+            <SchemaItem Type="Integer" Unit="LotHold" Id="7f29bb8e-bd64-4233-a271-3416afc0d041" Name="Hogomax_Coating_Alarm" Description="Hold due to Hogomax Coat Navi Error"/>
+        </SchemaComponent>
+        <SchemaComponent Id="a1182535-99db-4a3f-8959-e4b82529d317" Name="Event" Description="">
+            <SchemaItem Type="Integer" Unit="LotHold,StopEquipment" Id="4df41b59-1e94-4b8b-a8de-6dc64c259959" Name="MapUploadFailed" Description="Put lot on hold and stop equipment because map upload failed"/>
+        </SchemaComponent>
+    </Schema>
+</ns2:MappingConfiguration>

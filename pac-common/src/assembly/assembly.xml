@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.0.0 http://maven.apache.org/xsd/assembly-2.0.0.xsd">
+    <id>zarAssembly</id>
+    <formats>
+        <format>zip</format>
+    </formats>
+    <includeBaseDirectory>false</includeBaseDirectory>
+    <dependencySets>
+        <dependencySet>
+            <outputDirectory>ext</outputDirectory>
+            <includes>
+                <include>${project.groupId}:${project.artifactId}</include>
+                <!-- TODO: Add project specific libraries e.g. database drivers -->
+                <include>*:module-dmm</include>
+                <include>*:jmsparser</include>
+                <include>*:jackson-core</include>
+                <include>*:jackson-databind</include>
+                <include>*:jackson-annotations</include>
+                <include>*:kafka-clients</include>
+                <include>*:json</include>
+                <include>*:poi</include>
+                <include>*:poi-ooxml</include>
+                <include>*:poi-ooxml-schemas</include>
+                <include>*:xmlbeans</include>
+                <include>*:spring-web</include>
+                <include>*:spring-webflux</include>
+                <include>*:reactor-core</include>
+                <include>*:reactor-netty-core</include>
+                <include>*:reactor-netty-http</include>
+                <include>*:netty-resolver-dns</include>
+                <include>*:netty-codec-http2</include>
+                <include>*:netty-codec-dns</include>
+                <include>*:jetty-reactive-httpclient</include>
+                <include>*:jaxws-api</include>
+                <include>*:jsch</include>
+
+                <!-- Netty Core Libraries (4.2.12.Final) -->
+                <include>*:netty-common</include>
+                <include>*:netty-buffer</include>
+                <include>*:netty-transport</include>
+                <include>*:netty-handler</include>
+                <include>*:netty-resolver</include>
+                <include>*:netty-codec</include>
+
+                <!-- Netty HTTP Support (completing the set) -->
+                <include>*:netty-codec-http</include>
+                <include>*:netty-codec-base</include>
+                <include>*:netty-codec-compression</include>
+                <include>*:netty-handler-proxy</include>
+                <include>*:netty-codec-socks</include>
+
+                <!-- Netty HTTP/3 and QUIC Support (fixes ClassNotFoundException) -->
+                <include>*:netty-codec-http3</include>
+                <include>*:netty-codec-classes-quic</include>
+
+                <!-- Netty Native Transport (optional but recommended for performance) -->
+                <include>*:netty-transport-native-unix-common</include>
+
+                <!-- XML-RPC dependencies for ePC integration -->
+                <include>*:xmlrpc-client</include>
+                <include>*:commons-httpclient</include>
+                <include>*:commons-codec</include>
+                <include>org.apache.xmlrpc:xmlrpc-server</include>
+                <include>org.apache.xmlrpc:xmlrpc-common</include>
+                <include>org.apache.ws.commons.util:ws-commons-util</include>
+                <include>org.apache.commons:commons-lang3</include>
+                <include>commons-logging:commons-logging</include>
+            </includes>
+        </dependencySet>
+    </dependencySets>
+    <fileSets>
+        <fileSet>
+            <directory>${project.build.directory}</directory>
+            <outputDirectory>javadoc</outputDirectory>
+            <includes>
+                <include>*-javadoc.jar</include>
+            </includes>
+        </fileSet>
+        <fileSet>
+            <!-- Attention: the property pac-all.version from the parent POM is used to replace the pac-all module version in the ZAM Deployment descriptor
+			-->
+            <directory>META-INF</directory>
+            <filtered>true</filtered>
+        </fileSet>
+        <fileSet>
+            <directory>${project.basedir}</directory>
+            <outputDirectory/>
+            <includes>
+                <include>bin/*.bat</include>
+                <include>develop/**</include>
+            </includes>
+            <filtered>true</filtered>
+        </fileSet>
+        <fileSet>
+            <directory>${project.basedir}</directory>
+            <includes>
+                <!-- TODO: Adapt the list according to the project requirements -->
+                <include>bin/*.jar</include>
+                <include>bin/*.launch</include>
+                <include>bin/*.xml</include>
+                <include>config/common-deo/**</include>
+                <include>config/common-deo-shared-be/**</include>
+                <include>config/common-deo-shared-fe/**</include>
+                <include>config/common-deo-opcenter/**</include>
+                <include>config/common-deo-secs/**</include>
+                <include>config/common-deo-rms/**</include>
+                <include>config/common-deo-oeu/**</include>
+                <include>config/common-deo-tims/**</include>
+                <include>config/common-deo-emap/**</include>
+                <include>config/common-deo-wish/**</include>
+                <include>config/common-deo-genamq/**</include>
+                <include>config/common-deo-mfa/**</include>
+                <include>config/common-deo-eap/**</include>
+                <include>config/common-deo-mvdb/**</include>
+                <include>config/common-deo-atwish/**</include>
+                <include>config/common-deo-mcmc/**</include>
+                <include>config/common-deo-cms/**</include>
+                <include>config/common-deo-sfcbridge/**</include>
+                <include>config/common-deo-sms/**</include>
+                <include>config/common-deo-epc/**</include>
+                <include>config/common-deo-restserver/**</include>
+                <include>src/**</include>
+                <include>doc/**</include>
+                <include>codegeneration/**</include>
+                <include>INSTANCE.properties</include>
+                <include>.gitignore</include>
+                <include>pom.xml</include>
+            </includes>
+            <excludes>
+                <!-- Exclude license files from zar package -->
+                <exclude>**/*.lic</exclude>
+            </excludes>
+        </fileSet>
+        <fileSet>
+            <directory>target/doc</directory>
+            <outputDirectory>doc</outputDirectory>
+            <filtered>false</filtered>
+        </fileSet>
+    </fileSets>
+</assembly>

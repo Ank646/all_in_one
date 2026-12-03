@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore" 
+    package="de.znt.camstar.custom.service" name="LotCountVariance">
+
+    <__service __serviceType="LotCountVariance">
+        <__inputData>
+            <nameParameter name="Container" optional="true" />
+            <parameter  name="NewQty" optional="true" />
+            <nameParameter name="ProcessType" optional="true" />
+            <parameter  name="SelectionId" />
+            <nameParameter name="TaskContainer" optional="true" />
+            <nameParameter name="VarianceReason" optional="true" />
+            <nodeList name="WafersDetails" optional="true">
+                <__listItem>
+                    <parameter name="VarianceQty" optional="true" />
+                    <parameter name="WaferScribeNumber" optional="true" />
+                </__listItem>
+            </nodeList>
+        </__inputData>
+        <__execute />
+        <__perform>
+            <parameter name="__eventName" />
+        </__perform>
+        <__requestData>
+            <parameter name="CompletionMsg" />
+            <parameter name="ACEMessage" optional="true" />
+            <parameter name="ACEStatus" optional="true" />
+            <node name="WIPMsgMgr" optional="true" >
+                <node name="WIPMsgs">
+                    <node name="AcknowledgementRequired" />
+                    <node name="MsgAcknowledged" />
+                    <node name="MsgText" />
+                    <node name="PasswordRequired" />
+                    <node name="WIPMsgDetails" />
+                </node>
+            </node>
+            <parameter name="ProcessTypeSelection" />
+            <parameter name="SelectionContainer" />
+        </__requestData>
+        <__responseData>
+            <parameter name="CompletionMsg" />
+            <node name="WIPMsgMgr">
+              <parameter name="WIPMsgs" optional="true" />
+            </node>
+        </__responseData>
+    </__service>
+</camstarNs:ServiceDefinition>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+	<context:annotation-config />
+	<bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+	<!-- REST Client ESA -->
+	<bean class="de.znt.pac.services.ServiceRegistration">
+		<constructor-arg name="service">
+			<bean class="de.znt.services.cms.CmsServiceImpl">
+				<constructor-arg name="restClient">
+					<bean id="" class="de.znt.services.restclient.TiRestClientServiceImpl">
+						<constructor-arg name="serviceName" value="CmsRestClient" />
+						<constructor-arg name="baseUrl" value="${CmsRestClient.BaseUrl:http://mklvdckmcsapp01.timk.make.ti.com:8096}" />
+
+						<property name="connectionTimeoutMillis" value="${CmsRestClient.ConnectionTimeoutMillis:10000}" />
+						<property name="readTimeoutMillis" value="${CmsRestClient.ReadTimeoutMillis:10000}" />
+						<property name="httpRequestHeaderAccept" value="${CmsRestClient.HttpRequestHeaderAccept:*/*}" />
+						<property name="httpRequestHeaderAcceptCharset" value="${CmsRestClient.HttpRequestHeaderAcceptCharset:UTF-8}" />
+
+						<!-- In case the server ignores "httpRequestHeaderAcceptCharset" the client can be told how to handle the response data: -->
+						<property name="httpResponseDataEncoding" value="${CmsRestClient.HttpResponseDataEncoding:UTF-8}" />
+
+						<property name="additionalHttpRequestHeaders">
+							<map key-type="java.lang.String" value-type="java.lang.String">
+								<entry key="${CmsRestClient.FactoryApiAuthHeader:apikey}" value="${CmsRestClient.FactoryApiAuthToken:}"/>
+							</map>
+						</property>
+						<!--
+						<property name="httpsTrustStoreConfig">
+							<bean class="de.znt.common.ssl.TrustStoreConfig">
+								<constructor-arg name="trustStoreFile" value="${CmsRestClient.TrustStoreFilepath:classpath:de/znt/ti/resources/cert/cmsServer.ts}"/>
+								<constructor-arg name="enableJavaTrustStore" value="true"/>
+								<constructor-arg name="enableWindowsTrustStore" value="true"/>
+								<constructor-arg name="enableWindowsUserTrustStore" value="true"/>
+							</bean>
+						</property>
+						-->
+						<property name="httpsHostnameVerificationEnabled" value="${CmsRestClient.httpsHostnameVerificationEnabled:false}"/>
+						<property name="checkBaseUrl" value="${CmsRestClient.CheckBaseUrl:true}" />
+					</bean>
+				</constructor-arg>
+			</bean>
+		</constructor-arg>
+
+		<constructor-arg name="interfaceClass" value="de.znt.services.cms.CmsService" />
+		<constructor-arg name="timeoutInSeconds" value="${CmsRestClient.TimeoutInSeconds:60}" />
+	</bean>
+</beans>

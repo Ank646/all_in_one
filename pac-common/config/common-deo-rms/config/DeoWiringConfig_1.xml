@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Inbound/RMS/RequestEquipmentStatus" triggerProviderId="TI-Inbound" triggerCategoryId="RMS" triggerId="RequestEquipmentStatus">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="3662daee-238f-43f3-aaba-b5895f7c56ee" deoId="RmsHandleRequestEquipmentStatus" deoCategory="rms" id="20260615144845796" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/RMS/RequestEquipmentRecipeList" triggerProviderId="TI-Inbound" triggerCategoryId="RMS" triggerId="RequestEquipmentRecipeList">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="d8e54eba-e172-4492-805f-092232fad084" deoId="RmsHandleRequestEquipmentRecipeList" deoCategory="rms" id="20260615144819028" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/RMS/RequestEquipmentRecipeUpload" triggerProviderId="TI-Inbound" triggerCategoryId="RMS" triggerId="RequestEquipmentRecipeUpload">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0855ec35-0614-4e9a-8124-e4a223c94572" deoId="RmsHandleRequestEquipmentRecipeUpload" deoCategory="rms" id="20260615144836741" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="RequestEquipmentRecipeUploadRequest" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/RMS/DownloadEquipmentRecipe" triggerProviderId="TI-Inbound" triggerCategoryId="RMS" triggerId="DownloadEquipmentRecipe">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="74a9faf8-01e6-4ad8-9998-c21d33d62edb" deoId="RmsHandleDownloadEquipmentRecipe" deoCategory="rms" id="20260615144811158" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="DownloadEquipmentRecipeRequest" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/RMS/DeleteEquipmentRecipe" triggerProviderId="TI-Inbound" triggerCategoryId="RMS" triggerId="DeleteEquipmentRecipe">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="b0b8962a-2363-41dd-82f4-0dcc13842482" deoId="RmsHandleDeleteEquipmentRecipe" deoCategory="rms" id="20260615144803610" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Request" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/RMS/HoldRecipe" triggerProviderId="TI-Outbound" triggerCategoryId="RMS" triggerId="HoldRecipe">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="733e6a98-a569-44e8-bdce-910c1ad293b0" deoId="RmsHoldRecipe" deoCategory="rms" id="20240308145408811" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiRmsService" bindingParameterId="RMS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeName" bindingParameterId="Recipe" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Reason" bindingParameterId="Reason" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/RMS/ReleaseRecipe" triggerProviderId="TI-Outbound" triggerCategoryId="RMS" triggerId="ReleaseRecipe">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0ab23fea-0411-4c7c-aabe-186e06cd11a3" deoId="RmsReleaseRecipe" deoCategory="rms" id="20240308170637540" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiRmsService" bindingParameterId="RMS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeName" bindingParameterId="Recipe" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Reason" bindingParameterId="Reason" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/RMS/RequestRMSStatus" triggerProviderId="TI-Outbound" triggerCategoryId="RMS" triggerId="RequestRMSStatus">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="32d5ece5-8424-4d51-b185-c9c94d317f27" deoId="RmsRequestRMSStatus" deoCategory="rms" id="20240308170719127" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiRmsService" bindingParameterId="RMS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeName" bindingParameterId="Recipe" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/RMS/RequestRecipe" triggerProviderId="TI-Outbound" triggerCategoryId="RMS" triggerId="RequestRecipe">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="a2c0c153-0995-40c2-9a81-1a61c2ef15d5" deoId="RmsRequestRecipe" deoCategory="rms" id="20240308170714093" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiRmsService" bindingParameterId="RMS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeName" bindingParameterId="Recipe" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="IsRecipeBodyRequired" bindingParameterId="IsRecipeBodyRequired" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="ResultMap" bindingParameterId="ResultMap" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/RMS/UpdateRecipeUsage" triggerProviderId="TI-Outbound" triggerCategoryId="RMS" triggerId="UpdateRecipeUsage">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="17309513-03ab-4ccc-9821-fb37205cbe51" deoId="RmsUpdateRecipeUsage" deoCategory="rms" id="20240308170726989" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiRmsService" bindingParameterId="RMS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeName" bindingParameterId="Recipe" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/RMS/UploadRecipe" triggerProviderId="TI-Outbound" triggerCategoryId="RMS" triggerId="UploadRecipe">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="eb216e20-4fb4-4bf1-b141-5e3085c899ba" deoId="RmsUploadRecipe" deoCategory="rms" id="20240308170730574" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiRmsService" bindingParameterId="RMS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeName" bindingParameterId="Recipe" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeFileName" bindingParameterId="RecipeFileName" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Body" bindingParameterId="RecipeBody" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeParameters" bindingParameterId="RecipeParameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeType" bindingParameterId="RecipeType" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="IsEquipmentSpecific" bindingParameterId="IsEquipmentSpecific" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="IsEngineering" bindingParameterId="IsEngineering" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/RMS/ValidateRecipe" triggerProviderId="TI-Outbound" triggerCategoryId="RMS" triggerId="ValidateRecipe">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="2421afde-2a5a-4783-bd30-3731145cd390" deoId="RmsValidateRecipe" deoCategory="rms" id="20240308170734034" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiRmsService" bindingParameterId="RMS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeName" bindingParameterId="Recipe" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Body" bindingParameterId="RecipeBody" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeParameters" bindingParameterId="RecipeParameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ContextKey" bindingParameterId="ContextKey" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/DownloadRecipe/RMSGetRecipeList" triggerProviderId="GUI" triggerCategoryId="DownloadRecipe" triggerId="RMSGetRecipeList">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="ebf09e83-7655-4d59-a30e-ad3d673751f8" deoId="RMS_RequestRecipeList" deoCategory="delegate" id="20240320145147138" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_RMS" bindingParameterId="TI-Outbound_RMS" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="RMSRecipeList" bindingParameterId="RMSRecipeList" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/RMS/RequestRecipeList" triggerProviderId="TI-Outbound" triggerCategoryId="RMS" triggerId="RequestRecipeList">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="14061fa7-aa68-4e1e-b7cf-f6ee4a0ab6a0" deoId="RmsRequestRecipeList" deoCategory="rms" id="20240416235415730" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiRmsService" bindingParameterId="RMS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="RMSRecipeList" bindingParameterId="RMSRecipeList" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters>
+<bindingParameter id="Equipment" type="java.lang.String" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:string"></value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/DownloadRecipe/SecsGetRecipeList" triggerProviderId="GUI" triggerCategoryId="DownloadRecipe" triggerId="SecsGetRecipeList">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="03d4b1d5-e56a-4ec8-b2e7-8bf05103a733" deoId="SECS_S7F19_RequestProcessProgramList" deoCategory="delegate" id="20240320162139595" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="SecsRecipeList" bindingParameterId="SecsRecipeList" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/DownloadRecipe/SecsDownloadProcessProgram" triggerProviderId="GUI" triggerCategoryId="DownloadRecipe" triggerId="SecsDownloadProcessProgram">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0bcff94e-62db-48a0-a112-97ff362ae288" deoId="SECS_S7F3_DownloadProcessProgram" deoCategory="delegate" id="20240321141205919" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="RecipeId" bindingParameterId="RecipeId" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="RecipeBody" bindingParameterId="RecipeBody" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/DownloadRecipe/RMSGetRecipeBody" triggerProviderId="GUI" triggerCategoryId="DownloadRecipe" triggerId="RMSGetRecipeBody">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="859f5eac-a790-49ec-bda9-00f5f24c1ec8" deoId="RMS_RequestRecipe" deoCategory="delegate" id="20240423144235786" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiOutbound_RMS" bindingParameterId="TI-Outbound_RMS" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="RecipeName" bindingParameterId="RecipeId" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="IsRecipeBodyRequired" bindingParameterId="IsRecipeBodyRequired" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="RecipeBody" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters>
+<bindingParameter id="IsRecipeBodyRequired" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">true</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/RMS/RequestBatchUpdateRecipeBodyList" triggerProviderId="TI-Outbound" triggerCategoryId="RMS" triggerId="RequestBatchUpdateRecipeBodyList">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="4fa989fc-44a8-40a2-ac0a-bed0a36b080a" deoId="RmsRequestBatchUpdateRecipeBodyList" deoCategory="rms" id="20240603152815468" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiRmsService" bindingParameterId="RMS:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsHandleRequestEquipmentStatus" version="1" type="GROOVY" id="RmsHandleRequestEquipmentStatus" uuid="3662daee-238f-43f3-aaba-b5895f7c56ee"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsHandleRequestEquipmentRecipeList" version="1" type="GROOVY" id="RmsHandleRequestEquipmentRecipeList" uuid="d8e54eba-e172-4492-805f-092232fad084"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsHandleRequestEquipmentRecipeUpload" version="1" type="GROOVY" id="RmsHandleRequestEquipmentRecipeUpload" uuid="0855ec35-0614-4e9a-8124-e4a223c94572"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsHandleDownloadEquipmentRecipe" version="1" type="GROOVY" id="RmsHandleDownloadEquipmentRecipe" uuid="74a9faf8-01e6-4ad8-9998-c21d33d62edb"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="error" path="error\RmsHandleErrorReply" version="1" type="GROOVY" id="RmsHandleErrorReply" uuid="fdaede85-fad6-41e9-91b1-47f592939e9a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsHandleDeleteEquipmentRecipe" version="1" type="GROOVY" id="RmsHandleDeleteEquipmentRecipe" uuid="b0b8962a-2363-41dd-82f4-0dcc13842482"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsHoldRecipe" version="1" type="GROOVY" id="RmsHoldRecipe" uuid="733e6a98-a569-44e8-bdce-910c1ad293b0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\RMS_HoldRecipe" version="1" type="GROOVY" id="RMS_HoldRecipe" uuid="bd5e73f8-689f-4a10-89f2-af16c232f120"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsReleaseRecipe" version="1" type="GROOVY" id="RmsReleaseRecipe" uuid="0ab23fea-0411-4c7c-aabe-186e06cd11a3"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/RMS_ReleaseRecipe" version="1" type="GROOVY" id="RMS_ReleaseRecipe" uuid="3c4d8352-8ecf-4fe2-b7a1-dddea9b46bd2"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsRequestRecipe" version="1" type="GROOVY" id="RmsRequestRecipe" uuid="a2c0c153-0995-40c2-9a81-1a61c2ef15d5"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsRequestRMSStatus" version="1" type="GROOVY" id="RmsRequestRMSStatus" uuid="32d5ece5-8424-4d51-b185-c9c94d317f27"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsUpdateRecipeUsage" version="1" type="GROOVY" id="RmsUpdateRecipeUsage" uuid="17309513-03ab-4ccc-9821-fb37205cbe51"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsUploadRecipe" version="1" type="GROOVY" id="RmsUploadRecipe" uuid="eb216e20-4fb4-4bf1-b141-5e3085c899ba"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsValidateRecipe" version="1" type="GROOVY" id="RmsValidateRecipe" uuid="2421afde-2a5a-4783-bd30-3731145cd390"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/RMS_RequestRecipe" version="1" type="GROOVY" id="RMS_RequestRecipe" uuid="859f5eac-a790-49ec-bda9-00f5f24c1ec8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/RMS_RequestRMSStatus" version="1" type="GROOVY" id="RMS_RequestRMSStatus" uuid="a20a989c-caf2-4f25-becb-41c225fb8639"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/RMS_UpdateRecipeUsage" version="1" type="GROOVY" id="RMS_UpdateRecipeUsage" uuid="8c478ebf-719c-4275-86c6-2d11f7829af4"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/RMS_UploadRecipe" version="1" type="GROOVY" id="RMS_UploadRecipe" uuid="72ec2c5c-e2e1-4017-a3c9-eeecc09a62ec"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\RMS_ValidateRecipe" version="1" type="GROOVY" id="RMS_ValidateRecipe" uuid="7540fb04-fa88-4e7e-88b8-07922f93b975"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs/SecsHandleS7F5DownloadProcessProgramRequest" version="1" type="GROOVY" id="SecsHandleS7F5DownloadProcessProgramRequest" uuid="a810badb-030d-484e-b959-90a96e49ecd8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapValidateRMSRecipeAvailability" version="1" type="GROOVY" id="EapValidateRMSRecipeAvailability" uuid="4c3364b2-b169-49e5-98a5-7035ebd4a4f6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms\RmsRequestRecipeList" version="1" type="GROOVY" id="RmsRequestRecipeList" uuid="14061fa7-aa68-4e1e-b7cf-f6ee4a0ab6a0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\RMS_RequestRecipeList" version="1" type="GROOVY" id="RMS_RequestRecipeList" uuid="ebf09e83-7655-4d59-a30e-ad3d673751f8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapValidateRecipeParameter" version="1" type="GROOVY" id="EapValidateRecipeParameter" uuid="2c22dcfc-b804-4c53-951b-93cdfde7b2fc"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapUpdateRecipeUsageCount" version="1" type="GROOVY" id="EapUpdateRecipeUsageCount" uuid="4cc9dfa9-a678-48eb-a030-0f23d256e5ec"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsRequestBatchUpdateRecipeBodyList" version="1" type="GROOVY" id="RmsRequestBatchUpdateRecipeBodyList" uuid="4fa989fc-44a8-40a2-ac0a-bed0a36b080a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms\RmsHandleRequestShareFolderEquipmentRecipeFileList" version="1" type="GROOVY" id="RmsHandleRequestShareFolderEquipmentRecipeFileList" uuid="1448e1dd-6f65-39f7-a855-dba67199e4cd"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsHandleRequestShareFolderEquipmentRecipeUpload" version="1" type="GROOVY" id="RmsHandleRequestShareFolderEquipmentRecipeUpload" uuid="056b1cf6-cc0d-4e3b-87f4-dd5e61ca1a91"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsHandleDownloadEquipmentRecipeToShareFolder" version="1" type="GROOVY" id="RmsHandleDownloadEquipmentRecipeToShareFolder" uuid="23d1d7c4-4e0e-4962-b4ea-4633b10e5ed2"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="rms" path="rms/RmsHandleDeleteShareFolderEquipmentRecipe" version="1" type="GROOVY" id="RmsHandleDeleteShareFolderEquipmentRecipe" uuid="dc028668-9609-4d83-93cc-aa521546b96d"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapValidateRMSRecipeAvailabilityMultiEqp" version="1" type="GROOVY" id="EapValidateRMSRecipeAvailabilityMultiEqp" uuid="37559c88-83a1-37ff-b70c-82a157e69fcd"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

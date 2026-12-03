@@ -1,0 +1,14 @@
+<workflow>
+
+    <property name="metaModelFile" value="de/znt/mdd/camstar/metamodel/camstar.ecore" />
+    <property name="templatePath" value="de::znt::mdd::camstar::template" />
+    
+    <component file='de/znt/mdd/generatorMavenSourceStructure.mwe'>
+        <docSubPath value='camstar/model/custom' />
+        <docName value='TI_MultiLotCarriersSetup' />
+        <metaModelFile value='${metaModelFile}'/>
+        <templatePath value='${templatePath}'/>
+        <template value='Service'/>
+    </component>
+   
+</workflow>

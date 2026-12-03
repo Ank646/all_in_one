@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.2.xsd">
+
+    <context:annotation-config />
+    <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+    <!-- SMTP Service 
+        Replace 'OpcDaService' with your application specific service name.
+        
+        Make properties configurable via ZAM, put them into the INSTANCE.properties and into META-INF/ZAM-DEPLOY.XML
+        
+        Mandatory
+        SmtpService.Host
+        SmtpService.Username
+        SmtpService.AesEncryptedPassword
+        
+        Optional (default values defined)
+        SmtpService.ConnectionSecurity
+        SmtpService.IgnoreUntrustedCertificates
+        SmtpService.Port
+        SmtpService.TimeoutInSeconds
+    -->
+    <import resource="classpath:de/znt/services/smtp/MailTemplate.xml" />
+    <bean class="de.znt.pac.services.ServiceRegistration">
+        <constructor-arg name="service">
+            <bean id="MailService1" parent="MailServiceTemplate">
+                <constructor-arg name="name" value="SmtpService" />
+                <constructor-arg name="configuration">
+                    <bean class="de.znt.services.smtp.MailConfiguration">
+                        <constructor-arg name="host" value="${SmtpService.Host}" />
+                        <!--<property name="username" value="${SmtpService.Username}" />
+                        <property name="password" value="#{ T(de.znt.pac.crypto.PacCryptor).decryptAes('${SmtpService.AesEncryptedPassword}') }" />-->
+                        <property name="connectionSecurity" value="${SmtpService.ConnectionSecurity:STARTTLS}" />
+                        <property name="ignoreUntrustedCertificates" value="${SmtpService.IgnoreUntrustedCertificates:true}" />
+                        <property name="port" value="${SmtpService.Port:587}" />
+                    </bean>
+                </constructor-arg>
+            </bean>
+        </constructor-arg>
+        <constructor-arg name="interfaceClass" value="de.znt.services.smtp.MailService" />
+        <constructor-arg name="timeoutInSeconds" value="${SmtpService.TimeoutInSeconds:60}" />
+    </bean>
+
+</beans>

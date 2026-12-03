@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/NonTestWare/AutoDownloadCM" triggerProviderId="TI-Outbound" triggerCategoryId="NonTestWare" triggerId="AutoDownloadCM">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="6f681b57-472d-4571-bc22-187e917ddfb8" deoId="SoapAutoDownloadCM" deoCategory="soap" id="20240516192841786" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="NonTestWareSoapService" bindingParameterId="NonTestWareSoapService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/NonTestWare/ConvertProberMapToNamMap" triggerProviderId="TI-Outbound" triggerCategoryId="NonTestWare" triggerId="ConvertProberMapToNamMap">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="d4ee80f5-419a-4d59-9c50-29e33c2af9d6" deoId="SoapConvertProberMapToNamMap" deoCategory="soap" id="20240516192849750" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="NonTestWareSoapService" bindingParameterId="NonTestWareSoapService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/NonTestWare/CombineFile" triggerProviderId="TI-Outbound" triggerCategoryId="NonTestWare" triggerId="CombineFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="574767f4-db08-4e44-9ab3-97bf51f2e48d" deoId="SoapCombineFile" deoCategory="soap" id="20240516193440516" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="NonTestWareSoapService" bindingParameterId="NonTestWareSoapService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/NonTestWare/FtpFile" triggerProviderId="TI-Outbound" triggerCategoryId="NonTestWare" triggerId="FtpFile">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="3338d464-e96e-4c60-b578-dbfe478eba96" deoId="SoapFtpFile" deoCategory="soap" id="20240516194446620" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="NonTestWareSoapService" bindingParameterId="NonTestWareSoapService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/NonTestWare/GoodBan" triggerProviderId="TI-Outbound" triggerCategoryId="NonTestWare" triggerId="GoodBan">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="6cfcf397-54df-4cc9-b605-50248801db1a" deoId="SoapGoodBan" deoCategory="soap" id="20240516195032906" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="NonTestWareSoapService" bindingParameterId="NonTestWareSoapService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/NonTestWare/InkMapMerge" triggerProviderId="TI-Outbound" triggerCategoryId="NonTestWare" triggerId="InkMapMerge">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="dc028592-dd0e-495b-ae9b-f321a7cdd69f" deoId="SoapInkMapMerge" deoCategory="soap" id="20240516200219777" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="NonTestWareSoapService" bindingParameterId="NonTestWareSoapService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/NonTestWare/QaSuperImpose" triggerProviderId="TI-Outbound" triggerCategoryId="NonTestWare" triggerId="QaSuperImpose">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="18d22a40-6895-407a-baaf-ffead431c85b" deoId="SoapQaSuperImpose" deoCategory="soap" id="20240516200523066" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="NonTestWareSoapService" bindingParameterId="NonTestWareSoapService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="" path="NonTestWareSoapTest" version="1" type="GROOVY" id="NonTestWareSoapTest" uuid="d7c96871-f494-4cd4-9e88-80d6d6d895e9"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="soap" path="soap\SoapAutoDownloadCM" version="1" type="GROOVY" id="SoapAutoDownloadCM" uuid="6f681b57-472d-4571-bc22-187e917ddfb8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="soap" path="soap\SoapInkMapMerge" version="1" type="GROOVY" id="SoapInkMapMerge" uuid="dc028592-dd0e-495b-ae9b-f321a7cdd69f"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="soap" path="soap\SoapGoodBan" version="1" type="GROOVY" id="SoapGoodBan" uuid="6cfcf397-54df-4cc9-b605-50248801db1a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="soap" path="soap\SoapFtpFile" version="1" type="GROOVY" id="SoapFtpFile" uuid="3338d464-e96e-4c60-b578-dbfe478eba96"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="soap" path="soap\SoapConvertProberMapToNamMap" version="1" type="GROOVY" id="SoapConvertProberMapToNamMap" uuid="d4ee80f5-419a-4d59-9c50-29e33c2af9d6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="soap" path="soap\SoapCombineFile" version="1" type="GROOVY" id="SoapCombineFile" uuid="574767f4-db08-4e44-9ab3-97bf51f2e48d"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="soap" path="soap/SoapQaSuperImpose" version="1" type="GROOVY" id="SoapQaSuperImpose" uuid="18d22a40-6895-407a-baaf-ffead431c85b"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

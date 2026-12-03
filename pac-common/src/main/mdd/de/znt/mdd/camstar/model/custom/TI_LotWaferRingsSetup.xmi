@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0"
+	xmlns:xmi="http://www.omg.org/XMI"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore"
+    package="de.znt.camstar.custom.service" name="TI_LotWaferRingsSetup">
+	<__service __serviceType="TI_LotWaferRingsSetup">
+		<__inputData>
+			<parameter  name="AutoCreateWaferRings" defaultValue="False"/>
+			<node name="Container">
+				<parameter name="__name" />
+			</node>
+			<nodeList name="Details">
+				<__listItem>
+					<node name ="TI_Carrier">
+						<parameter name="__name" />
+					</node>
+					<parameter name="WaferNumber" />
+					<parameter name="WaferScribeNumber" />
+				</__listItem>
+			</nodeList>
+			<parameter name="DisassociateAll" defaultValue="False" />
+			<parameter name="SelectionId" />
+		</__inputData>
+		<__execute />
+		<__requestData>
+			<parameter name="CompletionMsg" />
+		</__requestData>
+		<__responseData>
+			<parameter name="CompletionMsg" />
+		</__responseData>
+	</__service>
+</camstarNs:ServiceDefinition>

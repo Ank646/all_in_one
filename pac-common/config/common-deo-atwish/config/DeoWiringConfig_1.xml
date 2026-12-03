@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/ATWISH/GetFrameIds" triggerProviderId="TI-Outbound" triggerCategoryId="ATWISH" triggerId="GetFrameIds">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="3f35e100-ebdc-3dc2-9233-f8ecab535646" deoId="AtWishGetFrameIds" deoCategory="atwish" id="20260421154946907" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="AtWishService" bindingParameterId="AtWishRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="WaferIds" bindingParameterId="WaferIds" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="atwish" path="atwish\AtWishGetFrameIds" version="1" type="GROOVY" id="AtWishGetFrameIds" uuid="3f35e100-ebdc-3dc2-9233-f8ecab535646"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

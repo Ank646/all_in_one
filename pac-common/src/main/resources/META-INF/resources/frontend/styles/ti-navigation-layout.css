@@ -1,0 +1,13 @@
+.navi-item__disabled {
+    background: var(--lumo-base-color);
+    display: inline-block;
+    font-size: var(--lumo-font-size-s);
+    font-weight: 600;
+    margin: 0;
+    align-items: center;
+    flex-grow: 1;
+    height: 100%;
+    overflow: hidden;
+    padding-left: var(--lumo-space-m);
+    padding-right: var(--lumo-space-m);
+}

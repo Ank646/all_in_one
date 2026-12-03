@@ -1,0 +1,836 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/SMS/GetLotInfo" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="GetLotInfo">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="2776f743-8818-4bfb-8ba1-f647478b14dd" deoId="SmsLotInfo" deoCategory="sms" id="20260415150630846" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="MaterialManager" bindingParameterId="MaterialManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/SmsLogin" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="SmsLogin">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="18f53c2b-efff-4d88-ae9c-4be9b289c93c" deoId="SmsLotLogin" deoCategory="sms" id="20260415150640857" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="ProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Container" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="PacUiPopup" bindingParameterId="PacUIPopup" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/SmsLogout" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="SmsLogout">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="f10d4e73-8757-4751-93d0-b0596972e157" deoId="SmsLotLogout" deoCategory="sms" id="20260415150648652" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="ProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Container" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="MaterialManager" bindingParameterId="MaterialManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/GetSpecLot" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="GetSpecLot">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="485dc486-6e8b-47c5-80e9-7cb94d618713" deoId="SmsSpecLot" deoCategory="sms" id="20260415150655817" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="kof" bindingParameterId="kof" bindingParameterSource="DEOREF"/>
+<inputBindingParameterDefinition id="MappingManager" bindingParameterId="MappingManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="kof" type="java.lang.String" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:string">K</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/GetEntityInfo" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="GetEntityInfo">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="29c97ce9-3326-45a1-82cf-2465c01e47ed" deoId="SmsEntityInfo" deoCategory="sms" id="20260415150718437" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Results" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/GetMachInfo" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="GetMachInfo">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="120d9360-63b2-46b6-b1d0-d1f0d811ba30" deoId="SmsMachInfo" deoCategory="sms" id="20260415150727969" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Results" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/ResolveKparm" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="ResolveKparm">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="5c18ae87-88b5-4609-95b5-07d57f27b8b5" deoId="SmsResolveKparm" deoCategory="sms" id="20260415150829136" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ItemType" bindingParameterId="ItemType" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="MappingManager" bindingParameterId="MappingManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="KparmSet" bindingParameterId="KparmSchemaName" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/GetTemplate" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="GetTemplate">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="53cd54c9-7342-465f-809b-3d12fe2f7ea9" deoId="SmsTemplate" deoCategory="sms" id="20260415150838900" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="MaterialManager" bindingParameterId="MaterialManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TemplateID" bindingParameterId="TemplateID" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TemplateRevision" bindingParameterId="TemplateRevision" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="MappingManager" bindingParameterId="MappingManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="TemplateID" type="java.lang.String" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:string"></value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/RequestBigDataUpload" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="RequestBigDataUpload">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="03d11332-d99d-4868-96f2-2c9821d75bf6" deoId="SmsBigDataUpload" deoCategory="sms" id="20260415150846398" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Results" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/DoMultiSqc" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="DoMultiSqc">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="f06fe878-032e-43bb-bbc9-e422d877121c" deoId="SmsMultiSqc" deoCategory="sms" id="20260415150857244" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Results" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/RequestDataUpload" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="RequestDataUpload">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="8aed0294-d9e7-4329-a1a8-d921bb2470d6" deoId="SmsDataUpload" deoCategory="sms" id="20260415150849648" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="DataCollectionPlan" bindingParameterId="DataCollectionPlan" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/SetSmsMachineState" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="SetSmsMachineState">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="f1e4b77c-5377-4975-b763-8f06fe7f4648" deoId="SmsSetMachineState" deoCategory="sms" id="20260506161823058" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/CancelSmsLogin" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="CancelSmsLogin">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="2877e225-70d1-455a-96ae-eb49f5869135" deoId="SmsUnLog" deoCategory="sms" id="20260415150911646" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="ProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Container" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="PacUiPopup" bindingParameterId="PacUIPopup" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/PerformLotHold" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="PerformLotHold">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="ab48cb7f-ba08-4da0-8b22-99a1a10f76b6" deoId="SmsLotHold" deoCategory="sms" id="20260415150917865" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/SetSmsComment" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="SetSmsComment">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="caa2f254-0e2f-4ba7-aafa-05d98a949f1d" deoId="SmsLotComment" deoCategory="sms" id="20260415150924399" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Results" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/GetDeviceInfo_SMF05" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="GetDeviceInfo_SMF05">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="f64c3b8f-aa7e-4a30-b56b-ac41a100b4db" deoId="SmsDeviceInfo_SMF05" deoCategory="sms" id="20260415150957067" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/GetDeviceInfo_SMF06" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="GetDeviceInfo_SMF06">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="858e2e78-6f96-4d53-b0d9-ad7607d74457" deoId="SmsDeviceInfo_SMF06" deoCategory="sms" id="20260415150959705" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Results" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/PerformLotFutureHold" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="PerformLotFutureHold">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="629e4a98-1357-43f3-95e0-dc03faa42b0d" deoId="SmsLotFutureHold" deoCategory="sms" id="20260415151002792" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="HoldComment" bindingParameterId="HoldComment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Logpoint" bindingParameterId="Logpoint" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Operation" bindingParameterId="Operation" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/GetEquipmentStatus" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="GetEquipmentStatus">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="b196620d-d7c2-44bc-ad31-2b8b9df589ff" deoId="SmsEquipmentGetStatus" deoCategory="sms" id="20260415151008622" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/OperatorMainPage/ResolveSmsLotId" triggerProviderId="GUI" triggerCategoryId="OperatorMainPage" triggerId="ResolveSmsLotId">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0594bc21-eb40-30db-b57c-b0b210958dc1" deoId="EapCleanupStrayJobs" deoCategory="eap" id="20260420120659463" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="MainEquipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="ProcesssJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                        <deoReference deoUuid="f612a9a9-f3ef-4f21-9181-d476f850cf44" deoId="EapSingleLotProcessing" deoCategory="eap" id="20260420120647029" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                        <deoReference deoUuid="87355951-7bf5-497d-942a-c05d909bd20c" deoId="EapResolveSmsLotId" deoCategory="ui" id="20260420120828911" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="UserInput" bindingParameterId="UserInput" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="LotId" bindingParameterId="LotId" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/WIPOperation/MoveIn" triggerProviderId="GUI" triggerCategoryId="WIPOperation" triggerId="MoveIn">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0bbc944e-76ce-499d-b371-90b86c535698" deoId="EapUpdateContainerStatus" deoCategory="ui" id="20240205203244521" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiContainerState" bindingParameterId="MOVED_IN" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="WipOpByMainContainer" bindingParameterId="WipOpByMainContainer" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="WipOpByMainContainer" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">false</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/WIPOperation/TrackIn" triggerProviderId="GUI" triggerCategoryId="WIPOperation" triggerId="TrackIn">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="8a5d0f3f-00d1-4af6-b2b3-8e88cb4993fd" deoId="EapEnforceCarrierAssociation" deoCategory="eap" id="20241202064519283" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="WipOpByMainContainer" bindingParameterId="WipOpByMainContainer" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="WipOpByMainContainer" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">false</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                        <deoReference deoUuid="7be51f49-e2d3-4b71-8b77-a4af3b80144c" deoId="EapValidateCoordinatedExecutionRequest" deoCategory="zam" id="20240519160615598" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="CoordinatedExecution" bindingParameterId="CoordinatedExecution" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                        <deoReference deoUuid="0bbc944e-76ce-499d-b371-90b86c535698" deoId="EapUpdateContainerStatus" deoCategory="ui" id="20240205211003923" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiContainerState" bindingParameterId="TRACKED_IN" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="WipOpByMainContainer" bindingParameterId="WipOpByMainContainer" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                        <deoReference deoUuid="a9e07eb4-bd94-4851-84b6-7afb7a88a23e" deoId="EapReturnTrackInSuccess" deoCategory="ui" id="20241107191334540" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Success" bindingParameterId="Success" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Boolean" bindingParameterId="TrackInSuccess" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters>
+<bindingParameter id="Success" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">true</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="a9e07eb4-bd94-4851-84b6-7afb7a88a23e" deoId="EapReturnTrackInSuccess" deoCategory="ui" id="20241107191349636" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Success" bindingParameterId="Success" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Boolean" bindingParameterId="TrackInSuccess" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters>
+<bindingParameter id="Success" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">false</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/WIPOperation/TrackOut" triggerProviderId="GUI" triggerCategoryId="WIPOperation" triggerId="TrackOut">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="8a5d0f3f-00d1-4af6-b2b3-8e88cb4993fd" deoId="EapEnforceCarrierAssociation" deoCategory="eap" id="20241202064501562" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="WipOpByMainContainer" bindingParameterId="WipOpByMainContainer" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="WipOpByMainContainer" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">false</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                        <deoReference deoUuid="0bbc944e-76ce-499d-b371-90b86c535698" deoId="EapUpdateContainerStatus" deoCategory="ui" id="20240207111936431" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiContainerState" bindingParameterId="TRACKED_OUT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="WipOpByMainContainer" bindingParameterId="WipOpByMainContainer" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                        <deoReference deoUuid="1c40975d-d065-4c00-8b17-49d23b91c849" deoId="EapReturnTrackOutSuccess" deoCategory="ui" id="20260811172049814" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Success" bindingParameterId="Success" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Boolean" bindingParameterId="TrackOutSuccess" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters>
+<bindingParameter id="Success" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">true</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="1c40975d-d065-4c00-8b17-49d23b91c849" deoId="EapReturnTrackOutSuccess" deoCategory="ui" id="20260812040310446" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Success" bindingParameterId="Success" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Boolean" bindingParameterId="TrackOutSuccess" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters>
+<bindingParameter id="Success" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">false</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/WIPOperation/MoveOut" triggerProviderId="GUI" triggerCategoryId="WIPOperation" triggerId="MoveOut">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="8a5d0f3f-00d1-4af6-b2b3-8e88cb4993fd" deoId="EapEnforceCarrierAssociation" deoCategory="eap" id="20241202064509355" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="WipOpByMainContainer" bindingParameterId="WipOpByMainContainer" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="WipOpByMainContainer" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">false</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                        <deoReference deoUuid="0bbc944e-76ce-499d-b371-90b86c535698" deoId="EapUpdateContainerStatus" deoCategory="ui" id="20240207112001851" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiContainerState" bindingParameterId="MOVED_OUT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="WipOpByMainContainer" bindingParameterId="WipOpByMainContainer" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="WipOpByMainContainer" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">false</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/WIPOperation/MoveOutRefreshContainers" triggerProviderId="GUI" triggerCategoryId="WIPOperation" triggerId="MoveOutRefreshContainers">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0bbc944e-76ce-499d-b371-90b86c535698" deoId="EapUpdateContainerStatus" deoCategory="ui" id="20241029112022119" asynchron="false" stopOnError="true" execute="false" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiContainerState" bindingParameterId="MOVED_OUT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="WipOpByMainContainer" bindingParameterId="WipOpByMainContainer" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="WipOpByMainContainer" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">true</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/WIPOperation/NextStepUIPostInit" triggerProviderId="GUI" triggerCategoryId="WIPOperation" triggerId="NextStepUIPostInit">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="29498bb1-c733-4e25-96e1-e37ea8e965a5" deoId="EapAutoCleanProcessJob" deoCategory="eap" id="20250509171828960" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="ProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainerState" bindingParameterId="MOVED_OUT" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="WipOpByMainContainer" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">false</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/WIPOperation/StartMachine" triggerProviderId="GUI" triggerCategoryId="WIPOperation" triggerId="StartMachine">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="36f78e57-77af-4342-8103-9fc958168efc" deoId="EapSetStartReadyContainer" deoCategory="eap" id="20240530143631047" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/WIPOperation/ForceComplete" triggerProviderId="GUI" triggerCategoryId="WIPOperation" triggerId="ForceComplete">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0bbc944e-76ce-499d-b371-90b86c535698" deoId="EapUpdateContainerStatus" deoCategory="ui" id="20240624173047217" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainerState" bindingParameterId="COMPLETED" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="WipOpByMainContainer" bindingParameterId="WipOpByMainContainer" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="WipOpByMainContainer" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">true</value>
+</bindingParameter>
+                            </bindingParameters>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/WIPOperation/Abort" triggerProviderId="GUI" triggerCategoryId="WIPOperation" triggerId="Abort">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0bbc944e-76ce-499d-b371-90b86c535698" deoId="EapUpdateContainerStatus" deoCategory="ui" id="20240205211701285" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiContainerState" bindingParameterId="ABORTED" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="WipOpByMainContainer" bindingParameterId="WipOpByMainContainer" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                        <deoReference deoUuid="29498bb1-c733-4e25-96e1-e37ea8e965a5" deoId="EapAutoCleanProcessJob" deoCategory="eap" id="20240810152730400" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="ProcessJob" bindingParameterId="ProcessJob" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiContainerState" bindingParameterId="ABORTED" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/PerformLotMove" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="PerformLotMove">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="423457ec-85a8-4b9b-8a37-5dacb1e30cbf" deoId="SmsLotMove" deoCategory="sms" id="20260703062142763" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="UILogger" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SMS/ResolveSingleKparm" triggerProviderId="TI-Outbound" triggerCategoryId="SMS" triggerId="ResolveSingleKparm">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="abb2b69c-becd-455e-9d48-9d24d75beffd" deoId="SmsResolveSingleKparm" deoCategory="sms" id="20260714152014979" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SmsService" bindingParameterId="SmsRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiContainer" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ItemType" bindingParameterId="ItemType" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Kparm" bindingParameterId="Kparm" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Result" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/Sms_CancelLogin" version="1" type="GROOVY" id="Sms_CancelLogin" uuid="51fba0d7-6cc8-4dc8-b3cd-4775778795d4"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/Sms_TrackOut" version="1" type="GROOVY" id="Sms_TrackOut" uuid="b9451544-1490-4d17-b052-f53e48b7b959"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/Sms_EquipmentGetStatus" version="1" type="GROOVY" id="Sms_EquipmentGetStatus" uuid="9d4d6908-2697-480e-b87f-b5c4b5f3b0f0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsBigDataUpload" version="1" type="GROOVY" id="SmsBigDataUpload" uuid="03d11332-d99d-4868-96f2-2c9821d75bf6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsDataUpload" version="1" type="GROOVY" id="SmsDataUpload" uuid="8aed0294-d9e7-4329-a1a8-d921bb2470d6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsDeviceInfo_SMF05" version="1" type="GROOVY" id="SmsDeviceInfo_SMF05" uuid="f64c3b8f-aa7e-4a30-b56b-ac41a100b4db"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsDeviceInfo_SMF06" version="1" type="GROOVY" id="SmsDeviceInfo_SMF06" uuid="858e2e78-6f96-4d53-b0d9-ad7607d74457"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsEntity" version="1" type="GROOVY" id="SmsEntity" uuid="f33640aa-4725-489d-bed6-e5d5abfed33a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsEntityInfo" version="1" type="GROOVY" id="SmsEntityInfo" uuid="29c97ce9-3326-45a1-82cf-2465c01e47ed"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsEquipmentGetStatus" version="1" type="GROOVY" id="SmsEquipmentGetStatus" uuid="b196620d-d7c2-44bc-ad31-2b8b9df589ff"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsLotComment" version="1" type="GROOVY" id="SmsLotComment" uuid="caa2f254-0e2f-4ba7-aafa-05d98a949f1d"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsLotFutureHold" version="1" type="GROOVY" id="SmsLotFutureHold" uuid="629e4a98-1357-43f3-95e0-dc03faa42b0d"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsLotHold" version="1" type="GROOVY" id="SmsLotHold" uuid="ab48cb7f-ba08-4da0-8b22-99a1a10f76b6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsLotInfo" version="1" type="GROOVY" id="SmsLotInfo" uuid="2776f743-8818-4bfb-8ba1-f647478b14dd"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsLotLogin" version="1" type="GROOVY" id="SmsLotLogin" uuid="18f53c2b-efff-4d88-ae9c-4be9b289c93c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsLotLogout" version="1" type="GROOVY" id="SmsLotLogout" uuid="f10d4e73-8757-4751-93d0-b0596972e157"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsMachInfo" version="1" type="GROOVY" id="SmsMachInfo" uuid="120d9360-63b2-46b6-b1d0-d1f0d811ba30"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsMultiSqc" version="1" type="GROOVY" id="SmsMultiSqc" uuid="f06fe878-032e-43bb-bbc9-e422d877121c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsResolveKparm" version="1" type="GROOVY" id="SmsResolveKparm" uuid="5c18ae87-88b5-4609-95b5-07d57f27b8b5"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsSpecLot" version="1" type="GROOVY" id="SmsSpecLot" uuid="485dc486-6e8b-47c5-80e9-7cb94d618713"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsTemplate" version="1" type="GROOVY" id="SmsTemplate" uuid="53cd54c9-7342-465f-809b-3d12fe2f7ea9"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsUnLog" version="1" type="GROOVY" id="SmsUnLog" uuid="2877e225-70d1-455a-96ae-eb49f5869135"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/Sms_TrackIn" version="1" type="GROOVY" id="Sms_TrackIn" uuid="8ea5e792-e8ad-4a97-a738-e42ba0fb18d0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="ui" path="ui\EapResolveSmsLotId" version="1" type="GROOVY" id="EapResolveSmsLotId" uuid="87355951-7bf5-497d-942a-c05d909bd20c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="error" path="error\EapSMSGeneralExceptionHandler" version="1" type="GROOVY" id="EapSMSGeneralExceptionHandler" uuid="95a72774-9f99-3b08-b292-7f86662ec295"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms\SmsSetMachineState" version="1" type="GROOVY" id="SmsSetMachineState" uuid="f1e4b77c-5377-4975-b763-8f06fe7f4648"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\Sms_UpdateMachineState" version="1" type="GROOVY" id="Sms_UpdateMachineState" uuid="acc07810-35f9-42e8-8f75-d7c4cf5a79e8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsLotMove" version="1" type="GROOVY" id="SmsLotMove" uuid="423457ec-85a8-4b9b-8a37-5dacb1e30cbf"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sms" path="sms/SmsResolveSingleKparm" version="1" type="GROOVY" id="SmsResolveSingleKparm" uuid="abb2b69c-becd-455e-9d48-9d24d75beffd"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapEnforceSecsExceptionSms" version="1" type="GROOVY" id="EapEnforceSecsExceptionSms" uuid="71f0abf7-2a34-40fa-8f5b-8074694c3d93"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

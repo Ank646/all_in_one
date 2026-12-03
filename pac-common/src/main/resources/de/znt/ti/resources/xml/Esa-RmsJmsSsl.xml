@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.2.xsd
+       http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.2.xsd">
+
+    <context:annotation-config/>
+    <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
+
+    <bean class="de.znt.pac.services.ServiceRegistration">
+        <meta key="EsaConfigFormat" value="1"/>
+        <meta key="EsaDescriptorId" value="rms-amq-1"/>
+        <meta key="EsaName" value="RMS"/>
+        <constructor-arg name="service">
+            <bean class="de.znt.services.rms.TiRmsServiceImpl">
+                <constructor-arg name="name" value="RMS"/>
+                <constructor-arg name="connectedEquipment">
+                    <map>
+                        <entry key="${PacService}" value="${Esa.SECS.EsaName:SECS}"/>
+                    </map>
+                </constructor-arg>
+                <constructor-arg name="config">
+                    <bean class="de.znt.services.rms.JmsConnectorConfig">
+                        <constructor-arg name="connectionFactory">
+                            <bean class="org.apache.activemq.ActiveMQSslConnectionFactory">
+                                <constructor-arg name="brokerURL" value="${RMS.BrokerURL}"/>
+                                <property name="clientID" value="${RMS.ConnectionClientId:${Pac.Name}_RMS_${user.name}@#{ T(java.net.InetAddress).getLocalHost().toString() } }"/>
+                                <property name="trustStore" value="${RMS.TrustStore.FilePath}"/>
+                                
+                                <property name="trustStorePassword" value="#{ T(de.znt.pac.crypto.PacCryptor).decryptAes('${RMS.TrustStore.Password:NP0tpR/sQ2s6UwVkQRldpfhSsCl6fRtL}') }"/>
+                            </bean>
+                        </constructor-arg>
+                        <constructor-arg name="outgoingQueue" value="${RMS.InboundQueue:RMS.INBOUND}"/>
+                        <constructor-arg name="incomingQueue" value="${RMS.OutboundQueue:RMS.OUTBOUND}"/>
+                        <constructor-arg name="timeToLiveInSeconds" value="${RMS.TimeToLiveInSeconds:60}"/>
+
+                        <property name="messageSelectorIdentifier" value="${RMS.JmsQueueMessageSelector.Key}"/>
+                        <property name="customMessageSelector" value="${RMS.JmsQueueMessageSelector.EquipmentList}"/>
+                    </bean>
+                </constructor-arg>
+
+                <property name="separateEquipmentTriggers" value="${RMS.SeparateEquipmentTriggers:false}"/>
+                <property name="deoTriggerProvider" value="${RMS.DeoTriggerProvider:TI-Inbound}"/>
+                <property name="deoTriggerCategory" value="${RMS.DeoTriggerCategory:RMS}"/>
+                <property name="authenticationToken" value="${RMS.AuthenticationToken}"/>
+                <property name="hostName" value="#{ T(java.net.InetAddress).getLocalHost().toString() }"/>
+                <property name="maxFieldLogLength" value="${RMS.MaxFieldLogLength:500}"/>
+            </bean>
+        </constructor-arg>
+        <constructor-arg name="interfaceClass" value="de.znt.services.rms.TiRmsService"/>
+        <constructor-arg name="timeoutInSeconds" value="${RMS.TimeoutInSeconds:60}"/>
+        <constructor-arg name="failOnError" value="${RMS.FailOnError:false}"/>
+        <property name="initializeAsynchronous" value="${RMS.InitializeAsynchronous:true}"/>
+        <property name="connectionTestIntervalSeconds" value="${RMS.ConnectionTestIntervalSeconds:301}"/>
+        <property name="terminationTimeoutSeconds" value="${RMS.TerminationTimeoutSeconds:60}"/>
+    </bean>
+</beans>

@@ -1,0 +1,30 @@
+<camstarNs:ServiceDefinition xmi:version="2.0"
+	xmlns:xmi="http://www.omg.org/XMI"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore"
+    package="de.znt.camstar.custom.service" name="CarrierMaint">
+	<__service __serviceType="CarrierMaint">
+		<__inputData>
+			<node name="ObjectToChange" optional="true">
+				<parameter name="__name" />
+			</node>
+			<node name="ObjectChanges" optional="true">
+				<parameter name="Name" />
+				<node name="ResourceFamily">
+					<parameter name="__name" />
+				</node>
+			</node>
+		</__inputData>
+		<__execute />
+		<__perform>
+			<parameter name="__eventName" />
+		</__perform>
+		<__requestData>
+			<parameter name="CompletionMsg" />
+		</__requestData>
+		<__responseData>
+			<parameter name="CompletionMsg" />
+		</__responseData>
+	</__service>
+</camstarNs:ServiceDefinition>

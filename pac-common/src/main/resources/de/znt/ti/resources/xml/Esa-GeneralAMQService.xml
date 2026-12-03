@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+	<context:annotation-config />
+	<bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+	<bean class="de.znt.pac.services.ServiceRegistration">
+		<constructor-arg name="service">
+			<bean class="de.znt.services.amq.GeneralAMQServiceImpl">
+				<constructor-arg name="name" value="GeneralAMQ" />
+				<constructor-arg name="connectionClientId" value="${GeneralAMQ.ConnectionClientId:${Pac.Name}_GeneralAMQ_${user.name}@#{ T(java.net.InetAddress).getLocalHost().toString() } }" />
+				<constructor-arg name="connectionFactory">
+					<!--<bean class="org.apache.activemq.ActiveMQConnectionFactory">
+						<constructor-arg name="brokerURL" value="${GeneralAMQ.BrokerURL}" />
+					</bean>-->
+					<bean class="org.apache.activemq.ActiveMQSslConnectionFactory">
+						<constructor-arg name="brokerURL" value="${GeneralAMQ.BrokerURL}" />
+						<property name="trustStore" value="${GeneralAMQ.TrustStore.FilePath}" />
+						<property name="trustStorePassword" value="#{ T(de.znt.pac.crypto.PacCryptor).decryptAes('${GeneralAMQ.TrustStore.Password:NP0tpR/sQ2s6UwVkQRldpfhSsCl6fRtL}') }" />
+					</bean>
+				</constructor-arg>
+				<constructor-arg name="interfaceConfig">
+					<bean class="de.znt.services.jms.JmsInterfaceConfigImpl">
+						<constructor-arg name="responseTopicDestination" value="${Pac.Name}.GeneralAMQ.Topic.Response" />
+						<constructor-arg name="responseQueueDestination" value="${GeneralAMQ.InboundReplyQueue:GeneralAMQ.REPLYQUEUE}" />
+						<property name="responseQueueCleanupAgeMinutes" value="10" />
+					</bean>
+				</constructor-arg>
+				<constructor-arg name="serviceTimeout" value="${GeneralAMQ.ServiceTimeout:150000}" />
+				<property name="queueSubjects" value="${GeneralAMQ.InboundQueues}"/>
+				<property name="topicSubjects" value="${GeneralAMQ.InboundTopics}"/>
+
+			</bean>
+
+		</constructor-arg>
+		<constructor-arg name="interfaceClass" value="de.znt.services.amq.GeneralAMQService" />
+		<constructor-arg name="failOnError" value="false" />
+		<constructor-arg name="timeoutInSeconds" value="${GeneralAMQ.TimeoutInSeconds:15}" />
+		<property name="initializeAsynchronous" value="${GeneralAMQ.InitializeAsynchronous:true}" />
+	</bean>
+</beans>

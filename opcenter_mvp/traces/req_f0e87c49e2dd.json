@@ -1,0 +1,28 @@
+{
+  "request_id": "req_f0e87c49e2dd",
+  "question": "give me fields of cdo Ti_AVISamplingMatrix",
+  "intent": "Intent.INVESTIGATION",
+  "start_time": 1795081057.7830646,
+  "end_time": 1795081122.2894816,
+  "total_duration_ms": 64506.41703605652,
+  "nodes": [],
+  "total_llm_calls": 0,
+  "total_tool_calls": 0,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "total_tokens": 0,
+  "final_intent": "Intent.INVESTIGATION",
+  "final_confidence": 0.0,
+  "validation_passed": true,
+  "validation_errors": [],
+  "stages_executed": [
+    "router",
+    "investigation",
+    "synthesis",
+    "validation"
+  ],
+  "generated_sql": null,
+  "query_executed": false,
+  "query_success": false,
+  "truncation_events": []
+}

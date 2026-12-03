@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+	<context:annotation-config />
+	<bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+	<!-- REST Client ESA -->
+	<bean class="de.znt.pac.services.ServiceRegistration">
+		<constructor-arg name="service">
+			<bean class="de.znt.services.sfcbridge.SfcBridgeServiceImpl">
+				<constructor-arg name="restClient">
+					<bean id="" class="de.znt.services.restclient.TiRestClientServiceImpl">
+						<constructor-arg name="serviceName" value="SfcBridgeRestClient" />
+						<constructor-arg name="baseUrl" value="${SfcBridgeRestClient.BaseUrl:https://mock-pstmn.io/sfcbridge}" />
+
+						<property name="connectionTimeoutMillis" value="${SfcBridgeRestClient.ConnectionTimeoutMillis:10000}" />
+						<property name="readTimeoutMillis" value="${SfcBridgeRestClient.ReadTimeoutMillis:10000}" />
+						<property name="httpRequestHeaderAccept" value="${SfcBridgeRestClient.HttpRequestHeaderAccept:*/*}" />
+						<property name="httpRequestHeaderAcceptCharset" value="${SfcBridgeRestClient.HttpRequestHeaderAcceptCharset:UTF-8}" />
+
+						<!-- In case the server ignores "httpRequestHeaderAcceptCharset" the client can be told how to handle the response data: -->
+						<property name="httpResponseDataEncoding" value="${SfcBridgeRestClient.HttpResponseDataEncoding:UTF-8}" />
+
+						<property name="additionalHttpRequestHeaders">
+							<map key-type="java.lang.String" value-type="java.lang.String">
+								<entry key="${SfcBridgeRestClient.FactoryApiAuthHeader:apikey}" value="${SfcBridgeRestClient.FactoryApiAuthToken:}"/>
+							</map>
+						</property>
+						<!--
+						<property name="httpsTrustStoreConfig">
+							<bean class="de.znt.common.ssl.TrustStoreConfig">
+								<constructor-arg name="trustStoreFile" value="${SfcBridgeRestClient.TrustStoreFilepath:classpath:de/znt/ti/resources/cert/sfcbridgeServer.ts}"/>
+								<constructor-arg name="enableJavaTrustStore" value="true"/>
+								<constructor-arg name="enableWindowsTrustStore" value="true"/>
+								<constructor-arg name="enableWindowsUserTrustStore" value="true"/>
+							</bean>
+						</property>
+						-->
+						<property name="httpsHostnameVerificationEnabled" value="${SfcBridgeRestClient.httpsHostnameVerificationEnabled:false}"/>
+						<property name="checkBaseUrl" value="${SfcBridgeRestClient.CheckBaseUrl:true}" />
+					</bean>
+				</constructor-arg>
+			</bean>
+		</constructor-arg>
+
+		<constructor-arg name="interfaceClass" value="de.znt.services.sfcbridge.SfcBridgeService" />
+		<constructor-arg name="timeoutInSeconds" value="${SfcBridgeRestClient.TimeoutInSeconds:60}" />
+	</bean>
+</beans>

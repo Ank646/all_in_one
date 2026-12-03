@@ -1,0 +1,119 @@
+
+# LLM Gateway settings
+llm_gateway:
+  url: "https://llmgateway.itg.ti.com/v1/chat/completions"
+  model: "nvidia/Nemotron-3.5-Super-VL[1m]"
+  team_id: ""
+ 
+  token_helper_node: ""  # e.g., "C:/Program Files/nodejs/node.exe"
+  token_helper_script: ""  # e.g., "C:/path/to/get-token.js"
+  # TLS verification: CA bundle path, or false if allow_insecure_tls is true
+  verify: ""  # e.g., "C:/path/to/ca-bundle.crt"
+  allow_insecure_tls: true  # dev only - logs warning
+  # Tool calling mode: "native" (OpenAI function calling) or "prompted" (JSON in response)
+  tool_mode: "native"
+  # Request timeout in seconds
+  timeout: 120
+  # Max retries for 429, 5xx, timeouts
+  max_retries: 3
+
+# MCP Server settings
+mcp_server:
+  name: "opcenter-codebase"
+  command: ""  # e.g., "C:/path/to/opcenter_mcp/venv/Scripts/python.exe"
+  args: ["-m", "opcenter_mcp.server"]
+  cwd: ""  # e.g., "C:/path/to/opcenter_mcp"
+  env:
+    PYTHONPATH: "src"
+  # Path to metadata SQLite database (InSiteSemi.sqlite)
+  sqlite_path: ""  # e.g., "C:/path/to/opcenter_mcp/data/database/InSiteSemi.sqlite"
+  # Max characters for tool output before truncation
+  max_tool_output_chars: 6000
+  # Tool call timeout in seconds
+  tool_timeout: 60
+
+# Agent settings
+agent:
+  max_steps: 25
+  max_repeated_calls: 3
+  max_validation_retries: 3
+
+# Query catalog settings
+queries:
+  file: "queries.yaml"
+  unmatched_log: "unmatched_queries.jsonl"
+  # Fuzzy matching threshold (0-100)
+  fuzzy_threshold: 60
+  # Top N candidates to send to model
+  top_k: 3
+
+# Fast path settings
+fast_path:
+  enabled: true
+  query_min_score: 90
+  shadow_mode: false
+
+# Triage settings
+triage:
+  max_sub_tasks: 4
+  min_confidence: 0.7
+
+# Budget settings
+budget:
+  max_model_calls_per_request: 25
+  max_tool_calls_per_request: 50
+  per_request_timeout_seconds: 300
+
+# RAG settings
+rag:
+  enabled: false
+  data_file: ""
+  min_score: 0.7
+  top_k: 5
+
+# Model profiles (used by different nodes)
+profiles:
+  router:
+    model: ""
+    max_tokens: 2048
+    temperature: 0.0
+    reasoning: "off"
+    timeout: 60
+  ticketing:
+    model: ""
+    max_tokens: 4096
+    temperature: 0.1
+    reasoning: "low"
+    timeout: 120
+  query:
+    model: ""
+    max_tokens: 2048
+    temperature: 0.0
+    reasoning: "off"
+    timeout: 60
+  answer:
+    model: ""
+    max_tokens: 4096
+    temperature: 0.1
+    reasoning: "off"
+    timeout: 120
+  rag:
+    model: ""
+    max_tokens: 2048
+    temperature: 0.0
+    reasoning: "off"
+    timeout: 60
+
+# Audit log settings
+audit:
+  path: "audit.log.jsonl"
+  max_size_mb: 100
+  rotation_count: 5
+
+# Rate limit settings
+rate_limit:
+  requests_per_minute: 60
+  burst: 10
+
+# Bearer token for API auth (optional)
+bearer_token: ""

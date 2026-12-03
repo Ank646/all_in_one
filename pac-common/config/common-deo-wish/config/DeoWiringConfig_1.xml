@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/WISH/WaferMapUpload" triggerProviderId="TI-Outbound" triggerCategoryId="WISH" triggerId="WaferMapUpload">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="fb8c06bb-84a1-460d-ae56-b7de3b9ff87b" deoId="WishWaferMapUpload" deoCategory="wish" id="20240408114726554" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="WishService" bindingParameterId="WishRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/WISH/WaferMapDownload" triggerProviderId="TI-Outbound" triggerCategoryId="WISH" triggerId="WaferMapDownload">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="5623d227-830b-403b-b110-1548fcd0d20e" deoId="WishWaferMapDownload" deoCategory="wish" id="20240408114733419" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="WishService" bindingParameterId="WishRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/WISH/WaferMapDownloadG85" triggerProviderId="TI-Outbound" triggerCategoryId="WISH" triggerId="WaferMapDownloadG85">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="bed1d11f-7391-444c-9f27-4f878603bec0" deoId="WishWaferMapDownloadG85" deoCategory="wish" id="20260106093121706" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="WishService" bindingParameterId="WishRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/WISH/WaferMapUploadG85" triggerProviderId="TI-Outbound" triggerCategoryId="WISH" triggerId="WaferMapUploadG85">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="02171414-9632-4eeb-bb96-b928b05c96d9" deoId="WishWaferMapUploadG85" deoCategory="wish" id="20260106145147733" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="WishService" bindingParameterId="WishRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="wish" path="wish/WishWaferMapDownload" version="1" type="GROOVY" id="WishWaferMapDownload" uuid="5623d227-830b-403b-b110-1548fcd0d20e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="wish" path="wish/WishWaferMapUpload" version="1" type="GROOVY" id="WishWaferMapUpload" uuid="fb8c06bb-84a1-460d-ae56-b7de3b9ff87b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="wish" path="wish\WishWaferMapDownloadG85" version="1" type="GROOVY" id="WishWaferMapDownloadG85" uuid="bed1d11f-7391-444c-9f27-4f878603bec0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="wish" path="wish\WishWaferMapUploadG85" version="1" type="GROOVY" id="WishWaferMapUploadG85" uuid="02171414-9632-4eeb-bb96-b928b05c96d9"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

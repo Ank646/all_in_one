@@ -1,0 +1,740 @@
+# Tool metadata for Opcenter MCP server
+# Defines properties for each tool: group, read_only, requires_approval, async_job, llm_callable, cache_ttl_s, timeout_s, max_output_chars
+# Tools on the server but missing from this file get safe defaults (mutating, not llm_callable) and a warning
+# Tools in this file but absent from the server are logged "missing" and ignored
+
+# CDO Tools
+get_cdo:
+  group: "cdo"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+search_cdos:
+  group: "cdo"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_cdo_hierarchy:
+  group: "cdo"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_cdo_fields:
+  group: "cdo"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_cdo_methods:
+  group: "cdo"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_cdos_by_table:
+  group: "cdo"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_abstract_cdos:
+  group: "cdo"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_root_cdos:
+  group: "cdo"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_cdo_inheritance_tree:
+  group: "cdo"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# CLF Tools
+get_clf:
+  group: "clf"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 30000
+
+search_clfs:
+  group: "clf"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_cdo_method:
+  group: "clf"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_event_clfs:
+  group: "clf"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_event_handlers:
+  group: "clf"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# Function Tools
+get_functions:
+  group: "functions"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+search_functions:
+  group: "functions"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_function_usage:
+  group: "functions"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_function_types:
+  group: "functions"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_clfs_by_function:
+  group: "functions"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# Database Schema Tools
+get_table_schema:
+  group: "database_schema"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+search_tables:
+  group: "database_schema"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_cdo_to_table_mapping:
+  group: "database_schema"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_field_to_column_mapping:
+  group: "database_schema"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_table_types:
+  group: "database_schema"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_table_categories:
+  group: "database_schema"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_tables_by_category:
+  group: "database_schema"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# Query Tools
+get_query:
+  group: "queries"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+search_queries:
+  group: "queries"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_queries_by_table:
+  group: "queries"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+query_advanced:
+  group: "queries"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# Analysis Tools
+find_field_references:
+  group: "analysis"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+find_cdo_references:
+  group: "analysis"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+find_clf_triggers:
+  group: "analysis"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_clf_execution_flow:
+  group: "analysis"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+find_similar_clfs:
+  group: "analysis"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# Search Tools
+global_search:
+  group: "search"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_statistics:
+  group: "search"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+list_enums:
+  group: "search"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+list_available_enums:
+  group: "search"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+query_cdo_info:
+  group: "search"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# Transaction Log Analysis (read-only)
+analyze_transaction_log:
+  group: "transaction_log"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+search_transaction_log:
+  group: "transaction_log"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+compare_transaction_logs:
+  group: "transaction_log"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# Opcenter API (read-only)
+list_opcenter_apis:
+  group: "opcenter_api"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_opcenter_api_info:
+  group: "opcenter_api"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+build_opcenter_api_request:
+  group: "opcenter_api"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_opcenter_api_stats:
+  group: "opcenter_api"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# CD document parser (read-only, folder-restricted enforced in executor)
+parse_cd_document:
+  group: "cd_document"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# Designer config status (read-only)
+get_designer_config_status:
+  group: "designer"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# Authoring (check only)
+validate_clf:
+  group: "authoring"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# Jobs (read)
+get_job_status:
+  group: "jobs"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+get_job_result:
+  group: "jobs"
+  read_only: true
+  requires_approval: false
+  async_job: true
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+list_jobs:
+  group: "jobs"
+  read_only: true
+  requires_approval: false
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 300
+  timeout_s: 60
+  max_output_chars: 6000
+
+# BLOCKED in Phase 2 (mutating, never exposed to model)
+# These are documented here for completeness but have llm_callable: false
+add_clf_to_designer:
+  group: "designer"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+add_clfs_to_designer:
+  group: "designer"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+add_cdo_to_designer:
+  group: "designer"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+add_fields_to_designer:
+  group: "designer"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+add_method_to_cdo:
+  group: "designer"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+add_field_modification_to_designer:
+  group: "designer"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+execute_opcenter_api:
+  group: "opcenter_api"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+cancel_job:
+  group: "jobs"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+cleanup_old_jobs:
+  group: "jobs"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+query_adhoc:
+  group: "queries"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: true
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+# modeling_* tools (all blocked)
+modeling_create:
+  group: "modeling"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+modeling_update:
+  group: "modeling"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+modeling_delete:
+  group: "modeling"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+modeling_create_revision:
+  group: "modeling"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+modeling_perform_event:
+  group: "modeling"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+import_xml:
+  group: "designer"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+save_opcenter_api_example:
+  group: "opcenter_api"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+add_method_to_designer:
+  group: "designer"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000
+
+add_query_to_designer:
+  group: "designer"
+  read_only: false
+  requires_approval: true
+  async_job: false
+  llm_callable: false
+  cache_ttl_s: 0
+  timeout_s: 60
+  max_output_chars: 6000

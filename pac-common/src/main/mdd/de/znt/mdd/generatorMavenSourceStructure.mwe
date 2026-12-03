@@ -1,0 +1,38 @@
+<workflow>
+
+    <property name="srcGenPath" value="src/main/gen" />
+    <property name="srcGenOncePath" value="src/main/gen-once" />
+    <property name="pathToOutput" value="src/main/gen" />
+
+	<property name="modelFile" value="de/znt/mdd/${docSubPath}/${docName}.xmi" />
+	
+	<component id="xmiParser"
+		class="org.eclipse.xtend.typesystem.emf.XmiReader">
+		<modelFile value="${modelFile}"/>
+		<metaModelFile value="${metaModelFile}"/>
+		<outputSlot value="model"/>
+		<firstElementOnly value="true"/>
+	</component>
+	
+	<component id="generator" class="org.eclipse.xpand2.Generator">
+		<outlet>
+		   <path value="${srcGenPath}" />
+		</outlet>
+		<outlet name="CORE">
+		   <path value="${srcGenPath}" />
+		</outlet>
+		<outlet name="CORE_ONCE">
+		   <path value="${srcGenOncePath}" />
+		   <overwrite value="false" />
+		</outlet>
+		<metaModel id="servicesmm"
+			class="org.eclipse.xtend.typesystem.emf.EmfMetaModel">
+			<metaModelFile value="${metaModelFile}"/>
+		</metaModel>
+		
+		<expand value="${templatePath}::${template}::Main FOR model"/>
+		
+		<beautifier class="org.eclipse.xpand2.output.JavaBeautifier"/>
+	</component>
+	
+</workflow>

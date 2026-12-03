@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><DeploymentDescriptor xmlns="http://www.znt-richter.com/schema/zam/zamDeploymentDescriptor_1_0_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" component="${project.artifactId}" description="Application for ${project.name}" jvm32="true" jvm64="true" minJavaVersion="11" releaseNotes="doc/ReleaseNotes.html" type="module" version="${project.version}" xsi:schemaLocation="http://www.znt-richter.com/schema/zam/zamDeploymentDescriptor_1_0_0 http://www.znt-richter.com/schema/zam/zamDeploymentDescriptor_1_0_0.xsd">
+
+    <PropertyList>
+        <Property description="Name of the PAC service" name="PacService" required="true" restriction="^[a-zA-Z0-9_.-]*$"/>
+        <Property description="Maximum heap size of JAVA virtual machine (default value is 256M)" name="JVM.MaxHeapSize" reloadable="false" required="false" restriction="[0-9]{1,5}[Mm]" value="256M"/>
+        <!--
+        <Property name="GUI.BatchMemberTabDisplay.Enable" description="Enable PAC Support Batch Process" required="false" reloadable="true">
+            <Choice value="true" label = "true" />
+            <Choice value="false" label = "false" />
+        </Property>
+        -->
+<!--    Camstar ESA Settings     
+        <Property name="CamstarService.User" description="Camstar user login" required="true" reloadable="false" />
+        <Property name="CamstarService.Domain" description="Camstar user domain" required="true" value="." reloadable="false" />
+        <Property name="CamstarService.Password" description="Camstar login password" required="true" reloadable="false" credentials="true"/>
+        <Property name="CamstarService.Password.Encrypted" description="Is Camstar login password encrypted" required="true" reloadable="false">
+            <Choice value="true" label = "true" />
+            <Choice value="false" label = "false" />
+        </Property>
+        <Property name="CamstarService.Host" description="Camstar service Host" required="true" reloadable="false" />
+        <Property name="CamstarService.Port" description="Camstar service Port" restriction="[0-9]{4,6}" value="2881" required="false" reloadable="false" />
+        <Property name="CamstarService.JmsBrokerUrl" description="AMQ broker URL" required="true" reloadable="false" />
+        <Property name="CamstarService.JmsCamstarInboundQueue" description="Camstar MES inbound JMS Queue" required="true" reloadable="false" />  -->
+
+		<!-- Web UI 
+        <Property name="GUI.WebServer.SSLPort" description="Server port for pac WEB GUI (SSL)." restriction="[0-9]{4,6}" required="true" reloadable="false" serverPort="true" /> 
+        -->
+    </PropertyList>
+
+	<!-- Reference all sub modules which are needed by customer layer. At least pac-all is needed. The version gets automatically replaced by the ant script which generates the zam archive. -->
+    <ModuleList>
+        <Module name="pac-all" version="${pac-all.version}"/>
+    </ModuleList>
+
+    <ReloadableFileFilterList>
+        <ReloadableFileFilter fileFilter="res*/**/*"/>
+        <ReloadableFileFilter fileFilter="src*/**/*"/>
+        <ReloadableFileFilter fileFilter="test*/**/*"/>
+        <ReloadableFileFilter fileFilter="build/*"/>
+        <ReloadableFileFilter fileFilter="doc/**/*"/>
+        <ReloadableFileFilter fileFilter="codegeneration/**/*"/>
+        <ReloadableFileFilter fileFilter="INSTANCE.properties"/>
+    </ReloadableFileFilterList>
+
+    <EditableFileList>
+    </EditableFileList>
+
+    <MonitoringParameterList>
+		<!-- Add monitoring parameters for all ESA connections
+		<MonitoringParameter name="ESA.ConnectionState.EngDBClient" group="pac.esa.EngDBClient.state" parameter="current" description="EngDB JMS connection status" unit="STRING" />
+		<MonitoringParameter name="ESA.ConnectionState.Equipment" group="pac.esa.MainEquipment.state" parameter="current" description="Equipment SECS connection status" unit="STRING" />
+		<MonitoringParameter name="ESA.ConnectionState.CamstarMES" group="pac.esa.CamstarMesService.state" parameter="current" description="Camstar MES JMS connection status" unit="STRING" />
+		 -->
+    </MonitoringParameterList>
+
+    <ExcludedFileFilterList>
+        <ExcludedFileFilter description="Filter to exclude all scripts" fileFilter="bin/**" name="No bin folder"/>
+        <ExcludedFileFilter description="Filter to exclude all codegeneration files" fileFilter="codegeneration/**" name="No codegeneration folder"/>
+        <ExcludedFileFilter description="Filter to exclude all doc files" fileFilter="doc/*.xls" name="No doc folder"/>
+        <ExcludedFileFilter description="Filter to exclude all javadoc files" fileFilter="javadoc/**" name="No javadoc files"/>
+        <ExcludedFileFilter description="Filter to exclude all source files" fileFilter="src/**" name="No source files"/>
+        <ExcludedFileFilter description="Filter to IDE settingfiles" fileFilter=".project" name="No IDE project file"/>
+        <ExcludedFileFilter description="Filter to IDE settingfiles" fileFilter=".classpath" name="No IDE classpath files"/>
+        <ExcludedFileFilter description="Filter to IDE settingfiles" fileFilter=".settings/**" name="No IDE setting files"/>
+        <ExcludedFileFilter description="Filter to Maven POM file" fileFilter="pom.xml" name="No Maven POM file"/>
+        <ExcludedFileFilter description="Filter to ZAR assembly file" fileFilter="zarAssembly.xml" name="No zar assembly file"/>
+    </ExcludedFileFilterList>
+
+    <OiClientList port="${SocketServer.Port}" service="${PacService}">
+        <OiClient description="Administrator client" name="Administrator" ui="processor"/>
+    </OiClientList>
+    <WebClientList>
+        <WebClient description="Generated PAC documentation" name="PAC Documentation" path="/doc/Modeling.html" port="${GUI.WebServer.SSLPort}" secure="true"/>
+    </WebClientList>
+    <CommandList>
+        <SocketCommandList port="${SocketServer.Port}">
+            <SocketCommand description="Request application coordinate execution" name="coordinateexecution" type="COORDINATE_EXECUTION"/>
+        </SocketCommandList>
+    </CommandList>
+</DeploymentDescriptor>

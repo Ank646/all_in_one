@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore" 
+    package="de.znt.camstar.custom.service" name="CarrierAssignSlotMap">
+
+    <__service __serviceType="CarrierAssignSlotMap">
+        <__inputData>
+            <parameter name="ComputerName" />
+            <node name="Carrier">
+                <parameter name="__name" />
+            </node>
+            <node name="Container">
+                <parameter name="__name" />
+            </node>
+            <nodeList name="Containers">
+                <__listItem>
+                    <parameter name="__name" />
+                </__listItem >
+            </nodeList>
+            <nodeList name="Details">
+                <__listItem>
+                    <node name="Lot" optional="true">
+                        <parameter name="__name" />
+                    </node>
+                    <parameter name="SlotNumber" />
+                    <parameter name="Status" />
+                    <parameter name="WaferNumber" />
+                    <parameter name="WaferScribeNumber" />
+                </__listItem >
+            </nodeList>
+        </__inputData>
+        <__execute />
+        <__requestData>
+            <parameter name="CompletionMsg" />
+            <parameter name="ACEMessage" />
+            <parameter name="ACEStatus" />
+        </__requestData>
+        <__responseData>
+            <parameter name="CompletionMsg" />
+            <parameter name="ACEMessage" />
+            <parameter name="ACEStatus" />
+        </__responseData>
+    </__service>
+</camstarNs:ServiceDefinition>

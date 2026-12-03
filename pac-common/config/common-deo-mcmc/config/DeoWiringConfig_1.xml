@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/MCMC/GetDevice" triggerProviderId="TI-Outbound" triggerCategoryId="MCMC" triggerId="GetDevice">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="3288601e-4199-3624-8d39-d9b74022d31a" deoId="McmcGetDevice" deoCategory="mcmc" id="20260423115110717" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="McmcService" bindingParameterId="McmcRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/MCMC/GetMcmSequence" triggerProviderId="TI-Outbound" triggerCategoryId="MCMC" triggerId="GetMcmSequence">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="3149df3c-fa69-4210-90ae-4694cf840778" deoId="McmcGetMcmSequence" deoCategory="mcmc" id="20260720090059544" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="McmcService" bindingParameterId="McmcRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Container" bindingParameterId="Container" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mcmc" path="mcmc\McmcGetDevice" version="1" type="GROOVY" id="McmcGetDevice" uuid="3288601e-4199-3624-8d39-d9b74022d31a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mcmc" path="mcmc/McmcGetMcmSequence" version="1" type="GROOVY" id="McmcGetMcmSequence" uuid="3149df3c-fa69-4210-90ae-4694cf840778"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

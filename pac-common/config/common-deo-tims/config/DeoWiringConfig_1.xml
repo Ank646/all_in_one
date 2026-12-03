@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/TIMS/SendEventDetails" triggerProviderId="TI-Outbound" triggerCategoryId="TIMS" triggerId="SendEventDetails">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="3f081725-5c01-4239-ac1d-7f095e30e6ce" deoId="TimsSendEventDetails" deoCategory="tims" id="20240328161409972" asynchron="false" stopOnError="true" execute="false" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                                <inputBindingParameterDefinition id="EquipmentEvent" bindingParameterId="EquipmentEvent" bindingParameterSource="TRIGGER"/>
+                                <inputBindingParameterDefinition id="TimsService" bindingParameterId="TimsService:Service" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                        <deoReference deoUuid="e6816331-9dcb-484b-a996-0f57f4e09158" deoId="TimsSendStatus" deoCategory="tims" id="20240710102123907" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                                <inputBindingParameterDefinition id="TimsService" bindingParameterId="TimsService:Service" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TIMS/SendAlarmDetails" triggerProviderId="TI-Outbound" triggerCategoryId="TIMS" triggerId="SendAlarmDetails">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="4161dcee-c0b3-4787-bb89-69319e887206" deoId="TimsSendAlarmDetails" deoCategory="tims" id="20240328161422790" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="TimsService" bindingParameterId="TimsService:Service" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="MessageManager" bindingParameterId="MessageManager:Manager" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                                <inputBindingParameterDefinition id="EquipmentEvent" bindingParameterId="EquipmentEvent" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TIMS/SendStartTrace" triggerProviderId="TI-Outbound" triggerCategoryId="TIMS" triggerId="SendStartTrace">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="8b73498f-cb5f-48b8-acc6-d12cb60d63e5" deoId="TimsSendStartTrace" deoCategory="tims" id="20240328161431563" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="TimsService" bindingParameterId="TimsService:Service" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TIMS/SendStartLot" triggerProviderId="TI-Outbound" triggerCategoryId="TIMS" triggerId="SendStartLot">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e146d708-a391-4bbe-9651-bd7eba3a3478" deoId="TimsSendStartLot" deoCategory="tims" id="20240328161437900" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="TimsService" bindingParameterId="TimsService:Service" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TIMS/SendStartBatch" triggerProviderId="TI-Outbound" triggerCategoryId="TIMS" triggerId="SendStartBatch">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="79e89392-6362-4796-9c1e-b19f471256ad" deoId="TimsSendStartBatch" deoCategory="tims" id="20240328161447002" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="TimsService" bindingParameterId="TimsService:Service" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TIMS/SendEndTrace" triggerProviderId="TI-Outbound" triggerCategoryId="TIMS" triggerId="SendEndTrace">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="86e42dd8-e30d-4f10-851e-1ecdce717eac" deoId="TimsSendEndTrace" deoCategory="tims" id="20240328161450394" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="TimsService" bindingParameterId="TimsService:Service" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TIMS/SendEndLot" triggerProviderId="TI-Outbound" triggerCategoryId="TIMS" triggerId="SendEndLot">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="16a9815d-aab5-48f8-acfd-cc424b172d08" deoId="TimsSendEndLot" deoCategory="tims" id="20240328161454112" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="TimsService" bindingParameterId="TimsService:Service" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TIMS/SendEndBatch" triggerProviderId="TI-Outbound" triggerCategoryId="TIMS" triggerId="SendEndBatch">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="7e6da1f3-578d-4754-a221-a889d9da6d32" deoId="TimsSendEndBatch" deoCategory="tims" id="20240328161458615" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="TimsService" bindingParameterId="TimsService:Service" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/TIMS/SendTraceData" triggerProviderId="TI-Outbound" triggerCategoryId="TIMS" triggerId="SendTraceData">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="a6d7369e-87d8-31ca-afc5-d6f33e829139" deoId="TimsSendTraceData" deoCategory="tims" id="20240402152009184" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="TimsService" bindingParameterId="TimsService:Service" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/DelegateTimsOutboundForRecordingEvent" version="1" type="GROOVY" id="DelegateTimsOutboundForRecordingEvent" uuid="37d193e0-20d6-4309-ac95-099f343e1f80"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tims" path="tims\TimsSendEventDetails" version="1" type="GROOVY" id="TimsSendEventDetails" uuid="3f081725-5c01-4239-ac1d-7f095e30e6ce"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tims" path="tims/TimsSendAlarmDetails" version="1" type="GROOVY" id="TimsSendAlarmDetails" uuid="4161dcee-c0b3-4787-bb89-69319e887206"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tims" path="tims/TimsSendStartLot" version="1" type="GROOVY" id="TimsSendStartLot" uuid="e146d708-a391-4bbe-9651-bd7eba3a3478"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tims" path="tims/TimsSendEndLot" version="1" type="GROOVY" id="TimsSendEndLot" uuid="16a9815d-aab5-48f8-acfd-cc424b172d08"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tims" path="tims/TimsSendEndBatch" version="1" type="GROOVY" id="TimsSendEndBatch" uuid="7e6da1f3-578d-4754-a221-a889d9da6d32"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tims" path="tims/TimsSendEndTrace" version="1" type="GROOVY" id="TimsSendEndTrace" uuid="86e42dd8-e30d-4f10-851e-1ecdce717eac"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tims" path="tims/TimsSendStartBatch" version="1" type="GROOVY" id="TimsSendStartBatch" uuid="79e89392-6362-4796-9c1e-b19f471256ad"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tims" path="tims/TimsSendStartTrace" version="1" type="GROOVY" id="TimsSendStartTrace" uuid="8b73498f-cb5f-48b8-acc6-d12cb60d63e5"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tims" path="tims/TimsSendTraceData" version="1" type="GROOVY" id="TimsSendTraceData" uuid="a6d7369e-87d8-31ca-afc5-d6f33e829139"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/TIMS_EndBatchEvent" version="1" type="GROOVY" id="TIMS_EndBatchEvent" uuid="67bbe753-4a34-3026-86b3-4a26778b370e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/TIMS_EndLotEvent" version="1" type="GROOVY" id="TIMS_EndLotEvent" uuid="79e4d141-86ff-3795-b667-11ce6e4b2348"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/TIMS_EndTraceEvent" version="1" type="GROOVY" id="TIMS_EndTraceEvent" uuid="293a0459-caf9-3f05-8c3b-f1154dfb5c4a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/TIMS_SendTraceData" version="1" type="GROOVY" id="TIMS_SendTraceData" uuid="642570f4-ef6f-39e3-b4fe-2c5b174efbcf"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/TIMS_StartTraceEvent" version="1" type="GROOVY" id="TIMS_StartTraceEvent" uuid="b5345e83-f60e-321f-8e60-39a4fd090642"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/TIMS_SendAlarmDetails" version="1" type="GROOVY" id="TIMS_SendAlarmDetails" uuid="48b02c18-6580-4956-bcba-cf649b8687b8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\TIMS_StartLotEvent" version="1" type="GROOVY" id="TIMS_StartLotEvent" uuid="bea502d3-41e5-3c3f-b2ed-91178fd8a037"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/TIMS_StartBatchEvent" version="1" type="GROOVY" id="TIMS_StartBatchEvent" uuid="4a647a09-23d3-4980-9ca7-a0d6b78c783c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapSendTimsStartLotCommand" version="1" type="GROOVY" id="EapSendTimsStartLotCommand" uuid="d6024cad-e720-498d-9426-a624432aaf59"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapReportEquipmentAlarm" version="1" type="GROOVY" id="EapReportEquipmentAlarm" uuid="bc073713-2262-4e61-a756-c41274e7698f"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapStartEquipmentTraceData" version="1" type="GROOVY" id="EapStartEquipmentTraceData" uuid="828c2b0e-3c09-4205-b90c-7bf4a0205e83"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapSendTimsStopLotCommand" version="1" type="GROOVY" id="EapSendTimsStopLotCommand" uuid="3e9aaeb4-2794-4abc-99fe-f2f0b38afcf2"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapStopEquipmentTraceData" version="1" type="GROOVY" id="EapStopEquipmentTraceData" uuid="ace0e104-6776-43fb-b798-a98bc6b6ba09"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsHandleS6F1TraceReport" version="1" type="GROOVY" id="SecsHandleS6F1TraceReport" uuid="3ed2921d-0f0f-4b0e-ba61-aab6ee191c1a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="tims" path="tims/TimsSendStatus" version="1" type="GROOVY" id="TimsSendStatus" uuid="e6816331-9dcb-484b-a996-0f57f4e09158"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapSendTimsTraceData" version="1" type="GROOVY" id="EapSendTimsTraceData" uuid="a3f4fc99-ba30-30e3-ba10-1e5d77346f92"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapSendGeneralS1F3TimsTraceData" version="1" type="GROOVY" id="EapSendGeneralS1F3TimsTraceData" uuid="75458484-5044-3cba-b1c8-a667cbba29e8"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapSendLotS1F3TimsTraceData" version="1" type="GROOVY" id="EapSendLotS1F3TimsTraceData" uuid="2f6123cc-93c2-3370-9a4a-e3517b3eb2d0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapSendSpecificTimsTraceData" version="1" type="GROOVY" id="EapSendSpecificTimsTraceData" uuid="cb8370b7-ea94-4c2e-904b-fcc24e472b72"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

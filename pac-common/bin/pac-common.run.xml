@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="pac-common" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="de.znt.pac.ProcessAutomationController" />
+    <module name="custom-pac-common" />
+    <shortenClasspath name="ARGS_FILE" />
+    <option name="VM_PARAMETERS" value="-verbose:gc &quot;-Dde.znt.util.PropertyHelper.fileName=$MODULE_DIR$/config/properties/application.properties&quot; -Duser.home=$MODULE_DIR$ -DAppDir=$MODULE_DIR$" />
+    <option name="WORKING_DIRECTORY" value="$MODULE_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

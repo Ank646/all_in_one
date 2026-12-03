@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:context="http://www.springframework.org/schema/context" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.2.xsd     http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.2.xsd">
+
+    <context:annotation-config/>
+    <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
+
+    <bean class="de.znt.pac.machine.TiSecsMachineRegistration">
+        <meta key="EsaEnabled" value="true"/>
+        <meta key="EsaConfigFormat" value="1"/>
+        <meta key="EsaDescriptorId" value="hsms-active"/>
+        <meta key="EsaName" value="${Esa.SECS.EsaName:SECS}"/>
+
+        <constructor-arg name="machineName" value="SECS"/>
+        <property name="remoteIPAddr" value="${Esa.SECS.SecsIP:localhost}"/>
+        <property name="remotePort" value="${Esa.SECS.SecsPort:5000}"/>
+        <property name="connectionMode" value="active"/>
+        <property name="hsmsMode" value="true"/>
+        <property name="deviceId" value="${Esa.SECS.SecsDevice:0}"/>
+
+        <property name="t3Timeout" value="${Esa.SECS.T3Timeout:45}"/>
+        <property name="t5Timeout" value="${Esa.SECS.T5Timeout:10}"/>
+        <property name="t6Timeout" value="${Esa.SECS.T6Timeout:5}"/>
+        <property name="t7Timeout" value="${Esa.SECS.T7Timeout:20}"/>
+        <property name="t8Timeout" value="${Esa.SECS.T8Timeout:5}"/>
+        <property name="linktestInterval" value="${Esa.SECS.LinktestInterval:60}"/>
+
+        <property name="dynamicEventReportDefinitionSupported" value="${Esa.SECS.DynamicEventReportDefinitionSupported:true}"/>
+        <property name="defaultAlarmPolicy" value="${Esa.SECS.DefaultAlarmPolicy:NoAction}"/>
+        <property name="e142Standard" value="${Esa.SECS.E142Standard:false}"/>
+        <property name="defaultSubjectPublishingPolicy" value="${Esa.SECS.DefaultSubjectPublishingPolicy:Queued}"/>
+        <property name="linkAllEventReportsIncludeEventsWithoutReport" value="${Esa.SECS.LinkAllEventReportsIncludeEventsWithoutReport:true}"/>
+        <property name="supportEventAcknowledgeByApplication" value="${Esa.SECS.SupportEventAcknowledgeByApplication:false}"/>
+
+        <!-- add generic subjects -->
+        <property name="genericSubjects">
+            <list>
+                <!--<bean class="de.znt.services.secs.subject.TiSecsMessageSubject">
+                    <constructor-arg name="enableAllTrigger" value="true" />
+                    <property name="publishingPolicy" value="Queued"/>
+                </bean>-->
+                <bean class="de.znt.services.secs.subject.SecsMessageSubject">
+                    <constructor-arg name="stream" value="7" />
+                    <constructor-arg name="function" value="5" />
+                    <property name="publishingPolicy" value="Queued"/>
+                </bean>
+
+                <bean class="de.znt.services.secs.subject.SecsMessageSubject">
+                    <constructor-arg name="stream" value="14" />
+                    <constructor-arg name="function" value="1" />
+                    <property name="publishingPolicy" value="Queued"/>
+                </bean>
+            </list>
+        </property>
+
+        <property name="secsDataTypeConfig">
+            <bean class="de.znt.services.secs.SecsDataTypeConfig">
+                <property name="typeForALID" value="${Esa.SECS.Secs.DataType.ALID:U4}"/>
+                <property name="typeForCEID" value="${Esa.SECS.Secs.DataType.CEID:U4}"/>
+                <property name="typeForDATAID" value="${Esa.SECS.Secs.DataType.DATAID:U4}"/>
+                <property name="typeForREPGSZ" value="${Esa.SECS.Secs.DataType.REPGSZ:U4}"/>
+                <property name="typeForRPTID" value="${Esa.SECS.Secs.DataType.RPTID:U4}"/>
+                <property name="typeForSMPLN" value="${Esa.SECS.Secs.DataType.SMPLN:U4}"/>
+                <property name="typeForTOTSMP" value="${Esa.SECS.Secs.DataType.TOTSMP:U4}"/>
+                <property name="typeForTRID" value="${Esa.SECS.Secs.DataType.TRID:U4}"/>
+                <property name="typeForVID" value="${Esa.SECS.Secs.DataType.VID:U4}"/>
+            </bean>
+        </property>
+
+        <property name="secsEncodingConfiguration">
+            <bean class="de.znt.zsecs.SecsEncodingConfiguration">
+                <property name="asciiCharSet" value="${Esa.SECS.AsciiCharset:ISO-8859-1}"/>
+                <property name="booleanTrueAsBinary" value="${Esa.SECS.BooleanTrueAsBinary:-1}"/>
+            </bean>
+        </property>
+    </bean>
+</beans>

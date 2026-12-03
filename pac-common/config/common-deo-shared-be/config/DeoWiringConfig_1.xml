@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="SECS/Alarm/All" triggerProviderId="SECS" triggerCategoryId="Alarm" triggerId="All">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="71d86578-3d67-4fef-9577-c218f928fde2" deoId="OEU_SendAlarm" deoCategory="delegate" id="20240327150632813" asynchron="true" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiOutbound_OEU" bindingParameterId="TI-Outbound_OEU" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="MappingManager" bindingParameterId="MappingManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="SecsAlarm" bindingParameterId="Alarm" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="EquipmentEventManager" bindingParameterId="EquipmentEventManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="SECS/Event/All" triggerProviderId="SECS" triggerCategoryId="Event" triggerId="All">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="37d193e0-20d6-4309-ac95-099f343e1f80" deoId="DelegateTimsOutboundForRecordingEvent" deoCategory="delegate" id="20240109114613330" asynchron="false" stopOnError="false" execute="false" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="SecsEvent" bindingParameterId="Event" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiOutbound" bindingParameterId="TI-Outbound_TIMS" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="EquipmentEventManager" bindingParameterId="EquipmentEventManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                        <deoReference deoUuid="263c4fe2-b224-4283-9ec6-a95c72355f05" deoId="OEU_SendEvent" deoCategory="delegate" id="20240327150057942" asynchron="true" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiOutbound_OEU" bindingParameterId="TI-Outbound_OEU" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="MappingManager" bindingParameterId="MappingManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="SecsEvent" bindingParameterId="Event" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="EquipmentEventManager" bindingParameterId="EquipmentEventManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="SECS/Connection/Connected" triggerProviderId="SECS" triggerCategoryId="Connection" triggerId="Connected">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e74c6806-9637-42a8-872d-7e12968ebaab" deoId="EapUpdateConnectionState" deoCategory="eap" id="20240115154548445" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ConnState" bindingParameterId="ConnState" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="ConnState" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">true</value>
+</bindingParameter>
+                            </bindingParameters>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                        <deoReference deoUuid="d6061aaa-c0d8-48bf-bdab-9219cc19668f" deoId="EapQueryControlState" deoCategory="eap" id="20240717202854131" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiOutbound" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                        <deoReference deoUuid="9407ee01-a97e-404f-b51d-1cb9a24271a9" deoId="OeuSendIntervalEventDetails" deoCategory="oeu" id="20250320044745058" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiOutbound" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="OeuService" bindingParameterId="OeuService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="MappingManager" bindingParameterId="MappingManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="SECS/Connection/Disconnected" triggerProviderId="SECS" triggerCategoryId="Connection" triggerId="Disconnected">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e74c6806-9637-42a8-872d-7e12968ebaab" deoId="EapUpdateConnectionState" deoCategory="eap" id="20240115154540591" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="ConnState" bindingParameterId="ConnState" bindingParameterSource="DEOREF"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters>
+<bindingParameter id="ConnState" type="java.lang.Boolean" input="true">
+    <value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xsi:type="xs:boolean">false</value>
+</bindingParameter>
+                            </bindingParameters>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                        <deoReference deoUuid="015ed961-c021-442a-9351-045420b2e5e5" deoId="OEU_SendOfflineEventDetails" deoCategory="delegate" id="20240722172723871" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound" bindingParameterId="TI-Outbound_OEU" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="System/System/Up" triggerProviderId="System" triggerCategoryId="System" triggerId="Up">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e0e2b559-589a-4172-9b69-45f247616646" deoId="AutoCreateKafkaTopic" deoCategory="kafka" id="20250124143724893" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="System/Maintenance/CoordinatedExecution" triggerProviderId="System" triggerCategoryId="Maintenance" triggerId="CoordinatedExecution">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="5f3d67c9-de53-4355-a48f-aeea1025a1fd" deoId="EapSetReadyForCoordinatedExecution" deoCategory="zam" id="20240509200741414" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="CoordinatedExecution" bindingParameterId="CoordinatedExecution" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="CheckNoActiveProcessJobs" bindingParameterId="CheckNoActiveProcessJobs" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="CheckNoOccupiedPorts" bindingParameterId="CheckNoOccupiedPorts" bindingParameterSource="DEO"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="System/DomainObject/Removed" triggerProviderId="System" triggerCategoryId="DomainObject" triggerId="Removed">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="5f3d67c9-de53-4355-a48f-aeea1025a1fd" deoId="EapSetReadyForCoordinatedExecution" deoCategory="zam" id="20240519160810738" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+                                <inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="CoordinatedExecution" bindingParameterId="CoordinatedExecution" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                                <inputBindingParameterDefinition id="CheckNoActiveProcessJobs" bindingParameterId="CheckNoActiveProcessJobs" bindingParameterSource="DEO"/>
+                                <inputBindingParameterDefinition id="CheckNoOccupiedPorts" bindingParameterId="CheckNoOccupiedPorts" bindingParameterSource="DEO"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

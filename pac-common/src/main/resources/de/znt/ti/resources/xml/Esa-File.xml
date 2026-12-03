@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.2.xsd">
+
+    <context:annotation-config />
+    <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+    <!-- CIFS Service 
+        Replace 'CifsService' with your application specific service name.
+        Make properties configurable via ZAM, put them into the INSTANCE.properties and into META-INF/ZAM-DEPLOY.XML
+        
+        Mandatory
+        CifsService.Host
+        CifsService.User
+        CifsService.AesEncryptedPassword (use PAC encryption tool - PAC Administration UI: Menu function Config/Encryption tool)
+        CifsService.RootDir
+        
+        Optional (default values defined)
+        CifsService.ServiceType (Smbv1 or Smbv2)
+        CifsService.TimeoutInSeconds
+    -->
+    <bean class="de.znt.pac.services.ServiceRegistration">
+        <constructor-arg name="service">
+            <bean class="de.znt.services.file.FileServiceImpl">
+                <constructor-arg name="name" value="FileService" />
+                <!--<constructor-arg>
+                    <bean id="JcifsService" class="de.znt.services.jcifs.JcifsServiceImpl">
+                        <constructor-arg name="name" value="CifsServiceFilePoller" />
+                        <constructor-arg name="serviceType" value="${CifsServiceFilePoller.ServiceType:Smbv2}" />
+                        <property name="host" value="${CifsServiceFilePoller.Host}" />
+                        <property name="rootDir" value="${CifsServiceFilePoller.RootDir}" />
+                        <property name="user" value="${CifsServiceFilePoller.User}" />
+                        <property name="password" value="#{ T(de.znt.pac.crypto.PacCryptor).decryptAes('${CifsServiceFilePoller.AesEncryptedPassword}') }" />
+                        <property name="ignoreInitializationError" value="true" />
+                        <property name="subjects">
+                            <list>
+                                <bean class="de.znt.services.jcifs.JcifsPollerSubject">
+                                    <constructor-arg name="id" value="FilePoller" />
+                                    <constructor-arg name="period" value="${CifsServiceFilePoller.TriggerFrequencyInSecond:8}" />
+                                    <constructor-arg name="relativeDir" value="${CifsServiceFilePoller.relativeDir}" />
+                                    <constructor-arg name="pattern" value=".*" />
+                                </bean>
+                            </list>
+                        </property>
+                    </bean>
+                </constructor-arg>-->
+            </bean>
+        </constructor-arg>
+        <constructor-arg name="interfaceClass" value="de.znt.services.file.FileService" />
+        <constructor-arg name="timeoutInSeconds" value="${CifsService.TimeoutInSeconds:60}" />
+        <property name="initializeAsynchronous" value="true" />
+    </bean>
+
+
+</beans>

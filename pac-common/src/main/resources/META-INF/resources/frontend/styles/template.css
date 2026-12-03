@@ -1,0 +1,46 @@
+.template__state-label {
+    background: var(--lumo-base-color);
+    border-radius: 3px;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0;
+    padding: 2px 5px 3px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.template__state-label-init {
+    border: 2px solid var(--lumo-error-color);
+    color: var(--lumo-error-color);
+}
+.template__state-label-processing {
+    border: 2px solid var(--lumo-success-color);
+    color: var(--lumo-success-color);
+}
+.template__warning-label {
+    border: 2px solid var(--lumo-warning-color);
+    color: var(--lumo-warning-contrast-color);
+    background-color: var(--lumo-warning-color);
+    margin-top: 3em;
+    width: fit-content;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+}
+
+[part~="cell"].Message-Error {
+	color: var(--z_red);
+}
+
+[part~="cell"].Message-Warning {
+	color: var(--z_blue);
+}
+
+html {
+  --lumo-warning-color: var(--z_orange);
+  --lumo-warning-contrast-color: var(--z_dark-grey-text);
+
+  --z_orange: hsl(49, 94%, 67%);
+  --z_dark-grey-text: hsl(0, 0%, 30%);
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore" 
+    package="de.znt.camstar.custom.service" name="TI_EquipmentUsageAdjust">
+
+    <__service __serviceType="TI_EquipmentUsageAdjust">
+        <__inputData>
+            <parameter name="ChangeType" />
+            <node name="Equipment">
+                <parameter name="__name" />
+            </node>
+            <node name="MaintenanceReq">
+                <parameter name="__name" />
+                <parameter name="__useROR" />
+            </node>
+            <parameter name="UsageCountAdjust" />
+        </__inputData>
+        <__execute />
+        <__requestData>
+            <parameter name="CompletionMsg" />
+            <parameter name="ACEMessage" />
+            <parameter name="ACEStatus" />
+        </__requestData>
+        <__responseData>
+            <parameter name="CompletionMsg" />
+            <parameter name="ACEMessage" />
+            <parameter name="ACEStatus" />
+        </__responseData>
+    </__service>
+</camstarNs:ServiceDefinition>

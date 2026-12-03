@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Inbound/EAP/QueryEquipmentVariables" triggerProviderId="TI-Inbound" triggerCategoryId="EAP" triggerId="QueryEquipmentVariables">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="fde42e76-eced-4f52-bf81-29152129b426" deoId="EapHandleQueryEquipmentVariables" deoCategory="eap" id="20260331123515492" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="KafkaMessage" bindingParameterId="KafkaMessage" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="MappingManager" bindingParameterId="MappingManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/EAP/HostCommand" triggerProviderId="TI-Inbound" triggerCategoryId="EAP" triggerId="HostCommand">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="82698882-a871-4c62-9303-fc463df5e9cc" deoId="EapHandleSendRemoteCommand" deoCategory="eap" id="20260625081607803" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="KafkaMessage" bindingParameterId="KafkaMessage" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="TiOutbound_EQUIPMENT" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="MappingManager" bindingParameterId="MappingManager:Manager" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/EAP/ValidateLotCarrier" triggerProviderId="TI-Inbound" triggerCategoryId="EAP" triggerId="ValidateLotCarrier">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="49e64565-7b2d-40bd-8f77-07f599569c96" deoId="EapHandleValidateLotCarrier" deoCategory="eap" id="20260714094639965" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="KafkaMessage" bindingParameterId="KafkaMessage" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="DeoEventDispatcher" bindingParameterId="DeoEventDispatcher:Dispatcher" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/EAP/TrackOut" triggerProviderId="TI-Inbound" triggerCategoryId="EAP" triggerId="TrackOut">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="beff694e-436d-4c1f-b081-5829f3573fce" deoId="EapHandleTrackOutLotCarrier" deoCategory="eap" id="20260717164520452" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="KafkaMessage" bindingParameterId="KafkaMessage" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="DeoEventDispatcher" bindingParameterId="DeoEventDispatcher:Dispatcher" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Inbound/EAP/TrackIn" triggerProviderId="TI-Inbound" triggerCategoryId="EAP" triggerId="TrackIn">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="71208105-d6f5-45de-af34-606cc693ee50" deoId="EapHandleTrackInLotCarrier" deoCategory="eap" id="20260717164516628" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="KafkaMessage" bindingParameterId="KafkaMessage" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="DeoEventDispatcher" bindingParameterId="DeoEventDispatcher:Dispatcher" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="KafkaService" bindingParameterId="KafkaService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="TiProcessJobManager" bindingParameterId="TiProcessJobManager:manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap\EapHandleQueryEquipmentVariables" version="1" type="GROOVY" id="EapHandleQueryEquipmentVariables" uuid="fde42e76-eced-4f52-bf81-29152129b426"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapHandleSendRemoteCommand" version="1" type="GROOVY" id="EapHandleSendRemoteCommand" uuid="82698882-a871-4c62-9303-fc463df5e9cc"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapHandleValidateLotCarrier" version="1" type="GROOVY" id="EapHandleValidateLotCarrier" uuid="49e64565-7b2d-40bd-8f77-07f599569c96"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapHandleTrackOutLotCarrier" version="1" type="GROOVY" id="EapHandleTrackOutLotCarrier" uuid="beff694e-436d-4c1f-b081-5829f3573fce"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapHandleTrackInLotCarrier" version="1" type="GROOVY" id="EapHandleTrackInLotCarrier" uuid="71208105-d6f5-45de-af34-606cc693ee50"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/PublishSecsAlarmsToKafka" version="1" type="GROOVY" id="PublishSecsAlarmsToKafka" uuid="273d9942-7fd1-3e1b-8c4d-827d13c50087"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/PublishSecsEventsToKafka" version="1" type="GROOVY" id="PublishSecsEventsToKafka" uuid="7b3df21a-e8a8-37b8-a187-718c935ae465"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

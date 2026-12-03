@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore" 
+    package="de.znt.camstar.custom.service" name="LotRework">
+
+    <__service __serviceType="LotRework">
+        <__inputData>
+            <parameter name="CancelWIPTracking" />
+            <nameParameter name="Container" />
+            <nameParameter name="ReworkReason" />
+            <parameter name="ToStepType" />
+            <nameParameter name="ToWorkflowStep" />
+            <parameter name="SplitBins" optional="true" />
+            <parameter name="TriggerMoveIn" optional="true" />
+            <parameter name="YieldOffRejects" optional="true" />
+        </__inputData>
+        <__execute />
+        <__requestData>
+            <parameter name="CompletionMsg" />
+        </__requestData>
+        <__responseData>
+            <parameter name="CompletionMsg" />
+        </__responseData>
+    </__service>
+</camstarNs:ServiceDefinition>

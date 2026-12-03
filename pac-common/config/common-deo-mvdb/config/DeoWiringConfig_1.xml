@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/MVDB/GetMaterialSetup" triggerProviderId="TI-Outbound" triggerCategoryId="MVDB" triggerId="GetMaterialSetup">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="42c6be53-b209-3edd-be66-279252076460" deoId="MvdbGetMaterialSetup" deoCategory="mvdb" id="20260410170343489" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="MvdbService" bindingParameterId="MvdbRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/MVDB/UpdateMaterialSetup" triggerProviderId="TI-Outbound" triggerCategoryId="MVDB" triggerId="UpdateMaterialSetup">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="d9539528-e920-344d-8808-89b29e89042e" deoId="MvdbUpdateMaterialSetup" deoCategory="mvdb" id="20260410170353719" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="MvdbService" bindingParameterId="MvdbRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/MvdbMaterialSetup/GetMaterialSetup" triggerProviderId="GUI" triggerCategoryId="MvdbMaterialSetup" triggerId="GetMaterialSetup">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="38570bac-cc44-4aaa-b11b-f47dce606e4f" deoId="Mvdb_GetMaterialSetupDetails" deoCategory="delegate" id="20260413092545016" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_MVDB" bindingParameterId="TI-Outbound_MVDB" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="ToolId" bindingParameterId="ToolId" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Area" bindingParameterId="Area" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="MaterialList" bindingParameterId="MaterialSetups" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="GUI/MvdbMaterialSetup/UpdateMaterialSetup" triggerProviderId="GUI" triggerCategoryId="MvdbMaterialSetup" triggerId="UpdateMaterialSetup">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="cd49ad4d-b66c-4f5d-930d-7bdfd2f8b3b5" deoId="Mvdb_UpdateMaterialSetupDetails" deoCategory="delegate" id="20260413110936829" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound_MVDB" bindingParameterId="TI-Outbound_MVDB" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="ToolId" bindingParameterId="ToolId" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Area" bindingParameterId="Area" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="MaterialSetupDetails" bindingParameterId="MaterialSetups" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mvdb" path="mvdb\MvdbGetMaterialSetup" version="1" type="GROOVY" id="MvdbGetMaterialSetup" uuid="42c6be53-b209-3edd-be66-279252076460"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="mvdb" path="mvdb\MvdbUpdateMaterialSetup" version="1" type="GROOVY" id="MvdbUpdateMaterialSetup" uuid="d9539528-e920-344d-8808-89b29e89042e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\Mvdb_GetMaterialSetupDetails" version="1" type="GROOVY" id="Mvdb_GetMaterialSetupDetails" uuid="38570bac-cc44-4aaa-b11b-f47dce606e4f"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\Mvdb_UpdateMaterialSetupDetails" version="1" type="GROOVY" id="Mvdb_UpdateMaterialSetupDetails" uuid="cd49ad4d-b66c-4f5d-930d-7bdfd2f8b3b5"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

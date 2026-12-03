@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Inbound/GeneralAMQ/EquipmentAssignment" triggerProviderId="TI-Inbound" triggerCategoryId="GeneralAMQ" triggerId="EquipmentAssignment">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="0241ea6e-565f-4bf3-a4ef-4ce1448020f1" deoId="EapHandleGeneralEquipmentAssignment" deoCategory="general" id="20240417105416079" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="JmsMessage" bindingParameterId="Request" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="JmsMessage" bindingParameterId="Reply" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="general" path="general\EapHandleGeneralEquipmentAssignment" version="1" type="GROOVY" id="EapHandleGeneralEquipmentAssignment" uuid="0241ea6e-565f-4bf3-a4ef-4ce1448020f1"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

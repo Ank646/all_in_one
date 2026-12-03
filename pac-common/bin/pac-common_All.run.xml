@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="pac-common_All" type="CompoundRunConfigurationType">
+    <toRun name="pac-common" type="Application" />
+    <toRun name="pac-common_admin" type="Application" />
+    <method v="2" />
+  </configuration>
+</component>

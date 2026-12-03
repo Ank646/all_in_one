@@ -1,0 +1,38 @@
+pipeline {
+  agent {
+    label 'docker'
+  }
+
+  environment {
+    POM = "pom.xml"
+    IMAGE = readMavenPom(file: "$POM").getArtifactId().toLowerCase()
+    VERSION = readMavenPom(file: "$POM").getVersion()
+    MAVEN_IMAGE = "artifactory.itg.ti.com/docker-atbp-local/library/maven_openjdk17_npm_alpine:1.0.0-snapshot"
+    ATBP_BUILDER_ARTIFACTORY_CREDZ = credentials('atbp_builder_artifactory_token')
+  }
+
+  stages {
+    stage('Build Artifacts, Push to Artifactory') {
+      agent{
+        docker {
+          reuseNode true
+          image MAVEN_IMAGE
+        }
+      }
+      steps {
+        withMaven() {
+          script {
+            if ((env.VERSION).equals(env.TAG_NAME)) {
+              sh "mvn versions:set -DnewVersion=$VERSION"
+              sh 'export PATH=$MVN_CMD_DIR:$PATH npm_config_cache=$MVN_CMD_DIR/.npm CI=false && mvn clean package -DskipTests'
+
+              withCredentials([usernamePassword(credentialsId: 'atbp_builder_artifactory_token', passwordVariable: 'PASSWORD_VAR', usernameVariable: 'USERNAME_VAR')]) {
+                sh 'export PATH=$MVN_CMD_DIR:$PATH && mvn -f pom.xml deploy -DskipTests -Dusername=${USERNAME_VAR} -Dpassword=${PASSWORD_VAR}'
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

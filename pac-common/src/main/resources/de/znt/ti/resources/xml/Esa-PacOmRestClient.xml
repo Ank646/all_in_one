@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+	<context:annotation-config />
+	<bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+	<!-- REST Client ESA -->
+	<bean class="de.znt.pac.services.ServiceRegistration">
+		<constructor-arg name="interfaceClass" value="de.znt.services.restclient.RestClientService"/>
+		<constructor-arg name="service">
+			<bean class="de.znt.services.restclient.RestClientServiceImpl">
+				<constructor-arg name="serviceName" value="PacOmRestClient"/>
+				<constructor-arg name="baseUrl" value="${PacOmRestClient.BaseUrl:https://pen-zam-1:8181/zam/api/appmanagement}"/>
+				<property name="connectionTimeoutMillis" value="${PacOmRestClient.ConnectionTimeoutMillis:10000}"/>
+				<property name="httpRequestHeaderContentType" value="${PacOmRestClient.HttpRequestHeaderContentType:application/json}"/>
+				<!--<property name="httpResponseDataEncoding" value="UTF-8"/>-->
+				<property name="httpBaseAuthEnabled" value="true"/>
+				<property name="httpBaseAuthUser" value="${PacOmRestClient.User:zam}"/>
+				<property name="httpBaseAuthPassword" value="${PacOmRestClient.Password:zam}"/>
+				<!--<property name="checkBaseUrl" value="${PacOmRestClient.CheckBaseUrl:true}"></property>-->
+				<property name="httpsTrustStoreConfig">
+					<bean class="de.znt.common.ssl.TrustStoreConfig">
+						<constructor-arg name="trustStoreFile" value="${PacOmRestClient.TrustStoreFilepath:file:/D:/ti-pac/.pac-cm/pen-zam-1.ts}"/>
+						<constructor-arg name="enableJavaTrustStore" value="true"/>
+						<constructor-arg name="enableWindowsTrustStore" value="true"/>
+						<constructor-arg name="enableWindowsUserTrustStore" value="true"/>
+					</bean>
+				</property>
+				<property name="httpsHostnameVerificationEnabled" value="false"/>
+				<!--<property name="keyStoreUrl" value="${PacOmRestClient.Keystore.Path}"/>
+				<property name="keyStorePassword" value="${PacOmRestClient.Keystore.Password}"/>-->
+<!--				<property name="keyStorePassword" value="#{ T(de.znt.pac.crypto.PacCryptor).decryptAes('${PacOmRestClient.Keystore.Password}') }"/>-->
+			</bean>
+		</constructor-arg>
+	</bean>
+</beans>

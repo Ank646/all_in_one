@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/eMap/GetApiVersion" triggerProviderId="TI-Outbound" triggerCategoryId="eMap" triggerId="GetApiVersion">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="4ecf4e1c-8ede-4535-a5a8-b5ae7c9537d6" deoId="EmapGetApiVersion" deoCategory="emap" id="20240317155226082" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="EmapService" bindingParameterId="EmapRestClient:Service" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/eMap/GetStripMapInfo" triggerProviderId="TI-Outbound" triggerCategoryId="eMap" triggerId="GetStripMapInfo">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="5028a7c0-9c6a-499f-b0fc-0c7adfced611" deoId="EmapGetStripMapInfo" deoCategory="emap" id="20240317161432102" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="EmapService" bindingParameterId="EmapRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/eMap/GetLotStripMapInfo" triggerProviderId="TI-Outbound" triggerCategoryId="eMap" triggerId="GetLotStripMapInfo">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="b90b6a43-c328-45b3-9e90-f3de42e21456" deoId="EmapGetLotStripMapInfo" deoCategory="emap" id="20240319180237526" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="EmapService" bindingParameterId="EmapRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/eMap/GetStripBinCodes" triggerProviderId="TI-Outbound" triggerCategoryId="eMap" triggerId="GetStripBinCodes">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="d82081cc-ac4b-4fab-8df3-47d5a7880802" deoId="EmapGetStripBinCodes" deoCategory="emap" id="20240321162426418" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="EmapService" bindingParameterId="EmapRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/eMap/GetLotStripBinCodes" triggerProviderId="TI-Outbound" triggerCategoryId="eMap" triggerId="GetLotStripBinCodes">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="b94ea82c-bd0a-435c-a6f2-e62f6ed3ce81" deoId="EmapGetLotStripBinCodes" deoCategory="emap" id="20240322113824459" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="EmapService" bindingParameterId="EmapRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/eMap/GetStripMap" triggerProviderId="TI-Outbound" triggerCategoryId="eMap" triggerId="GetStripMap">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="e0484b82-93ad-47be-b537-2f86d96f269a" deoId="EmapGetStripMap" deoCategory="emap" id="20240322134622057" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="EmapService" bindingParameterId="EmapRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/eMap/SplitStripMap" triggerProviderId="TI-Outbound" triggerCategoryId="eMap" triggerId="SplitStripMap">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="94b50f0f-0d8c-4604-bc08-2991ffc5de41" deoId="EmapSplitStrip" deoCategory="emap" id="20240324103724937" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="EmapService" bindingParameterId="EmapRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/eMap/UploadStripMap" triggerProviderId="TI-Outbound" triggerCategoryId="eMap" triggerId="UploadStripMap">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="eff5a113-6afe-4702-bfaf-8868b658c6a6" deoId="EmapUploadStripMap" deoCategory="emap" id="20240325220521477" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="EmapService" bindingParameterId="EmapRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                        <deoReference deoUuid="5c600687-fb9c-37f4-950b-173e0ae72783" deoId="EmapUploadStripMapXml" deoCategory="emap" id="20241010084933582" asynchron="false" stopOnError="true" execute="false" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="EmapService" bindingParameterId="EmapRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="debug" path="debug\EMAP_UploadStripMapTest" version="1" type="GROOVY" id="EMAP_UploadStripMapTest" uuid="b21c232b-d4a7-4681-9224-c0456eb10476"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="emap" path="emap/EmapGetApiVersion" version="1" type="GROOVY" id="EmapGetApiVersion" uuid="4ecf4e1c-8ede-4535-a5a8-b5ae7c9537d6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="emap" path="emap/EmapGetStripMapInfo" version="1" type="GROOVY" id="EmapGetStripMapInfo" uuid="5028a7c0-9c6a-499f-b0fc-0c7adfced611"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/EMAP_GetStripMapInfo" version="1" type="GROOVY" id="EMAP_GetStripMapInfo" uuid="48d22889-b607-483e-8e9c-84cf903e4d81"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="emap" path="emap/EmapGetLotStripMapInfo" version="1" type="GROOVY" id="EmapGetLotStripMapInfo" uuid="b90b6a43-c328-45b3-9e90-f3de42e21456"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/EMAP_GetLotStripMapInfo" version="1" type="GROOVY" id="EMAP_GetLotStripMapInfo" uuid="4244279d-03b7-4f55-87fd-66790b4df629"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="emap" path="emap/EmapGetStripBinCodes" version="1" type="GROOVY" id="EmapGetStripBinCodes" uuid="d82081cc-ac4b-4fab-8df3-47d5a7880802"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="emap" path="emap/EmapGetLotStripBinCodes" version="1" type="GROOVY" id="EmapGetLotStripBinCodes" uuid="b94ea82c-bd0a-435c-a6f2-e62f6ed3ce81"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate\EMAP_GetStripBinCodes" version="1" type="GROOVY" id="EMAP_GetStripBinCodes" uuid="bd286b82-51d8-4269-94e9-34cffd34361a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/EMAP_GetLotStripBinCodes" version="1" type="GROOVY" id="EMAP_GetLotStripBinCodes" uuid="6b2143cc-b85a-4a27-a7e0-b2e8cba80880"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="emap" path="emap/EmapGetStripMap" version="1" type="GROOVY" id="EmapGetStripMap" uuid="e0484b82-93ad-47be-b537-2f86d96f269a"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/EMAP_GetStripMap" version="1" type="GROOVY" id="EMAP_GetStripMap" uuid="d58e1b04-9f4b-4295-945f-2e3d423eff1c"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="emap" path="emap/EmapSplitStrip" version="1" type="GROOVY" id="EmapSplitStrip" uuid="94b50f0f-0d8c-4604-bc08-2991ffc5de41"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/EMAP_SplitStrip" version="1" type="GROOVY" id="EMAP_SplitStrip" uuid="7117894b-bb5e-4cc1-a5bb-a6a74cffc14b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="emap" path="emap/EmapUploadStripMap" version="1" type="GROOVY" id="EmapUploadStripMap" uuid="eff5a113-6afe-4702-bfaf-8868b658c6a6"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/EMAP_GetApiVersion" version="1" type="GROOVY" id="EMAP_GetApiVersion" uuid="96662721-2b9e-4644-84fc-bcc670729134"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="emap" path="emap\EmapUploadStripMapXml" version="1" type="GROOVY" id="EmapUploadStripMapXml" uuid="5c600687-fb9c-37f4-950b-173e0ae72783"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="eap" path="eap/EapValidateStripMapAvailability" version="1" type="GROOVY" id="EapValidateStripMapAvailability" uuid="aba4657e-8a26-4b5e-be1d-2412504a017f"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsHandleS14F1GetAttributeData" version="1" type="GROOVY" id="SecsHandleS14F1GetAttributeData" uuid="dc082f58-5dc5-44c1-8384-f46b0e30c084"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="secs" path="secs\SecsHandleS6F11EventReportEmap" version="1" type="GROOVY" id="SecsHandleS6F11EventReportEmap" uuid="0e2c779d-a9ef-39e7-853a-80ac19be44bb"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

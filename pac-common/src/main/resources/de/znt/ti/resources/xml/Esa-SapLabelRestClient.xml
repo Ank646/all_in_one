@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+    <context:annotation-config />
+    <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+    <!-- REST Client ESA -->
+    <bean class="de.znt.pac.services.ServiceRegistration">
+        <constructor-arg name="service">
+            <bean class="de.znt.services.sapLabel.SapLabelServiceImpl">
+                <constructor-arg name="restClient">
+                    <bean id="" class="de.znt.services.restclient.TiRestClientServiceImpl">
+                        <constructor-arg name="serviceName" value="SapLabelRestClient" />
+                        <constructor-arg name="baseUrl" value="${SapLabelClient.BaseUrl:https://sapgwpre.itg.ti.com/sap/opu/odata/TXN/GW_AUTO_COMBINE_SRV/LotSet}" />
+
+                        <property name="connectionTimeoutMillis" value="${SapLabelClient.ConnectionTimeoutMillis:10000}" />
+                        <property name="readTimeoutMillis" value="${SapLabelClient.ReadTimeoutMillis:10000}" />
+                        <property name="httpRequestHeaderAccept" value="${SapLabelClient.HttpRequestHeaderAccept:*/*}" />
+                        <property name="httpRequestHeaderAcceptCharset" value="${SapLabelClient.HttpRequestHeaderAcceptCharset:UTF-8}" />
+
+                        <!-- In case the server ignores "httpRequestHeaderAcceptCharset" the client can be told how to handle the response data: -->
+                        <property name="httpResponseDataEncoding" value="${SapLabelClient.HttpResponseDataEncoding:UTF-8}" />
+
+                        <property name="httpsHostnameVerificationEnabled" value="${SapLabelClient.httpsHostnameVerificationEnabled:false}"/>
+                        <property name="checkBaseUrl" value="${SapLabelClient.CheckBaseUrl:true}" />
+                    </bean>
+                </constructor-arg>
+            </bean>
+        </constructor-arg>
+
+        <constructor-arg name="interfaceClass" value="de.znt.services.sapLabel.SapLabelService" />
+        <constructor-arg name="timeoutInSeconds" value="${SapLabelClient.TimeoutInSeconds:60}" />
+    </bean>
+</beans>

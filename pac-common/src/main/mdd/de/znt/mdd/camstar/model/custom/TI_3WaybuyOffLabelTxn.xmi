@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0"
+	xmlns:xmi="http://www.omg.org/XMI"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore"
+    package="de.znt.camstar.custom.service" name="TI_3WaybuyOffLabelTxn">
+	<__service __serviceType="TI_3WaybuyOffLabelTxn">
+		<__inputData>
+			<parameter  name="Box2DLabel" optional="true"/>
+			<parameter  name="BoxChildLotSummary2DLabel" optional="true"/>
+			<parameter  name="BoxCustomer2DLabel" optional="true"/>
+			<parameter  name="BoxQty"/>
+			<parameter  name="BoxSAPLPN"/>
+			<parameter  name="BoxSMSLotId"/>
+			<parameter  name="BoxSTCWithID" optional="true"/>
+			<parameter  name="ChildSummaryBoxSTCWithID" optional="true"/>
+			<node name="Container">
+				<parameter name="__name" />
+			</node>
+			<parameter  name="CustomerBoxSTCWithID" optional="true"/>
+			<node name="Employee">
+				<parameter name="__name" />
+			</node>
+			<node name="Factory">
+				<parameter name="__name" />
+			</node>
+			<parameter  name="LotInFormOf"/>
+			<parameter  name="NoofSet" optional="true"/>
+			<parameter  name="PackingOwner"/>
+			<parameter  name="ReelPerBox"/>
+			<parameter  name="SMSLot"/>
+			<nodeList name="TI_3WayPackLabelDetails" optional="true">
+      	        <__listItem>
+        	        <parameter name="CHILDSUMMARY2DLABEL" optional="true" />
+        	        <parameter name="ChildSummarySTCWithID" optional="true" />
+			        <parameter name="CUSTOMER2DLABEL" optional="true" />
+			        <parameter name="CustomerSTCWithID" optional="true" />
+			        <parameter name="MBB2DLabel" optional="true" />
+				    <parameter name="MBBChildLotSummary2DLabel" optional="true" />
+				    <parameter name="MBBChildSummarySTCWithID" optional="true" />
+				    <parameter name="MBBCustomer2DLabel" optional="true" />
+				    <parameter name="MBBCustomerSTCWithID" optional="true" />
+				    <parameter name="MBBQty" optional="true" />
+				    <parameter name="MBBSAPLPN" optional="true" />
+				    <parameter name="MBBSMSLotID" optional="true" />
+				    <parameter name="MBBSTCWithID" optional="true" />
+				    <parameter name="ESDLOT" optional="true" />
+				    <parameter name="RailQty" optional="true" />
+				    <parameter name="SAPLPN" optional="true" />
+				    <parameter name="SMSLotID" optional="true" />
+				    <parameter name="STCWithID" optional="true" />
+				    <parameter name="TI_2DLabel" optional="true" />
+				    <parameter name="TI_PackLabelBuyOffState" optional="true" />
+      	        </__listItem>
+    	    </nodeList>
+    	    <parameter  name="TI_PackLabelBuyOffState" optional="true"/>
+		</__inputData>
+		<__execute />
+		<__requestData>
+			<parameter name="CompletionMsg" />
+			<parameter name="ACEMessage" />
+			<parameter name="ACEStatus" />
+		</__requestData>
+		<__responseData>
+			<parameter name="CompletionMsg" />
+			<parameter name="ACEMessage" />
+			<parameter name="ACEStatus" />
+		</__responseData>
+	</__service>
+</camstarNs:ServiceDefinition>

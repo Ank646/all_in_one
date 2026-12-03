@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/OEU/SendEventDetails" triggerProviderId="TI-Outbound" triggerCategoryId="OEU" triggerId="SendEventDetails">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="a8c0e8d1-f733-4c5b-90ab-f5135b93796b" deoId="OeuSendEventDetails" deoCategory="oeu" id="20240327150037224" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="OeuService" bindingParameterId="OeuService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="EquipmentEvent" bindingParameterId="EquipmentEvent" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="MappingManager" bindingParameterId="MappingManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/OEU/SendAlarmDetails" triggerProviderId="TI-Outbound" triggerCategoryId="OEU" triggerId="SendAlarmDetails">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="dc5d4c17-acee-41c1-a454-f61da5aed68b" deoId="OeuSendAlarmDetails" deoCategory="oeu" id="20240327151837305" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="OeuService" bindingParameterId="OeuService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+<inputBindingParameterDefinition id="EquipmentEvent" bindingParameterId="EquipmentEvent" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/OEU/SendOfflineEventDetails" triggerProviderId="TI-Outbound" triggerCategoryId="OEU" triggerId="SendOfflineEventDetails">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="4b98abef-b617-464e-84cc-d3df251c706e" deoId="OeuSendOffLineEventDetails" deoCategory="oeu" id="20240722175241944" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="OeuService" bindingParameterId="OeuService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="Equipment" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="Timer/Period [minutes]/10 minutes" triggerProviderId="Timer" triggerCategoryId="Period [minutes]" triggerId="10 minutes">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="9407ee01-a97e-404f-b51d-1cb9a24271a9" deoId="OeuSendIntervalEventDetails" deoCategory="oeu" id="20240801224113939" asynchron="false" stopOnError="false" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="TiOutbound" bindingParameterId="TI-Outbound_EQUIPMENT" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="OeuService" bindingParameterId="OeuService:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Equipment" bindingParameterId="SECS:Equipment" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="MappingManager" bindingParameterId="MappingManager:Manager" bindingParameterSource="GLOBAL"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions/>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/OEU_SendEvent" version="1" type="GROOVY" id="OEU_SendEvent" uuid="263c4fe2-b224-4283-9ec6-a95c72355f05"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="oeu" path="oeu/OeuSendEventDetails" version="1" type="GROOVY" id="OeuSendEventDetails" uuid="a8c0e8d1-f733-4c5b-90ab-f5135b93796b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/OEU_SendAlarm" version="1" type="GROOVY" id="OEU_SendAlarm" uuid="71d86578-3d67-4fef-9577-c218f928fde2"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="oeu" path="oeu/OeuSendAlarmDetails" version="1" type="GROOVY" id="OeuSendAlarmDetails" uuid="dc5d4c17-acee-41c1-a454-f61da5aed68b"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="oeu" path="oeu/OeuSendOffLineEventDetails" version="1" type="GROOVY" id="OeuSendOffLineEventDetails" uuid="4b98abef-b617-464e-84cc-d3df251c706e"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="delegate" path="delegate/OEU_SendOfflineEventDetails" version="1" type="GROOVY" id="OEU_SendOfflineEventDetails" uuid="015ed961-c021-442a-9351-045420b2e5e5"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="oeu" path="oeu/OeuSendIntervalEventDetails" version="1" type="GROOVY" id="OeuSendIntervalEventDetails" uuid="9407ee01-a97e-404f-b51d-1cb9a24271a9"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

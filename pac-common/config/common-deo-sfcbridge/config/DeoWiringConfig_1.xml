@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DeoJaxbResourceHandler name="App" version="3">
+    <deoWiringSet>
+        <deoWirings>
+            <deoWiring id="TI-Outbound/SfcBridge/Validate" triggerProviderId="TI-Outbound" triggerCategoryId="SfcBridge" triggerId="Validate">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="16e48355-2199-486b-b327-57ee69563de0" deoId="ValidationControl_Validate" deoCategory="sfc_bridge" id="20260427094011641" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SfcBridgeService" bindingParameterId="SfcBridgeRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+            <deoWiring id="TI-Outbound/SfcBridge/LeadframeCheck" triggerProviderId="TI-Outbound" triggerCategoryId="SfcBridge" triggerId="LeadframeCheck">
+                <deoReferenceSequence>
+                    <deoReferences>
+                        <deoReference deoUuid="01fd9264-6d14-40a1-a441-6f0a614a4645" deoId="ValidationControl_DALFCheck" deoCategory="sfc_bridge" id="20260520095855632" asynchron="false" stopOnError="true" execute="true" shared="false" owner="App" manipulated="false">
+                            <inputBindingParameterDefinitions>
+<inputBindingParameterDefinition id="Logger" bindingParameterId="Logger" bindingParameterSource="DEO"/>
+<inputBindingParameterDefinition id="SfcBridgeService" bindingParameterId="SfcBridgeRestClient:Service" bindingParameterSource="GLOBAL"/>
+<inputBindingParameterDefinition id="Parameters" bindingParameterId="Parameters" bindingParameterSource="TRIGGER"/>
+                            </inputBindingParameterDefinitions>
+                            <resultBindingParameterDefinitions>
+<resultBindingParameterDefinition id="Result" bindingParameterId="Results" bindingParameterSource="TRIGGER"/>
+                            </resultBindingParameterDefinitions>
+                            <bindingParameters/>
+                            <_manipulated>false</_manipulated>
+                        </deoReference>
+                    </deoReferences>
+                </deoReferenceSequence>
+                <deoErrorReferenceSequence>
+                    <deoReferences/>
+                </deoErrorReferenceSequence>
+            </deoWiring>
+        </deoWirings>
+        <globalBindingParameters/>
+    </deoWiringSet>
+    <deoDefinitionSet>
+        <deoDefinitions>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sfc_bridge" path="sfc_bridge/ValidationControl_Validate" version="1" type="GROOVY" id="ValidationControl_Validate" uuid="16e48355-2199-486b-b327-57ee69563de0"/>
+            <deoDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="DeoScript" category="sfc_bridge" path="sfc_bridge\ValidationControl_DALFCheck" version="1" type="GROOVY" id="ValidationControl_DALFCheck" uuid="01fd9264-6d14-40a1-a441-6f0a614a4645"/>
+        </deoDefinitions>
+    </deoDefinitionSet>
+</DeoJaxbResourceHandler>

@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0"
+	xmlns:xmi="http://www.omg.org/XMI"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore"
+    package="de.znt.camstar.custom.service" name="DocumentSets">
+	<__service __serviceType="GUIUtility">
+		<__inputData>
+			<node name="Container">
+				<parameter name="__name" />
+			</node>
+		</__inputData>
+		<__execute />
+		<__requestData>
+			<parameter name="CompletionMsg" />
+			<node name="DocumentSets" optional="true" >
+				<parameter name="Document" />
+				<parameter name="DocumentBrowseMode" />
+				<parameter name="DocumentSet" />
+				<parameter name="Identifier" />
+				<parameter name="SourceObjectName" />
+				<parameter name="SourceObjectRevision" />
+				<parameter name="SourceObjectType" />
+			</node>
+		</__requestData>
+		<__responseData>
+			<parameter name="CompletionMsg" />
+			<nodeList name="DocumentSets">
+				<__listItem name="DocumentSetDetails">
+					<node name="__parent">
+						<parameter name="__Id" />
+					</node>
+					<parameter name="__Id" />
+					<node name="Document">
+						<parameter name="__name" />
+						<parameter name="__rev" />
+						<parameter name="__useROR" />
+						<parameter name="__Id" />
+					</node>
+					<parameter name="DocumentBrowseMode"  />
+					<node name="DocumentSet" >
+						<parameter name="__name" />
+						<parameter name="__Id" />
+					</node>
+					<parameter name="Identifier"  />
+					<parameter name="SourceObjectName"  />
+					<parameter name="SourceObjectRevision"  />
+					<parameter name="SourceObjectType"  />
+				</__listItem>
+			</nodeList>
+        </__responseData>
+    </__service>
+</camstarNs:ServiceDefinition>

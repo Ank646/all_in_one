@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+    <context:annotation-config />
+    <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+    <bean class="de.znt.pac.services.ServiceRegistration">
+        <constructor-arg name="service">
+            <bean class="de.znt.services.nontw.NonTestWareSoapServiceImpl" lazy-init="true">
+                <constructor-arg name="name" value="NonTestWareSoapService"/>
+                <constructor-arg name="url" value="${NonTestWareSoapService.Url:http://localhost:8088/mockTIEMRemotingSoap?WSDL}"/>
+            </bean>
+        </constructor-arg>
+        <constructor-arg name="interfaceClass" value="de.znt.services.nontw.NonTestWareSoapService"/>
+        <constructor-arg name="timeoutInSeconds" value="${NonTestWareSoapService.TimeoutInSeconds:60}"/>
+        <constructor-arg name="failOnError" value="false" />
+        <property name="initializeAsynchronous" value="${NonTestWareSoapService.InitializeAsynchronous:true}" />
+    </bean>
+
+    <!-- TI_DEV: comment off following shared DEO registration when modifying NonTestWare common wiring -->
+    <bean class="de.znt.pac.deo.SharedDeoResourceHandlerRegistration">
+        <property name="deoResourceHandler">
+            <bean id="SharedDeoClasspathResourceHandler" abstract="true" class="de.znt.pac.deo.jaxb.DeoJaxbResourceHandler">
+                <constructor-arg name="name" value="nontestware" />
+                <constructor-arg name="resourceConnector">
+                    <bean class="de.znt.pac.deo.connector.DeoResourceConnectorImpl" init-method="initialize">
+                        <constructor-arg name="source" value="${NonTestWare.SharedDeoResourceHandler.Source:classpath:de.znt.discretemfg.CommonConfig}" />
+                        <constructor-arg name="basePath" value="common-deo-nontestware" />
+                    </bean>
+                </constructor-arg>
+                <constructor-arg name="loadWirings" value="${NonTestWare.SharedResource.LoadWirings:true}"/>
+                <property name="usePreCompiledClass" value="true"/>
+            </bean>
+        </property>
+    </bean>
+</beans>

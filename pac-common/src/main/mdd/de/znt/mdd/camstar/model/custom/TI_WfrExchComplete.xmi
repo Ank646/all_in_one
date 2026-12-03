@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<camstarNs:ServiceDefinition xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camstarNs="http://www.znt.de/camstar"
+    xsi:schemaLocation="http://www.znt.de/camstar jar:file:/C:/temp/generator-cartridge-0.0.1-SNAPSHOT.jar!/metamodel/camstar.ecore"
+    package="de.znt.camstar.custom.service" name="TI_WfrExchComplete">
+
+    <__service __serviceType="TI_WfrExchComplete">
+        <__inputData>
+            <parameter name="ComputerName" />
+            <nameParameter name="Container" />
+            <parameter name="SelectionId" />
+            <parameter name="ServerName" />
+            <nameParameter name="WaferExchanger" />
+            <parameter name="WfrExchgerCancel" />
+            <nodeList name="ItemDetail">
+                <__listItem>
+                    <parameter name="SplitSequence" />
+                    <parameter name="ToContainerName" />
+                    <parameter name="ToWaferScribeNumber" />
+                    <parameter name="ToWaferSetID" />
+                    <parameter name="WaferNumber" />
+                    <parameter name="WaferScribeNumber" />
+                </__listItem>
+            </nodeList>
+            <nodeList name="SplitDetail">
+                <__listItem>
+                    <parameter name="SplitSequence" />
+                    <nameParameter name="ToCarrier" />
+                    <parameter name="ToContainerName" />
+                    <parameter name="ToWaferSetID" />
+                </__listItem>
+            </nodeList>
+        </__inputData>
+        <__execute />
+        <__requestData>
+            <parameter name="CompletionMsg" />
+        </__requestData>
+    </__service>
+</camstarNs:ServiceDefinition>

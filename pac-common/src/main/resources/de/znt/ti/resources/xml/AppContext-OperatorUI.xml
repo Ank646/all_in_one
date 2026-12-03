@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.2.xsd">
+
+    <context:annotation-config />
+    <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+    <!-- Define the list of ui pages that requires authentication, if undefined and requiredPermission is set then all ui pages will require authentication  -->
+<!--    <bean class="de.znt.pac.uiflow.registration.AuthenticatedTargetsRegistry">-->
+<!--        <constructor-arg name="authenticatedTargets">-->
+<!--            <array>-->
+<!--                <value>de.znt.pac.uiflow.pages.TiOperatorMainPage</value>-->
+<!--                <value>de.znt.pac.uiflow.pages.TiEquipmentSetupPage</value>-->
+<!--                <value>de.znt.pac.uiflow.pages.TiMaterialSetupPage</value>-->
+<!--            </array>-->
+<!--        </constructor-arg>-->
+<!--    </bean>-->
+
+    <bean class="de.znt.pac.uiflow.registration.TiVaadinUserInterfaceRegistration">
+        <constructor-arg name="userInterfaceModel">
+            <bean class="de.znt.pac.uiflow.model.TiUIModel">
+                <constructor-arg name="uiModelList">
+                    <array>
+                        <bean class="de.znt.pac.uiflow.model.TiUIModel" />
+                        <bean class="de.znt.pac.uiflow.model.TiTransactionMappingSetCreatorUIModel" />
+                    </array>
+                </constructor-arg>
+<!--                <property name="requiredPermission">-->
+<!--                    <bean class="de.znt.uiManager.UserInterfacePermission">-->
+<!--                        <constructor-arg name="name" value="operatorPermission" />-->
+<!--                    </bean>-->
+<!--                </property>-->
+            </bean>
+        </constructor-arg>
+        <constructor-arg name="navigationTargets">
+            <array>
+                <value>de.znt.pac.uiflow.pages.TiOperatorMainPage</value>
+                <!--<value>de.znt.pac.uiflow.pages.TiEquipmentSetupPage</value>-->
+                <!--<value>de.znt.pac.uiflow.pages.TiMaterialSetupPage</value>-->
+                <!--<value>de.znt.pac.uiflow.pages.TiTransactionMappingSetCreator</value>-->
+                <!--<value>de.znt.pac.uiflow.pages.TiRedirectPacUIServicePage</value>-->
+            </array>
+        </constructor-arg>
+        <property name="deoRegistrationClassExpression" value=".*(Ti.*)"/>
+        <property name="deoRegistrationPackageToScan" value="${VaadinUserInterfaceRegistration.OperatorUI.DeoRegistrationPackageToScan:de.znt.pac.uiflow.components,de.znt.pac.uiflow.pages}"/>
+    </bean>
+
+    <bean id="GUIMessageHandler" class="de.znt.pac.message.MessageLoggerImpl">
+        <constructor-arg value="MessageHandler" />
+    </bean>
+
+
+    <!--Register container state-->
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="MOVED_IN"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Moved In" />
+            </bean>
+        </property>
+    </bean>
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="TRACKED_IN"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Tracked In" />
+            </bean>
+        </property>
+    </bean>
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="TRACKED_OUT"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Tracked Out" />
+            </bean>
+        </property>
+    </bean>
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="MOVED_OUT"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Moved Out" />
+            </bean>
+        </property>
+    </bean>
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="ABORTED"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Aborted" />
+            </bean>
+        </property>
+    </bean>
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="PROCESSING"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Processing" />
+            </bean>
+        </property>
+    </bean>
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="COMPLETED"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Completed" />
+            </bean>
+        </property>
+    </bean>
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="ONHOLD"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Hold" />
+            </bean>
+        </property>
+    </bean>
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="ERROR"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Error" />
+            </bean>
+        </property>
+    </bean>
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="START_READY"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Start Ready" />
+            </bean>
+        </property>
+    </bean>
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="TRACK_OUT"/>
+        <property name="parameter">
+            <bean class="de.znt.discretemfg.domainobject.material.TiContainerState" factory-method="valueOf">
+                <constructor-arg name="state" value="Track Out" />
+            </bean>
+        </property>
+    </bean>
+</beans>

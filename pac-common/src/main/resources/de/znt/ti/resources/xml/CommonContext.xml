@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+                        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+	<context:annotation-config />
+	<bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+
+	<!-- ProcessJob manager to generate process jobs -->
+	<bean id="TiProcessJobManager" class="de.znt.discretemfg.domainobject.job.TiProcessJobManager">
+		<property name="jobHistoryMaxDays" value="${tiprocessjobmanager.jobhistorymaxdays:5}" />
+		<property name="jobHistoryCnt" value="${tiprocessjobmanager.jobhistorycnt:10}" />
+	</bean>
+	<bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+		<property name="name" value="TiProcessJobManager:manager" />
+		<property name="parameter" ref="TiProcessJobManager" />
+	</bean>
+
+	<bean class="de.znt.pac.mapping.schemaregistration.RuntimeSchemaRegistration">
+		<constructor-arg name="classes">
+			<array>
+				<value>de.znt.discretemfg.domainobject.job.TiProcessJob</value>
+				<value>de.znt.discretemfg.domainobject.material.TiContainer</value>
+			</array>
+		</constructor-arg>
+	</bean>
+
+	<!-- TIMSCommand manager to generate process jobs -->
+	<bean id="TIMSCommandManager" class="de.znt.discretemfg.domainobject.TIMSCommand.TIMSCommandManager">
+		<property name="commandHistoryMaxDays" value="${timscommandmanager.commandhistorymaxdays:5}" />
+		<property name="commandHistoryCnt" value="${timscommandmanager.commandhistorycnt:10}" />
+	</bean>
+	<bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+		<property name="name" value="TIMSCommandManager:manager" />
+		<property name="parameter" ref="TIMSCommandManager" />
+	</bean>
+
+	<bean class="de.znt.pac.mapping.schemaregistration.RuntimeSchemaRegistration">
+		<constructor-arg name="classes">
+			<array>
+				<value>de.znt.discretemfg.domainobject.TIMSCommand.TIMSCommand</value>
+			</array>
+		</constructor-arg>
+	</bean>
+
+	<!-- Register UI pop up listener -->
+	<bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+		<property name="name" value="PacUIPopup"/>
+		<property name="parameter">
+			<bean class="de.znt.pac.uiflow.components.popup.PacUIPopup" />
+		</property>
+	</bean>
+
+	<!-- Register close UI pop up listener -->
+	<bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+		<property name="name" value="ClosePacUIPopup"/>
+		<property name="parameter">
+			<bean class="de.znt.pac.uiflow.components.popup.ClosePacUIPopup" />
+		</property>
+	</bean>
+
+	<!-- Register waferExchanger UI action listener -->
+	<bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+		<property name="name" value="WaferExchangerPacUIAction"/>
+		<property name="parameter">
+			<bean class="de.znt.pac.uiflow.components.popup.WaferExchangerPacUIAction" />
+		</property>
+	</bean>
+
+	<!-- Register PacUiEvent UI action listener -->
+	<bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+		<property name="name" value="PacUIEvent"/>
+		<property name="parameter">
+			<bean class="de.znt.pac.uiflow.components.popup.PacUIEvent" />
+		</property>
+	</bean>
+
+    <!-- Optional: Global parameter registration 
+    1. Define property name
+    2. Define type e.g. java.lang.String
+    3. Define property replacement key and configure key:value in application.properties or zam deployment descriptor
+    
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="YourPropertyName"/>
+        <property name="className" value="java.lang.String"/>
+        <property name="parameter" value="${Property.Replacement}"/>
+    </bean>
+    -->
+
+    <!-- Optional: Register custom specific domain object managers
+    1. Define manager name
+    2. Define bean reference in parameter property
+    3. Define manager bean with the same id as the parameter property
+
+    <bean class="de.znt.pac.deo.DeoGlobalParameterRegistration">
+        <property name="name" value="ManagerName:Manager" />
+        <property name="parameter" ref="ManagerName" />
+    </bean>
+    <bean id="ManagerName" class="de.znt.pac.domainobject.package.ManagerClass" />
+     -->
+
+    <!-- Required by WebUiSpecificationValidation (loaded via ModelingValidation.xml when Pac.ExecutionMode=Modeling) -->
+    <bean class="de.znt.pac.rest.server.icon.IconRestApiSpringConfiguration"/>
+
+</beans>
