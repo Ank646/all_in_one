@@ -1,0 +1,1050 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<html>
+	<head>
+		<style>
+body {
+    text-align: left;
+    font-size: 14px;
+    font-family: Arial;
+    font-weight: normal;
+}
+
+h1 {
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+h2 {
+    text-align: left;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+
+table {
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    border: 1px solid #000000;
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+
+
+td,th {
+    padding: 5px;
+    border: 1px solid #000000;
+}
+
+td {
+    vertical-align: middle;
+    text-align: left;
+    font-size: 12px;
+    font-weight: normal;
+    color: #000000;
+}
+
+
+th {
+    background-color: #A4A4A4;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+tr:nth-child(odd) {
+    background-color: #e5e5e5;
+}
+
+tr:nth-child(even) {
+    background-color: #ffffff;
+}		</style>
+		<title>Release notes for PAC delivery 22.2</title>
+	</head>
+	
+			<h1>Release notes for PAC delivery 22.2.3</h1>
+		<h2>Release notes for PAC</h2>
+		<table>
+			<tr>
+				<th width="5%">Id</th>
+				<th width="10%">Components</th>
+				<th width="30%">Summary</th>
+				<th width="50%">Release Notes</th>
+			</tr>
+			<tr>
+				<td>PAC-6129</td>
+				<td>
+pac-engdb<br/>				</td>
+				<td>Deadlock (MSSQL error 1205) on EngDB Queue when opening the EngDB UI</td>
+				<td>
+Opening the EngDB UI could show a database deadlock error (MSSQL error 1205). The UI reads on the EngDB queue conflicted with the loader writing to the same data. The UI now reads the queue without taking locks to prevent the deadlock.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-6125</td>
+				<td>
+pac-web<br/>				</td>
+				<td>Fix Vaadin session cleanup problem</td>
+				<td>
+Fixed an issue where the Vaadin session cleanup did not work. The Vaadin handler is now scanned by the Jetty session cleanup mechanism.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-6113</td>
+				<td>
+pac-rest-api<br/>				</td>
+				<td>Improved domain object JSON deserialization does not work correctly</td>
+				<td>
+Fixed an issue where domain objects whose properties have nested substructures (names containing the separator character) were not reconstructed correctly when loaded from a JSON representation. After converting the JSON back into a domain object, those values were no longer available.<br/>				</td>
+			</tr>
+		</table>
+		<h2>Release notes for PAC-DMM</h2>
+		<table>
+			<tr>
+				<th width="5%">Id</th>
+				<th width="10%">Components</th>
+				<th width="30%">Summary</th>
+				<th width="50%">Release Notes</th>
+			</tr>
+			<tr>
+				<td>DMFG-1024</td>
+				<td>
+dmm-application-template<br/>dmm-common-template<br/>dmm-engdb-service<br/>dmm-engdbloader-template<br/>dmm-runtime<br/>module-dmm<br/>				</td>
+				<td>Create DMM version 22.2.3</td>
+				<td>
+Created  DMM version 22.2.3 using PAC 22.2.3.<br/>				</td>
+			</tr>
+		</table>
+		<h2>Release notes for PAC-CM</h2>
+		<table>
+			<tr>
+				<th width="5%">Id</th>
+				<th width="10%">Components</th>
+				<th width="30%">Summary</th>
+				<th width="50%">Release Notes</th>
+			</tr>
+			<tr>
+				<td>PMC-1994</td>
+				<td>
+pmc-web<br/>				</td>
+				<td>Make powershell argument configurable</td>
+				<td>
+Adjusted PowerShell processes that are used for PAC instance scanning:&#xd;<br/> - Add arguments -NoProfile, -NonInteractive, -NoLogo&#xd;<br/> - Made arguments configurable: app.process-finder.windows.powershell-arguments&#xd;<br/> - Reduced default rate: 3s -> 5s (only relevant for processes started without PAC-CM, e.g. via an IDE)&#xd;<br/> - Made scan rate configurable, e.g.: app.process-finder.scan-rate: 3s<br/>				</td>
+			</tr>
+		</table>	
+	
+	<body>
+		<h1>Release notes for PAC delivery 22.2</h1>
+		<h2>Release notes for PAC</h2>
+		<table>
+			<tr>
+				<th width="5%">Id</th>
+				<th width="10%">Components</th>
+				<th width="30%">Summary</th>
+				<th width="50%">Release Notes</th>
+			</tr>
+			<tr>
+				<td>PAC-5942</td>
+				<td>
+pac-esa-insightshub<br/>pac-esa-mqtt<br/>				</td>
+				<td>PAC fails to start when default charset is x_windows-950</td>
+				<td>
+MQTT and InsightsHub ESA now use UTF-8 as the default value charset in PAC-CM. This fixed an issue where PAC-CM could not start a PAC when the Windows display language is set to Mandarin.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5918</td>
+				<td>
+pac-zar-amq<br/>				</td>
+				<td>Upgrade activemq ZAR to 6.2.7</td>
+				<td>
+The ActiveMQ broker deployed with PAC has been upgraded to version 6.2.7.&#xd;<br/>&#xd;<br/>The following security hardenings were implemented:&#xd;<br/>- Do not support regular users in standard deployments anymore. This is accordance with ActiveMQ 6.2.7.&#xd;<br/>- Access to the Web Console has been restricted to admin users&#xd;<br/>- Access to the /api path has been restricted to admin users&#xd;<br/>- The default password for the admin user has been changed<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5894</td>
+				<td>
+pac-esa-jhdnc<br/>				</td>
+				<td>Upgrade JH DNC ESA to DNC version 1.7.9</td>
+				<td>
+The JH DNC ESA now supports DNC version 1.7.9<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5866</td>
+				<td>
+pac-esa-jms<br/>				</td>
+				<td>Improve ServiceException diagnostic information for JmsInterface sendRequest() </td>
+				<td>
+When one of the JmsInterface.sendRequest() method calls fails with a timeout,  the ServiceException diagnostic information contains now the service name, destination, and correlationId.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5841</td>
+				<td>
+pac-core<br/>				</td>
+				<td>EquipmentDetails does not show equipment with more than 50 properties</td>
+				<td>
+Fixed a bug where an exception occurred when more than 50 properties were attached to an equipment.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5839</td>
+				<td>
+pac-esa-file<br/>				</td>
+				<td>Implement parallel file transfer support in CIFS ESA</td>
+				<td>
+A new implementation of the FileService ESA using SMB 2 and 3 was added to PAC.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5835</td>
+				<td>
+pac-esa-jms<br/>				</td>
+				<td>Migrate to Jakarta messaging API</td>
+				<td>
+Migrated the Java Message Service (JMS) API from javax.jms to jakarta.jms.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5823</td>
+				<td>
+pac-core<br/>pac-deo<br/>pac-engdb<br/>pac-mapping<br/>pac-web<br/>				</td>
+				<td>Update annotation API to Jakarta</td>
+				<td>
+API Upgrade: Migrated from the legacy javax.annotation API to the Jakarta Annotations API (jakarta.annotation), including the namespace change from javax.* to jakarta.*.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5817</td>
+				<td>
+pac-esa-cifs<br/>				</td>
+				<td>FilePoller throws exception when relativeDir="" and traverseDirectories="true"</td>
+				<td>
+Avoid NPE when configuring the poller with an empty relative directory and traversing directories.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5810</td>
+				<td>
+pac-esa-opcua<br/>				</td>
+				<td>Improve feedback for missing OpcUaServer component prefix </td>
+				<td>
+When an OPC UA schema is loaded during PAC start, then missing or erroneous 'Root/Objects' prefixes in schema component names are added or fixed.&#xd;<br/>Additionally, when a user edits the OPC UA schema in PAC-CM, a component is flagged with an error if its name does not start with 'Root/Objects'. Also, if an item's node identifier is missing or the node identifier's value and type do not match, an error is shown.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5807</td>
+				<td>
+pac-esa-cifs<br/>				</td>
+				<td>Smbv2PollerTimeEventListener removes slashes from directories</td>
+				<td>
+Now, the share name prefix is only removed from the very beginning of a file path.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5802</td>
+				<td>
+pac-esa-rabbitmq<br/>				</td>
+				<td>No possibility to set static replyTo queue in RabbitMQ ESA</td>
+				<td>
+When a request message is sent and the 'replyTo' queue of the RmqMessage instance is set, then the 'replyTo' queue acts as the target reply queue to which a responder must address its reply message.&#xd;<br/>When no 'replyTo' queue has been set, then the behavior is like before, i.e., an automatically created queue acts as the target reply queue for the reply message.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5800</td>
+				<td>
+pac-all<br/>				</td>
+				<td>Replace Xalan XSLT transformer with Saxon-HE</td>
+				<td>
+Replaced the default implementation of the PAC XSLT Transformer from Xalan to Saxon-HE.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5778</td>
+				<td>
+pac-esa-comm<br/>pac-esa-mapping<br/>pac-esa-modbus<br/>pac-esa-mtconnect<br/>pac-esa-secs<br/>pac-esa-sics<br/>pac-esa-tcpudp<br/>pac-esa-winrc<br/>pac-rest-api<br/>				</td>
+				<td>Migrate from JAXB 2.x to Jakarta XML Binding 3.x/4.x</td>
+				<td>
+Replaced the javax.xml.bind:jaxb-api dependency with jakarta.xml.bind:jakarta.xml.bind-api and migrate all imports from javax.xml.bind.* to jakarta.xml.bind.*.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5752</td>
+				<td>
+pac-esa-base<br/>				</td>
+				<td>Expose ESA Connection state monitoring values as numeric</td>
+				<td>
+A monitoring value 'stateNumeric' was added, which &#xd;<br/>holds a numeric value representing an ESA's connection state.&#xd;<br/>A value of 1 means the ESA is connected to its external system.&#xd;<br/>A value of 0 means the ESA is not connected to its external system.&#xd;<br/>&#xd;<br/>The new monitoring value is an addition to the already existing 'state' monitoring value, which holds a string representing the ESA's connection state.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5749</td>
+				<td>
+pac-esa-opcua<br/>				</td>
+				<td>Support direct schema import from OPC UA server</td>
+				<td>
+The ESA command 'Import information model to schema' was added to the OPC UA Client ESAs. This command imports all variable nodes of the OPC UA server's address space and creates or updates the OPC UA schema of the client ESA.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5736</td>
+				<td>
+pac-mapping<br/>				</td>
+				<td>Support custom schema item groups</td>
+				<td>
+For custom schemas, it is now possible to extend the base schema item group with additional attributes.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5735</td>
+				<td>
+pac-esa-focas<br/>				</td>
+				<td>Add CNC_RDOPMSG3 in Focas Service</td>
+				<td>
+Added cnc_rdopmsg3 method in the ESA to read operator messages.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5734</td>
+				<td>
+pac-esa-secs<br/>				</td>
+				<td>Allow DeterminateDeviceId to be configured via ESA descriptors</td>
+				<td>
+The ESA configuration templates for the SECS  were extended with an option to specify whether the device IDs of incoming SECS messages must match the configured device IDs.&#xd;<br/>&#xd;<br/>This change is only available for schema-based ESAs. It was not applied to the legacy ESA templates.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5726</td>
+				<td>
+pac-mapping<br/>				</td>
+				<td>Enhance default date - string conversion</td>
+				<td>
+Added implicit conversion between strings and dates with ISO 8601 format support.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5724</td>
+				<td>
+pac-core<br/>				</td>
+				<td>DuplicateItemException exists twice in different packages</td>
+				<td>
+Removed 'de.znt.pac.DuplicateItemException' and replaced with 'de.znt.util.exception.DuplicateItemException*.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5722</td>
+				<td>
+pac-esa-camstar<br/>				</td>
+				<td>Camstar service call retry must be done with new request object</td>
+				<td>
+If a Camstar service request fails with error code "3080193" (Invalid Session Error), and the session mode is enabled for the Camstar ESA, a retry is attempted using the same request object. The request object also stored the previous response data in its XML structure, which caused an error in Camstar (Invalid XML Node).&#xd;<br/>Now, the response data is removed from the request object's XML structure before it is used for another request attempt.&#xd;<br/>&#xd;<br/>This behavior was changed in class "de.znt.services.camstar.CamstarServiceBaseImpl", so all Camstar ESA flavors are affected:&#xd;<br/>- "de.znt.services.camstar.electronicsuite.CamstarServiceImpl"&#xd;<br/>- "de.znt.services.camstar.manufacturing.CamstarServiceImpl"&#xd;<br/>- "de.znt.services.camstar.semisuite.CamstarServiceImpl"<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5721</td>
+				<td>
+pac-esa-rest<br/>				</td>
+				<td>Create logger for each REST-Server Endpoint</td>
+				<td>
+Create different logger for each Rest-Server Endpoint. The Logger pattern is: de.znt.services.restserver.EndpointTrigger."serviceName"."REST Method"/"Server endpoint"<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5717</td>
+				<td>
+pac-esa-focas<br/>				</td>
+				<td>Extend FOCAS ESA</td>
+				<td>
+The FOCAS ESA was extended with the ability to verify a local program against a program in the CNC's background folder. Also, support for reading parameters with cnc_rdparam has been added as an addition to the already existing cnc_rdparam3 function.&#xd;<br/>&#xd;<br/>Note: Support for program verification against an arbitrary directory is not possible, as the 64-bit FOCAS library's cnc_vrfstart4 function always returns an error.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5716</td>
+				<td>
+pac-esa-opcua<br/>				</td>
+				<td>Add NumericRange support for OpcUa MonitoredDataItems to PAC-CM</td>
+				<td>
+OpcUaSubscription does now support setting a numeric range. The numeric range is applied to all MonitoredDataItems which have an 'Array' external type.&#xd;<br/>The numeric range is specified by '&lt;index>' or '&lt;beginIndex>:&lt;endIndex>' (e.g. '3' or '2:4')<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5710</td>
+				<td>
+pac-engdb<br/>				</td>
+				<td>Database deadlocks occurred at EngDB loader</td>
+				<td>
+Fixed recurring deadlocks in LoaderQueue processing that occurred only with MSSQL by combining the queue entry selection and status update into a single SQL statement.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5700</td>
+				<td>
+pac-mapping<br/>pac-web<br/>				</td>
+				<td>Format inconsistency for type Date in TesterPageSchema</td>
+				<td>
+The date time format is now based on ISO 8601, and is now accepted when editing TesterPageSchemaItems of type Date in PAC-CM.&#xd;<br/>In the Web UI, TesterPageSchemaItems (TesterParameter) of type Date are now rendered as a DateTimePicker component instead of a TextField.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5666</td>
+				<td>
+pac-deo<br/>				</td>
+				<td>DeoTrigger annotation should specify target</td>
+				<td>
+The "@DeoTrigger" annotation now has a target limitation for methods.&#xd;<br/>This means that the annotation can no longer be placed on class level by accident.&#xd;<br/>Nevertheless, "@DeoTrigger" annotations can still be used inside of "@DeoCategory" annotations.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5658</td>
+				<td>
+pac-esa-mqtt<br/>				</td>
+				<td>Response topic of MqttMsg cannot be used for values other than ESA's default</td>
+				<td>
+The possibility to set the response topic on MqttMsg was removed, as for request-reply communication, the response topic must be set as an ESA setting.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5461</td>
+				<td>
+pac-core<br/>				</td>
+				<td>Improve domain object JSON deserialization</td>
+				<td>
+Improved the performance of the JSON serialization for the new domain object by initializing the properties from scratch instead of trying to update the properties.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5312</td>
+				<td>
+pac-esa-rest<br/>				</td>
+				<td>HTTP PATCH requests fails with RestClientServiceImpl and Java 17</td>
+				<td>
+In the "RestClientServiceImpl" class, all methods that are supposed to send HTTP requests using the "PATCH" method will now throw an UnsupportedOperationException instead.&#xd;<br/>&#xd;<br/>Use "RestClientService2" and "RestClientServiceImpl2" as an alternative if "PATCH" requests are required.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-5274</td>
+				<td>
+pac-core<br/>pac-esa-opcua<br/>pac-esa-pac<br/>				</td>
+				<td>OPC UA server ESA configuration</td>
+				<td>
+The OPC UA server ESA now shows information on its endpoints and connected clients in its EsaConnection domain object in PAC-CM.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-4586</td>
+				<td>
+pac-web<br/>				</td>
+				<td>DisableButtonClickListener should use ClickEvent instead of ComponentEvent</td>
+				<td>
+DisableButtonClickListener now uses "ClickEvent(Button)" instead of "ComponentEvent(?)", and the constructor now throws a NullPointerException if one of the given actions is null.&#xd;<br/>Additionally, the DisableButtonClickListener now provides protected methods to support inheritance.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-4474</td>
+				<td>
+pac-esa-euromap77<br/>pac-esa-opcua<br/>				</td>
+				<td>Update OPC UA ESA to client SDK 5.7.0-248</td>
+				<td>
+Updated OPC UA SDK library to version 5.7.0-248.&#xd;<br/>&#xd;<br/>Due to changes in the underlying source code generation, code that directly uses low-level code elements from &#xd;<br/>the package de.znt.services.euromap77.models.ua.di may have to be updated to use new class names. &#xd;<br/>&#xd;<br/>Although unlikely, you may be affected by these renamings:&#xd;<br/>&#xd;<br/>DiDataTypeDictionaryHelper -> DataTypeDictionaryHelper &#xd;<br/>DiDataTypeIds  -> DataTypeIds &#xd;<br/>DiIds -> UaIds &#xd;<br/>DiMethodIds -> UaMethodIds&#xd;<br/>DiObjectIds -> UaObjectIds &#xd;<br/>DiObjectTypeIds -> UaObjectTypeIds&#xd;<br/>DiReferenceTypeIds -> UaReferenceTypeIds &#xd;<br/>DiVariableIds -> UaVariableIds &#xd;<br/>DiVariableTypeIds -> UaVariableTypeIds<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-4063</td>
+				<td>
+pac-mapping<br/>				</td>
+				<td>Prevent deleting or renaming of subscriptions when DEOs are wired</td>
+				<td>
+Wirings to DEO triggers that have been created from schema subscriptions are now reported as usage of the respective subscription via the Rest API.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-3992</td>
+				<td>
+pac-esa-camstar<br/>				</td>
+				<td>Verify datatype for wafernumber</td>
+				<td>
+CarrierAssignSlotMapRequest now provides API to set WaferNumber and SlotNumber as String.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-3861</td>
+				<td>
+pac-esa-opcclassic<br/>				</td>
+				<td>Add logging to OPC DA ESA</td>
+				<td>
+Added more detailed logging to OPC DA ESA<br/>				</td>
+			</tr>
+			<tr>
+				<td>PAC-3168</td>
+				<td>
+pac-web<br/>				</td>
+				<td>BindableLabel should not extend from Vaadin Label</td>
+				<td>
+The "BindableLabel" no longer inherits from the Vaadin Label component (com.vaadin.flow.component.html.Label).&#xd;<br/>Instead, it is now derived from Vaadin's Span (com.vaadin.flow.component.html.Span) component.&#xd;<br/>&#xd;<br/>Additionally, the Vaadin Label component has been replaced with the Vaadin Span component in the following classes:&#xd;<br/>- ComponentContainerView&#xd;<br/>- HeaderComponent&#xd;<br/>- PropertyContainerComponent&#xd;<br/>- TriggerListComponent&#xd;<br/>&#xd;<br/>In the following classes, the Label component has been replaced with the Vaadin NativeLabel component (com.vaadin.flow.component.html.NativeLabel):&#xd;<br/>- EquipmentStateComponent&#xd;<br/>- StatusBarPresenter&#xd;<br/>&#xd;<br/>Furthermore, the Javadoc comments of the deprecated methods in the class "UIUtils", which use the Vaadin Label component, now contain instructions to resolve the usage of those deprecated methods.<br/>				</td>
+			</tr>
+		</table>
+		<h2>Release notes for PAC-DMM</h2>
+		<table>
+			<tr>
+				<th width="5%">Id</th>
+				<th width="10%">Components</th>
+				<th width="30%">Summary</th>
+				<th width="50%">Release Notes</th>
+			</tr>
+			<tr>
+				<td>DMFG-1007</td>
+				<td>
+dmm-application-template<br/>dmm-common-template<br/>dmm-engdb-service<br/>dmm-engdbloader-template<br/>module-dmm<br/>				</td>
+				<td>Create version 22.2</td>
+				<td>
+Create DMFG version for PAC 22.2.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-1005</td>
+				<td>
+module-dmm<br/>				</td>
+				<td>NullPointer exception in carrier method getItemByInputSlot()</td>
+				<td>
+Fixed issue in Carrier class to prevent a NullPointerException when getItemByInputSlot() is called and an item's inputSlotNo is null.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-1004</td>
+				<td>
+module-dmm<br/>				</td>
+				<td>Adapt interface ComponentExtensionRegistration method registerCustomButton to use new signature of DisableButtonClickListener</td>
+				<td>
+The interface "ComponentExtensionRegistration" and its implementing class "JobDetailComponent" have been adapted to the changes in the class "DisableButtonClickListener".<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-1001</td>
+				<td>
+dmm-engdb-service<br/>module-dmm<br/>				</td>
+				<td>Migrate from JMS 2.0 to Jakarta Messaging 3.x.</td>
+				<td>
+Migrated from JMS 2.0 (javax.jms) to Jakarta Messaging 3.x (jakarta.jms).<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-1000</td>
+				<td>
+dmm-application-template<br/>dmm-common-template<br/>dmm-engdb-service<br/>dmm-engdbloader-template<br/>module-dmm<br/>				</td>
+				<td>Replace javax.annotation.* with jakarta.annotation.* </td>
+				<td>
+Replaced all references to javax.annotation.* classes with the corresponding jakarta.annotation.* classes.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-998</td>
+				<td>
+dmm-application-template<br/>				</td>
+				<td>Missing zam application name property</td>
+				<td>
+The property definition "zam.application.name=${zam.instance.name}" was added to "INSTANCE.properties" of "dmm-application-template".<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-983</td>
+				<td>
+dmm-application-template<br/>dmm-common-template<br/>				</td>
+				<td>Create test to provide information about inconsistent classpath </td>
+				<td>
+dmm-application-template: Migrated the existing test class "ClasspathConsistencyTest" (introduced by [DMFG-989]) in the ~"test/groovy/" directory from Java to Groovy and added Groovydoc comments.&#xd;<br/>&#xd;<br/>dmm-common-template: Removed "public" keywords (not required for JUnit5+ based tests) and added Javadoc comments in the existing test class "ClasspathConsistencyTest" (introduced by [DMFG-989]).<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-972</td>
+				<td>
+module-dmm<br/>				</td>
+				<td>scenario.StoreEventReportData should continue on errors</td>
+				<td>
+The DEO scenario.StoreEventReportData now continues to the next report if an error occurs while copying parameters to the domain object property container. If any report fails, a consolidated exception is thrown after all reports have been processed.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-969</td>
+				<td>
+module-dmm<br/>				</td>
+				<td>SECS ESA: Implement EquipmentFactory interface in class EquipmentResourceManager</td>
+				<td>
+The EquipmentResourceManager implements the EquipmentFactory interface so that the SecsServiceRegistration can create equipment domain objects directly.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-967</td>
+				<td>
+dmm-common-template<br/>				</td>
+				<td>Disable default Vaadin frontend build bundle optimization</td>
+				<td>
+Disabled default Vaadin frontend build bundle optimization to prevent display problems.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-962</td>
+				<td>
+dmm-application-template<br/>				</td>
+				<td>Remove ESA spring xml templates</td>
+				<td>
+Removed Spring ESA XML template files since ESA configuration is supported via PAC CM.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-950</td>
+				<td>
+dmm-application-template<br/>				</td>
+				<td>Change template for training</td>
+				<td>
+Removed application-training.properties and changed the post-initialize script to load training deo's only in training mode.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-946</td>
+				<td>
+module-dmm<br/>				</td>
+				<td>Equipment event manager monitoring should be registered on domain object manager</td>
+				<td>
+Registered event manager monitoring on the domain object manager to ensure updates are executed when an equipment event is removed (e.g., manually).&#xd;<br/>EventManagerMonitoring is now a standalone Spring bean in de.znt.pac.domainobject.event with two listeners — one for event state changes (EventChangedListener) and one for event add/remove (EventManagerListener). The latter now filters by EquipmentEvent.TYPE to avoid unnecessary recalculations.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-945</td>
+				<td>
+dmm-application-template<br/>				</td>
+				<td>Remove camstar impl class properties</td>
+				<td>
+Removed unused CamstarImplClass properties.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-939</td>
+				<td>
+module-dmm<br/>				</td>
+				<td>Dynamic WIP data values are not resolved due missing "DefaultValueIsDynamic" flag</td>
+				<td>
+The solution now also sets the 'DefaultValueIsDynamicFlag' on the DataCollectionItem DomainObject.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-907</td>
+				<td>
+module-dmm<br/>				</td>
+				<td>VerifyRecipeAvailableInEquipmentCache needs an equipment recipe in the main recipe</td>
+				<td>
+It is now possible to control whether the main and sub-recipes should be validated. This validation can be enabled via DEO wiring parameter.<br/>				</td>
+			</tr>
+			<tr>
+				<td>DMFG-472</td>
+				<td>
+module-dmm<br/>				</td>
+				<td>DataCollectionItem DO should provide the field 'AttributeName'</td>
+				<td>
+Script to query UserDataCollectionDef from Opcenter EX, now also stores the attribute name on the domain object DataCollectionItem.<br/>				</td>
+			</tr>
+		</table>
+		<h2>Release notes for PAC-CM</h2>
+		<table>
+			<tr>
+				<th width="5%">Id</th>
+				<th width="10%">Components</th>
+				<th width="30%">Summary</th>
+				<th width="50%">Release Notes</th>
+			</tr>
+			<tr>
+				<td>PMC-1774</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Disable editing for shared flows</td>
+				<td>
+Disabled the edit mode in the description panel for shared flows.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1741</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>DO reference list page not scrollable in card view</td>
+				<td>
+Fixed the overflow scroll behavior of the reference list details view.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1600</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Update axios to 1.16.0</td>
+				<td>
+Axios version has been updated to 1.16.0<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1568</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Improve label for domain object properties actions column</td>
+				<td>
+The 'actions' column in the tables present within the domain object view now has a translated column name.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1567</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Domain object reference table does not scroll</td>
+				<td>
+Improved the layout of the domain object details view. Overflowing properties will now scroll inside the table rather than the entire page.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1531</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Navigating to non-running PAC instances</td>
+				<td>
+Non-running PAC instances can no longer be navigated to from the breadcrumbs.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1516</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Truncation for used memory</td>
+				<td>
+The axis ticks of the PAC memory graph are no longer cut of.&#xd;<br/>Additionally, improved the y-axis labels if only view data points are available.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1473</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Sort domain object states on millisecond level</td>
+				<td>
+The state history table of domain objects now includes milliseconds in the timestamps.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1458</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>DEO trigger parameter descriptions next to parameter type</td>
+				<td>
+A switch within the DEO and Trigger drawers now allows to toggle the display of the parameter descriptions.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1449</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Display DEO flow comment at the bottom of the flow canvas</td>
+				<td>
+The DEO flow description can now be previewed and edited directly from the description panel located at the bottom of the flow, next to the mini map.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1445</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Drag preview for DEO flow</td>
+				<td>
+When dragging triggers/DEO wirings in a flow, a simple drag image is displayed.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1428</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Sort schema definitions alphabetically</td>
+				<td>
+Schema templates are now sorted in alphabetical order.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1427</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Schema components table colums change when using breadcrumb navigation</td>
+				<td>
+The schema details page is now properly reinitialized when switching between schemas via the breadcrumb navigation.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1415</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Display readable information in case of invalid trigger</td>
+				<td>
+A more readable trigger ID is displayed in the UI, when a DEO wiring's delegate trigger is not resolvable.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1390</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Inconsistent representation of boolean binding parameters in MJAC</td>
+				<td>
+The DEO parameter wiring popup now always display the boolean text value next to its toggle.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1368</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Add Domain Object properties using PAC-CM</td>
+				<td>
+A button at the bottom of the Domain Object Details Page now allows adding new Domain Object Properties of primitive types (i.e. no arrays).<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1356</td>
+				<td>
+pmc-web<br/>				</td>
+				<td>Add option to remove properties from a domain object</td>
+				<td>
+The ability to delete Domain Object properties has been added.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1330</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Issues with DEO flow graph styling</td>
+				<td>
+Adjusted styling of minimized nodes, and cursor, add truncation.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1316</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Domain object properties table throws when editing number input</td>
+				<td>
+The number edit field in the Domain object property table is now validated correctly<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1297</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>useEditSessionServerState hook does not reload dirty flag</td>
+				<td>
+When viewing the same PAC in multiple browser tabs, the save button will now properly updated in all tabs when making changes in one of them.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1283</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Display DEO category in front of DEO name in the DEO drawer</td>
+				<td>
+The DEO category is now displayed in front of the DEO name in the DEO drawer<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1274</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Misleading button for missing delegated trigger</td>
+				<td>
+When delegate triggers are not resolvable for DEO wirings, the button to remove wiring is no longer displayed.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1256</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Alignment input parameters in deo drawer</td>
+				<td>
+The alignment of parameter name, type, and value inside the DEO drawer has been fixed.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1245</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Workflow for creating new flow</td>
+				<td>
+Updated the DEO flow creation process. Users are now prompted to enter the flow name and description in a confirmation dialog before the new flow is created.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1217</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Do not cut IDs if lots of space around is available</td>
+				<td>
+The Domain object info card now displays approximately 40 characters.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1155</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Support the entry of DEO parameter descriptions in the DEO wizard</td>
+				<td>
+The ability to specify descriptions for parameters when creating a DEO has been added.<br/>				</td>
+			</tr>
+			<tr>
+				<td>PMC-1062</td>
+				<td>
+pmc-ui<br/>				</td>
+				<td>Allow taking screenshots of DEO flow</td>
+				<td>
+Added the ability to save a DEO flow as an image<br/>				</td>
+			</tr>
+		</table>
+		<h2>Release notes for PAC-OM</h2>
+		<table>
+			<tr>
+				<th width="5%">Id</th>
+				<th width="10%">Components</th>
+				<th width="30%">Summary</th>
+				<th width="50%">Release Notes</th>
+			</tr>
+			<tr>
+				<td>ZAM-2327</td>
+				<td>
+pac-om-agent<br/>				</td>
+				<td>Cannot create stacktrace and heap dump on Docker</td>
+				<td>
+Installed also the JDK additionally to the JRE on the target system Docker image to provide missing tools to applications that are started with a local JVM.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2305</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Certificate names must not be editable</td>
+				<td>
+The name field in the keystore and truststore view is now read-only because a keystore or truststore cannot be renamed anyhow.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2280</td>
+				<td>
+None<br/>				</td>
+				<td>Release version 22.2</td>
+				<td>
+Created PAC-OM release 22.2.3<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2247</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Constraint violation when disabling an unknown license</td>
+				<td>
+Fixed a constraint violation when uploading a license bundle with a disabled license id, where the corresponding license is not yet known.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2228</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>REST API to change instance version is broken</td>
+				<td>
+Fixed a NullPointerException in the REST API for changing instance version.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2220</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Agent rename fails if agent uses local unregistered JVM</td>
+				<td>
+Renaming an agent is now also possible if it uses a local JVM that is not part of the registered JVMs.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2218</td>
+				<td>
+pac-oi-gateway<br/>pac-om-agent<br/>pac-om-configurator<br/>pac-om-server<br/>				</td>
+				<td>Update dependencies</td>
+				<td>
+Updated:&#xd;<br/>* activemq: 6.2.1 -> 6.2.7&#xd;<br/>* asm: 9.9.1 -> 9.10.1&#xd;<br/>* bouncycastle: 1.83 -> 1.84&#xd;<br/>* commons-io: 2.21.0 -> 2.22.0&#xd;<br/>* derby: 10.16.1.1 -> 10.17.1.0&#xd;<br/>* guava: 33.5.0 -> 33.6.0&#xd;<br/>* hibernate-validator: 9.1.0 -> 9.1.2&#xd;<br/>* jackson: 2.21.1 -> 3.2.0&#xd;<br/>* jaxb: 4.0.7 -> 4.0.9&#xd;<br/>* log4j: 2.25.3 -> 2.26.1&#xd;<br/>* oracle-jdbc: 23.26.1.0.0 -> 23.26.2.0.0&#xd;<br/>* pac: 22.1.5 -> 22.2&#xd;<br/>* pac4j: 6.3.1 -> 6.5.4&#xd;<br/>* prometheus: 1.5.0 -> 1.8.0&#xd;<br/>* slf4j: 2.0.17 -> 2.0.18&#xd;<br/>* spring-boot: 3.5.11 -> 4.1.0&#xd;<br/>* spring-framework: 6.2.16 -> 7.0.8&#xd;<br/>* spring-security: 6.5.7 -> 7.1.0&#xd;<br/>* vaadin: 24.9.12 -> 25.2.1<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2207</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Fix global property view for credentials properties</td>
+				<td>
+Fixed a NullPointerException in the global property view.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2204</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Missing context after remote import deployments</td>
+				<td>
+Fixed a bug in bulk import instances from other PAC-OM that occurred if deployments can be imported without having to confirm a deployment verification problem.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2203</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Optimistic lock exception caused by agent ping</td>
+				<td>
+Improved handling of agent ping event to avoid optimistic lock exception.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2202</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>PAC-OM 22.1 upgrade failure</td>
+				<td>
+Fixed an upgrade failure that occurred if the PROPERTY table already contains values with more than 1700 bytes.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2199</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Export Properties does not work</td>
+				<td>
+A bug that prevented data from being exported from the InstanceVersion Properties grid has been fixed.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2179</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Filtering log files isn't working properly</td>
+				<td>
+Improved log files filtering mechanism to also cover edge cases.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2177</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Support passwordless and policy compliant Windows service identities for WildFly</td>
+				<td>
+PAC-OM server and agent installation scripts now support Group Managed Service Account (gMSA) and the NT AUTHORITY\NETWORK SERVICE.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2175</td>
+				<td>
+pac-om-configurator<br/>pac-om-server<br/>				</td>
+				<td>Upgrade to Vaadin 25</td>
+				<td>
+Upgraded to the current Vaadin major version 25.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2163</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Value of instance property is lost when creating new instance version</td>
+				<td>
+Empty value for optional properties is again accepted as a valid value when creating a new instance version.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2162</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Typo in metrics endpoint</td>
+				<td>
+Fixed typo 'tentant' instead of 'tenant' in metrics endpoint.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2125</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Property Resource requires choice list</td>
+				<td>
+Editing a property is possible again. Restrictions accurately track the property's type.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2113</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Missing German translation on login screen</td>
+				<td>
+Added internationalized detail messages for missing permission.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2111</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Accordion in dark mode</td>
+				<td>
+Improved accordion background color for dark mode.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2102</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Popup with unnecessary scrollbar</td>
+				<td>
+Improved action dialogs that had an unnecessary vertical scrollbar.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2101</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Bad readability of version state </td>
+				<td>
+Improved readability of version state in application version view.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2095</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Remove workaround for InvalidLocationException</td>
+				<td>
+Removed a workaround that was necessary in 22.1.4 for default (empty) tenant name.&#xd;<br/>This workaround encoded the empty tenant name as _ instead of + in URL path.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2093</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Cannot change "common settings" through admin script without changing https port</td>
+				<td>
+Check HTTPS port occupation only during installation and if it is changed during administration.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2089</td>
+				<td>
+Documentation<br/>				</td>
+				<td>Improve description of https keystore</td>
+				<td>
+Made the inline description for usage of 'https' keystore more generic.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2040</td>
+				<td>
+pac-om-core<br/>Web Gateway<br/>				</td>
+				<td>Certificate management in develop environment </td>
+				<td>
+Added functionality to download a copy of truststores.<br/>				</td>
+			</tr>
+			<tr>
+				<td>ZAM-2011</td>
+				<td>
+pac-om-server<br/>				</td>
+				<td>Support moving licenses to another license group</td>
+				<td>
+Licenses can now be moved between license groups.<br/>				</td>
+			</tr>
+		</table>
+	</body>
+</html>

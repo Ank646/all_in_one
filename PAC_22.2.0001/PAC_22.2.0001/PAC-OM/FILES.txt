@@ -1,0 +1,14 @@
+PAC-OM 22.2.3 files
+
+server: PAC-OM server
+    pac-om-server-install-22.2.3.zip: Installation package for a PAC-OM server on a dedicated Windows and Linux server
+    pac-om-server-22.2.3.tar: Docker image for a PAC-OM server
+target_system: PAC target target system
+    pac-target-system-22.2.3.tar: Docker image for a PAC target system (contains a PAC-OM agent)
+    INFO: PAC-OM agent for installation on dedicated server must be downloaded from the corresponding server
+pac-web-gateway: Gateway for WEB clients
+    pac-web-gateway-22.2.3.tar: Docker image of the PAC WEB gateway
+pac-oi-gateway: Gateway for PAC OI clients (like the PAC Administrator client)
+    pac-oi-gateway-22.2.3.tar: Docker image of the PAC OI gateway
+    pac-oi-gateway-22.2.3.zar: PAC-OM deployment of the PAC OI gateway
+client: Launcher for OI clients (like the PAC Administrator client)
