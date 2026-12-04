@@ -92,7 +92,7 @@ limits:
   dense_k: 40              # vector hits per query
   graph_seeds: 8           # top hits whose graph neighbours are pulled in
   max_steps: 24            # tool-loop budget
-  revise_steps: 8          # tool budget when fixing reviewer findings
+  revise_steps: 4         # tool budget when fixing reviewer findings
   context_chars: 220000    # history size before old tool outputs get truncated
   answer:
     max_steps: 24

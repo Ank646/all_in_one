@@ -202,7 +202,7 @@ class Retriever:
         if rerank and hits and self.llm.available("rerank"):
             try:
                 rq = question if not plan.queries[1:] else f"{question}\n({plan.queries[1]})"
-                scores = self.llm.rerank(rq, [f"{h.title}\n{h.summary}\n{h.text}" for h in hits])
+                scores = self.llm.rerank(rq, [f"{h.title}\n{h.summary}\n{h.text}"[:1500] for h in hits])
                 for h, sc in zip(hits, scores):
                     h.score = float(sc) + 0.05 * h.score * RRF_K   # rerank dominates, fusion tie-breaks
                     h.why.append("rerank")

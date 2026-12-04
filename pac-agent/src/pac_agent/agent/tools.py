@@ -361,11 +361,15 @@ def edit_tools(ctx: ToolCtx) -> list[Tool]:
         old, new = a["old"], a["new"]
         n = text.count(old)
         if n == 0:
-            # tolerate whitespace differences
-            pat = re.escape(old.strip()).replace(r"\ ", r"\s+").replace(r"\n", r"\s*\n\s*")
+            # tolerate whitespace/indentation/line-ending differences: match the same tokens
+            toks = old.split()
+            if not toks:
+                return "old text is empty"
+            pat = r"\s+".join(re.escape(t) for t in toks)
             m = list(re.finditer(pat, text))
             if len(m) != 1:
-                return "old text not found exactly once; read_file again and copy it exactly"
+                return (f"old text matched {len(m)} times (whitespace-insensitive); copy it exactly from "
+                        "read_file, add surrounding context, or use insert_after with a one-line anchor")
             text = text[:m[0].start()] + new + text[m[0].end():]
         elif n > 1 and not a.get("all"):
             return f"old text occurs {n} times; add surrounding context or set all=true"
@@ -373,6 +377,25 @@ def edit_tools(ctx: ToolCtx) -> list[Tool]:
             text = text.replace(old, new) if a.get("all") else text.replace(old, new, 1)
         ws.write(a["repo"], path, text)
         return f"edited {a['repo']}:{path}"
+
+    def insert_after(a):
+        check(a["repo"])
+        path = a["path"].lstrip("/")
+        text = ws.read(a["repo"], path)
+        if text is None:
+            return "file does not exist; use write_file to create it"
+        lines = text.splitlines(keepends=True)
+        idx = [i for i, ln in enumerate(lines) if a["anchor"].strip() in ln]
+        if len(idx) != 1:
+            return (f"anchor found on {len(idx)} lines; use a more specific one-line anchor "
+                    "(e.g. the element's unique id attribute)")
+        nl = "\r\n" if lines[idx[0]].endswith("\r\n") else "\n"
+        block = a["new"].replace("\r\n", "\n").replace("\n", nl)
+        if not lines[idx[0]].endswith("\n"):
+            lines[idx[0]] += nl
+        lines.insert(idx[0] + 1, block if block.endswith("\n") else block + nl)
+        ws.write(a["repo"], path, "".join(lines))
+        return f"inserted after line {idx[0] + 1} of {a['repo']}:{path}"
 
     def show_diff(a):
         return _clip(ws.diff() or "(no changes staged)", 30000)
@@ -390,6 +413,11 @@ def edit_tools(ctx: ToolCtx) -> list[Tool]:
              {"repo": {"type": "string", "enum": editable or ["-"]}, "path": {"type": "string"},
               "old": {"type": "string"}, "new": {"type": "string"}, "all": {"type": "boolean"}},
              edit_file, ["repo", "path", "old", "new"], writes=True),
+        tool("insert_after", "Insert `new` as new lines right after the single line containing `anchor` "
+             "(a short unique substring of ONE line). Prefer this over edit_file for adding XML/config blocks.",
+             {"repo": {"type": "string", "enum": editable or ["-"]}, "path": {"type": "string"},
+              "anchor": {"type": "string"}, "new": {"type": "string"}},
+             insert_after, ["repo", "path", "anchor", "new"], writes=True),
         tool("show_diff", "Show the unified diff of all staged changes.", {}, show_diff, writes=True),
         tool("verify", "Run the repo profile's verifiers (lint, wiring/contract checks, compile when "
              "available) over staged changes. Fix every error before finishing.",

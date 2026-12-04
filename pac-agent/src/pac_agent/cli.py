@@ -132,6 +132,8 @@ def cmd_search(a):
 
 
 def _show(turn, a):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # Windows consoles default to cp1252
     print(turn.answer)
     if turn.diff:
         print("\n" + "=" * 30 + " proposed diff " + "=" * 30)

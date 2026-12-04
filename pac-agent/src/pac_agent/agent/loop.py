@@ -50,16 +50,24 @@ ANSWER_RULES = """- You are in ANSWER mode: you cannot modify files. If the user
 CODE_RULES = """- You are in CODE mode. Workflow:
   1. Find 1-3 existing files that do something similar (exemplars) and read them fully.
   2. Find every place that must change (e.g. code + wiring/registration/config + i18n).
-  3. Stage changes with write_file/edit_file (only in editable repos). Mirror exemplar structure,
-     imports, naming, logging and error handling exactly.
+  3. Stage changes with write_file/edit_file/insert_after (only in editable repos). For XML/config
+     additions (e.g. a new deoWiring block) prefer insert_after with a one-line anchor; if an edit fails
+     twice, switch tools instead of retrying. Mirror exemplar structure, imports, naming, logging and
+     error handling exactly.
   4. Run verify. Fix every ERROR, re-verify. Address warnings or explain why they are fine.
   5. Finish with: summary of the change, files touched, how it is wired/triggered, how to test,
      and any assumptions. Do not paste the whole diff; it is shown to the user separately."""
 
-REVIEW_SYS = """You are a strict reviewer. You get a task, the agent's final output and (for code) a diff
-plus verifier output. Check: correctness against the cited sources, missing pieces (wiring,
-registration, config, i18n, error handling), convention violations, hallucinated APIs or names.
-Return ONLY JSON: {"verdict": "ok" | "revise", "issues": ["..."]}. Use "revise" only for real problems."""
+REVIEW_SYS = """You are a reviewer. You get a task, the agent's final output and (for code) a diff
+plus verifier output. Flag ONLY real defects:
+  - a claim that contradicts the cited sources, or a name/path/API that does not appear in them
+  - (code) a missing piece the task explicitly requires (e.g. wiring, registration), an ERROR in the
+    verifier output, or a convention violation against the exemplar files
+Do NOT flag: extra but relevant detail, style or wording, things the task did not ask for, content that
+may exist outside the indexed repositories, or speculation about files you cannot see. If the output
+answers the task and its claims are supported, return ok.
+Return ONLY JSON: {"verdict": "ok" | "revise", "issues": ["..."]}. Use "revise" only when at least one
+issue is a concrete, verifiable defect; at most 3 issues."""
 
 
 @dataclass
@@ -138,6 +146,7 @@ class Agent:
         final = ""
         verified_since_edit = True
         nudged = False
+        failed: dict[tuple, int] = {}      # identical tool call -> times it failed (stuck-loop guard)
         for step in range(max_steps):
             budget_left = max_steps - step
             if budget_left == 3:
@@ -164,14 +173,21 @@ class Agent:
             for c in res.tool_calls:
                 t = by_name.get(c.name)
                 self.on_event("tool", {"name": c.name, "args": c.arguments})
+                key = (c.name, json.dumps(c.arguments, sort_keys=True, default=str))
                 if t is None:
                     out = f"unknown tool '{c.name}'. Available: {sorted(by_name)}"
+                elif failed.get(key, 0) >= 2:
+                    out = ("this exact call already failed twice; do not repeat it. Switch approach "
+                           "(e.g. insert_after with a one-line anchor, or a different search).")
                 else:
                     try:
                         out = t.fn(c.arguments or {})
                     except Exception as e:
                         out = f"tool error: {type(e).__name__}: {e}"
-                if c.name in ("write_file", "edit_file"):
+                    if out.startswith("tool error") or (
+                            c.name in ("edit_file", "insert_after") and not out.startswith(("edited", "inserted"))):
+                        failed[key] = failed.get(key, 0) + 1
+                if c.name in ("write_file", "edit_file", "insert_after"):
                     verified_since_edit = False
                 if c.name == "verify":
                     verified_since_edit = True
@@ -213,7 +229,9 @@ class Agent:
         messages = messages + [{"role": "assistant", "content": turn.answer},
                                {"role": "user", "content": "A reviewer found issues:\n- "
                                 + "\n- ".join(turn.review["issues"][:10])
-                                + "\nInvestigate with tools if needed and fix them. Then give the corrected final output."}]
+                                + "\nVerify each point with tools only if needed. Fix only the points that are real defects "
+                                + "and keep everything else as is. Reply with the complete final answer only; do not "
+                                + "mention the review or list corrections."}]
         repair_role = "repair" if mode == "code" and self.llm.available("repair") else role
         for _ in range(self.s.limit("revise_steps", mode, 8)):
             try:

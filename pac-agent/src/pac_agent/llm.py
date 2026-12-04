@@ -62,6 +62,11 @@ class LLM:
         self.down_ttl = 120.0
         self._gw_token: dict[str, tuple[str, float]] = {}   # helper cmd -> (token, expiry)
 
+    @staticmethod
+    def _down_key(cfg: dict) -> str:
+        # keyed per model: roles often share one gateway URL, and one failing model must not mark the rest down
+        return f"{(cfg.get('base_url') or '').rstrip('/')}|{cfg.get('model')}"
+
     def available(self, role: str) -> bool:
         """False if the role is disabled or its server failed recently (circuit breaker)."""
         if not self.role_enabled(role):
@@ -72,7 +77,7 @@ class LLM:
             return False
         if cfg.get("backend") == "local_st":
             return True
-        t = self._down.get((cfg.get("base_url") or "").rstrip("/"))
+        t = self._down.get(self._down_key(cfg))
         return t is None or time.time() - t > self.down_ttl
 
     # ---- plumbing -------------------------------------------------------------
@@ -125,7 +130,7 @@ class LLM:
 
     def _post(self, cfg: dict, path: str, payload: dict, retries: int = 2) -> Any:
         client = self._client(cfg)
-        t = self._down.get((cfg.get("base_url") or "").rstrip("/"))
+        t = self._down.get(self._down_key(cfg))
         if t is not None and time.time() - t < self.down_ttl:
             raise LLMError(f"{cfg.get('model')} @ {cfg.get('base_url')} marked unreachable (retry later)")
         last: Exception | None = None
@@ -147,7 +152,7 @@ class LLM:
                 last = e
                 if attempt < retries:
                     time.sleep(2 ** attempt)
-        self._down[(cfg.get("base_url") or "").rstrip("/")] = time.time()
+        self._down[self._down_key(cfg)] = time.time()
         raise LLMError(f"{cfg.get('model')} @ {cfg.get('base_url')}{path} unreachable: {last}")
 
     # ---- chat -----------------------------------------------------------------

@@ -6,6 +6,8 @@ extractors:
   - {name: release_notes, glob: "**/*release-notes*.html"}
   - {name: html,         glob: "**/*.html"}
   - {name: jar,          glob: "**/*.jar"}       # extracts .groovy DEO sources + javadoc HTML inside
+  - {name: jar,          glob: "**/*template*.zar"}   # DMM template archives: reference DEO groovy/xml (zip containers)
+  - {name: code_lines,   glob: "**/*.pom"}
   - {name: text,         glob: ["**/*.TXT", "**/*.txt", "**/*.md"]}
 conventions: ""
 verify: []

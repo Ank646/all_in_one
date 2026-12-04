@@ -1,0 +1,130 @@
+pac-agent test results (2026-12-04)
+===================================
+
+SETUP
+-----
+- Repos (config/repos.yaml): pac-common -> ../../pac-common, pac-docs -> ../../PAC_22.2.0001. Both paths OK (doctor: "ok").
+- Installed in .venv (pip install -e '.[dev]'). No model servers on localhost; used TI LLM gateway instead.
+- Gateway: config/models.gateway.yaml copied to config/models.local.yaml.
+  Token via node get-token.js (paths taken from opcenter_assistant_v2/config/settings.yaml). TLS verification left ON.
+  Team id: default DAP_SG_CLAUDE_CODE_ONPREM is rejected (403 "does not resolve to a team id").
+  DAP_TMG_SMA_AT_SFC (from ~/.claude/settings.json) works. Set via env PAC_GATEWAY_TEAM_ID (not written to config).
+  opcenter_mvp and opcenter_assistant_v2 use the same default team id, so they probably hit the same 403 (not tested).
+- Env used for runs: /tmp/env.sh (PAC_TOKEN_HELPER_NODE, PAC_TOKEN_HELPER_SCRIPT, PAC_GATEWAY_TEAM_ID) + PYTHONUTF8=1.
+
+1) UNIT TESTS
+-------------
+pytest: 24 passed, 1 failed.
+Failed: tests/test_config_llm.py::test_circuit_breaker. Expects a connection error on 127.0.0.1:9; the corporate proxy
+(HTTP_PROXY=webproxy.ext.ti.com) answers instead. Same result before and after my changes.
+
+2) DOCTOR
+---------
+Local servers (localhost:8001-8007): all FAIL with 403 (proxy intercepts; nothing is listening anyway).
+Gateway with correct team id: router, answer, coder, repair, reviewer, embed (dim=768), rerank all OK. vision disabled.
+Note: doctor's rerank ping is tiny; real rerank requests fail (see bugs).
+
+3) INGEST
+---------
+First run (--no-embed): pac-common 1210 scanned / 1157 indexed, 2507 chunks; pac-docs 118 scanned / 47 indexed, 12386 chunks. ~63 s.
+Second run with embeddings: ~18 s.
+After profile change (pac-docs): 52 files, 12643 chunks, 8368 symbols.
+
+4) RETRIEVAL-ONLY EVAL (eval/questions.yaml, 37 questions, k=10) - baseline index
+-------------------------------------------------------------------------------
+TOTAL 31/37 passed, mean score 0.78 (3m40s).
+  concept 4/6 (0.50) | debug 3/3 | deo 5/5 | followup 0/1 | listing 1/3 (0.33) | release 2/2
+  secs 5/5 | trigger 6/6 | vague 3/3 (0.83) | vendor 2/2 (0.75) | code 0/1
+Misses: concept-wiring, concept-binding-default, list-globals, list-providers, code-in-answer, followup-newcarrier.
+(Not re-run after the pac-docs profile change.)
+
+5) QUESTIONS ASKED TO THE AGENT (ask / code)
+--------------------------------------------
+Q1 "How is TI-Outbound/Opcenter/NewCarrier wired?"  [497 s with rerank on; 7 LLM calls, 6 tool steps]
+   Result: correct. Trigger declared in TiOutbound_OPCENTER.groovy:L992-1003 (handleNewCarrier, notifyEvent);
+   wired in DeoWiringConfig_1.xml:L2114-2133 to DEO opcenter/OpcenterNewCarrier with bindings Logger, CCamstarService,
+   Equipment, MessageManager, Parameters. Reviewer: ok. (I only saw the first part of the final answer.)
+
+Q2 "Which DEO triggers does the TiOutbound_CMS provider declare?"  [147 s with rerank off; 6 LLM calls]
+   Result: correct. CarrierCheckIn (sort 1000) and AssignOutgoingCarrier (sort 1100), category CMS, PROVIDER "TI-Outbound"
+   inherited from TiOutbound, cited TiOutbound_CMS.groovy:L26-58. Reviewer asked for a re-check; agent re-verified.
+
+Q3 "What modules does the PAC 22.2 delivery include and what is WinRC?"  [200 s; 13 LLM calls, 11 tool steps]
+   Result: partly right. Says PAC/modules/ has two module dirs (module-discrete-manufacturing, module-winrc) - matches disk.
+   WinRC description grounded in Module-WinRC PDF p.1, 7, 27. Reviewer pushed back on the "only two modules" framing
+   (PAC-OM / PAC-CM are release-note tracks). I saw only the first part of the final answer.
+
+Q4 (code) "Add a DEO OpcenterLogCarrierId that logs the CarrierId and wire it to NewCarrier"
+   Run A (before fixes): 155 s, ~60 LLM calls, ~35 tool steps. Coder Nemotron-3-Ultra 95 s, repair Muse-Glimmer 42 s,
+     gemma 6.6 s, embed 1.4 s, reviewer 2.6 s. DEO groovy file created and passed verifiers; wiring edit to
+     DeoWiringConfig_1.xml failed ~10 times. Verifier: 0 errors, 1 warning ("not referenced by any deoWiring").
+   Run B (after fixes): 144 s, 35 LLM calls, 33 tool steps. Wiring block inserted into the NewCarrier deoWiring.
+     Verifier: 0 errors, 0 warnings introduced (69 pre-existing findings ignored). Reviewer: ok.
+     Time split: gemma 61.4 s, Nemotron-3-Ultra 54.5 s, gpt-oss-120b 10.1 s, embed 1.2 s.
+     Caveats: the agent invented a placeholder deoUuid (a1b2c3d4-e5f6-7890-abcd-ef1234567890) and the inserted
+     XML indentation is inconsistent. Nothing was applied to the repo (no --apply). gemma took 61 s here vs ~7 s earlier
+     (cause not investigated).
+
+6) BUGS FOUND AND CODE CHANGES (all under pac-agent/)
+-----------------------------------------------------
+NOTE: these changes were wiped once by an unexplained "git reset" while the session was idle (reflog shows
+"reset: moving to HEAD"); they were re-applied afterwards and re-verified (see end of this section). They are
+uncommitted working-tree edits, so another reset/clean would remove them again.
+- llm.py: circuit breaker was keyed on base_url only; with every role on one gateway URL, one failing model (rerank)
+  marked ALL roles unreachable ("answer model not reachable" with 0 LLM calls). Now keyed on base_url + model.
+- retrieve.py: rerank payload unbounded (~95 KB, 40 chunks). Truncated each doc to 1500 chars (~58 KB). Gateway /rerank still
+  drops the connection after ~370 s even at 58 KB -> rerank disabled in config/models.local.yaml (enabled: false).
+  Effect: single questions went from ~7-8 min to ~2-3 min.
+- cli.py: answer printing crashed on Windows cp1252 console (UnicodeEncodeError on U+2190). stdout now reconfigured to UTF-8.
+- agent/tools.py: edit_file's whitespace-tolerant fallback was dead code (escaped newlines never matched). Replaced with a
+  token-based, whitespace/CRLF-insensitive matcher. Added insert_after tool (one-line anchor, rejects ambiguous anchors,
+  preserves CRLF). Tested on the real CRLF DeoWiringConfig_1.xml: fuzzy edit OK, insert_after OK (CRLF kept), ambiguous anchor rejected.
+- agent/loop.py: insert_after counts as an edit for the verify nudge; added stuck-loop guard (an identical failing
+  edit call is refused after 2 failures). Existing step caps unchanged (ask 24, code 36). Prompt tells the coder to prefer
+  insert_after for XML.
+- agent/loop.py reviewer: prompt now flags only concrete, verifiable defects (max 3), no scope creep / no content outside
+  the index; revise prompt asks for a clean final answer with no "corrections" preamble.
+- config/models.yaml: revise_steps 8 -> 4.
+- config/profiles/pac-docs.yaml: added **/*template*.zar (DMM template archives with reference DEO groovy/xml, handled by the
+  jar extractor) and **/*.pom. Left out pac-all-22.2.3.zar, docker .tar files and the PAC-OM install zip (mostly binaries).
+  Correction to an earlier statement: PAC-OM_22-2_Documentation.pdf WAS already indexed.
+- Tests after changes: still 24 passed, 1 failed (same proxy-related test).
+- Re-applied after the wipe and re-verified: git diff shows 7 files (models.yaml, pac-docs.yaml, loop.py, tools.py, cli.py,
+  llm.py, retrieve.py); pytest 24 passed / 1 failed (same test); edit_file fuzzy match, insert_after (CRLF kept) and
+  ambiguous-anchor rejection re-tested on the real wiring XML; breaker key now "<base_url>|<model>".
+  Not re-run end to end after re-applying (the earlier 144 s coding run was measured before the wipe).
+  config/models.local.yaml (rerank disabled), .venv and data/ (index, eval reports) survived the wipe (gitignored).
+
+7) FULL-AGENT EVAL (new code + new index), batch 1 of 12-question subset: 3 questions run
+------------------------------------------------------------------------------------------
+TOTAL 1/3 passed, mean score 0.42. Report: data/eval-full-20261204-111751.json
+  concept-wiring           FAIL 0.33  354 s  facts 2/3 (missing "auto wiring/auto-wiring/automatically"), citations 0/1.
+                                              Answer was substantive; reviewer said "revise" in this run.
+  concept-binding-default  PASS 0.75  196 s  facts 1/2 (missing "Logger"); answer correct (field name is the default id).
+  list-globals             FAIL 0.17  635 s  facts 1/3 (missing TI-Outbound_TIMS, TI-Outbound_SMS), citations 0/1.
+                                              Produced a long table, did not enumerate the providers.
+Grading is substring-based, so the two concept misses are partly phrasing, not necessarily wrong answers.
+
+Profile of concept-wiring run alone (ask): 112 s, 5 LLM calls, 6 tool steps, reviewer "ok".
+  gemma 10.7 s | embed 2.5 s | Nemotron-3.5-Super-VL calls 11 s, 16 s, 62 s (final answer, ~60K chars context) | gpt-oss-120b 8 s.
+  Same question took 354 s inside the eval run (reviewer said revise there). Gateway latency varies a lot; cause not confirmed.
+
+NOT DONE / UNKNOWN
+------------------
+- The remaining 9 questions of the 12-question full eval subset were not run. No full-eval baseline on the OLD code exists
+  (first attempt produced no output and was stopped after ~1h50m; no progress was visible). So no measured before/after
+  accuracy comparison.
+- Retrieval-only eval not re-run after the pac-docs indexing change.
+- Q3 final answer and Q1 final answer only partly read.
+- Whether other models would be faster/more accurate for answer/coder roles (not benchmarked).
+- opcenter_mvp / opcenter_assistant_v2 team-id issue not tested.
+- Cause of the working-tree reset is unknown (three other Claude sessions share this repo).
+
+STILL-OPEN SUGGESTIONS
+----------------------
+1. Speed: final answer call dominates; cap context for the final call or try a smaller answer model for simple lookups.
+2. Make reviewer non-blocking on simple lookups so a "revise" cannot triple runtime.
+3. Run the remaining eval batches (3 at a time, -v) for a real accuracy number.
+4. Fix coder-invented deoUuid and XML indentation in generated wiring.
+5. Add a shorter per-call timeout for the rerank role if it is re-enabled.
+6. Commit the changes (or put them on a branch) so a reset cannot remove them again.
