@@ -490,6 +490,7 @@ def run_agent_streaming(
     """
     config = config or load_config()
     agent_cfg = config.get("agent", {})
+    max_repeated = agent_cfg.get("max_repeated_calls", 3)
 
     # Tool call cap: base from config, scaled by question complexity
     base_cap = agent_cfg.get("max_tool_calls") or config.get("budget", {}).get("max_tool_calls_per_request", 8)

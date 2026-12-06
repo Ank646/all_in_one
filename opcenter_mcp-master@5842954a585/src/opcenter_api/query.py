@@ -14,6 +14,7 @@ URL Patterns:
 """
 
 import logging
+import re
 from typing import Any, Dict, List, Optional
 from dataclasses import dataclass
 
@@ -203,6 +204,12 @@ class QueryAPITools:
         """
         endpoint = "/api/Adhoc"
 
+        ro_error = _readonly_violation(query_text)
+        if ro_error:
+            return QueryResult(success=False, operation="execute_adhoc", query_type="adhoc", query_name=None,
+                               data=None, row_count=None, error=f"Rejected (read-only guard): {ro_error}",
+                               status_code=0, raw_response=None)
+
         # Apply row limit if specified (Oracle syntax)
         final_query = query_text.strip().rstrip(';')
         if max_rows is not None and max_rows > 0:
@@ -226,6 +233,26 @@ class QueryAPITools:
             json_data=json_data,
             dry_run=dry_run
         )
+
+
+_FORBIDDEN = re.compile(
+    r"\b(INSERT|UPDATE|DELETE|MERGE|DROP|ALTER|TRUNCATE|CREATE|GRANT|REVOKE|EXECUTE|"
+    r"BEGIN|DECLARE|DBMS_\w+|UTL_\w+)\b|\bFOR\s+UPDATE\b|@\w+", re.I)
+
+
+def _readonly_violation(sql: str) -> Optional[str]:
+    """Ad-hoc SQL must be a single SELECT/WITH statement. Returns a reason if not."""
+    # drop string literals and comments before keyword scanning
+    body = re.sub(r"'(?:[^']|'')*'", "''", sql or "")
+    body = re.sub(r"--[^\n]*|/\*.*?\*/", " ", body, flags=re.S).strip().rstrip(";").strip()
+    if not re.match(r"(?is)^\(?\s*(SELECT|WITH)\b", body):
+        return "only SELECT / WITH queries are allowed"
+    if ";" in body:
+        return "multiple statements are not allowed"
+    m = _FORBIDDEN.search(body)
+    if m:
+        return f"forbidden keyword '{m.group(0)}'"
+    return None
 
 
 def result_to_dict(result: QueryResult) -> Dict:

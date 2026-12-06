@@ -10,6 +10,7 @@ import os
 import platform
 import subprocess
 import csv
+import io
 import re
 import logging
 
@@ -309,12 +310,12 @@ class MdbToSqliteConverter:
                 check=True
             )
 
-            csv_data = export.stdout.split("\n")
+            csv_data = export.stdout.splitlines(keepends=True)
             if len(csv_data) < 2:
                 logger.debug(f"Skipping empty table: {table}")
                 return
 
-            reader = csv.reader(csv_data)
+            reader = csv.reader(io.StringIO(export.stdout))
             columns = next(reader)
 
             column_types = []

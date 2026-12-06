@@ -63,7 +63,8 @@ def _get_mcp_client() -> MCPClient:
 # ---------------------------------------------------------------------------
 class ChatRequest(BaseModel):
     question: str = Field(..., description="The user's question")
-    agent_mode: str = Field("single", description="Agent mode: single or multi (single is default, works better)")
+    agent_mode: str = Field("orchestrator", description="orchestrator (default) | legacy_single | legacy_multi")
+    history: List[Dict[str, str]] = Field(default_factory=list, description="Previous turns: [{user, assistant}]")
     max_steps: int = Field(25, description="Maximum tool steps")
 
 
@@ -120,14 +121,26 @@ async def chat_non_streaming(request: ChatRequest):
     config = _config or load_config()
 
     try:
-        result = run_agent_loop(
+        result = await asyncio.to_thread(
+            run_agent_loop,
             request.question,
             config=config,
             mcp_client=client,
             agent_mode=request.agent_mode,
             max_steps=request.max_steps,
+            history=request.history,
         )
-        return ChatResponse(**result)
+        md = result.get("metadata", {})
+        return ChatResponse(
+            answer=result.get("answer", ""),
+            stages=md.get("stages", []),
+            intent=str(md.get("intent", "")),
+            confidence=float(md.get("confidence") or 0.0),
+            validation_errors=md.get("validation_errors", []),
+            tool_calls=result.get("tool_calls", []),
+            step_history=result.get("step_history", []),
+            metadata=md,
+        )
     except Exception as e:
         logger.exception("Chat endpoint failed")
         raise HTTPException(status_code=500, detail=str(e))
@@ -140,93 +153,56 @@ async def _stream_agent(
     question: str,
     agent_mode: str,
     max_steps: int,
+    history: Optional[List[Dict[str, str]]] = None,
 ) -> AsyncGenerator[str, None]:
-    """Run the agent and yield SSE events for each stage/tool call."""
+    """Run the agent in a worker thread and stream SSE events as they happen."""
     client = _get_mcp_client()
     config = _config or load_config()
+    loop = asyncio.get_running_loop()
+    queue: asyncio.Queue = asyncio.Queue()
 
-    # Collect events for the final response
-    stages: List[str] = []
-    stage_details: List[Dict[str, Any]] = []
-    tool_calls: List[Dict[str, Any]] = []
+    def emit(event: Dict[str, Any]):
+        loop.call_soon_threadsafe(queue.put_nowait, event)
 
-    def on_stage(stage: str, event: Dict[str, Any], step_detail: Dict[str, Any]):
-        stages.append(stage)
-        stage_details.append(step_detail)
-        # Yield stage event
-        data = json.dumps({
-            "type": "stage",
-            "stage": stage,
-            "timestamp": step_detail.get("timestamp", time.time()),
-            "snapshot": step_detail.get("state_snapshot", {}),
-        })
-        yield f"data: {data}\n\n"
+    def on_stage(stage: str, event: Dict[str, Any], detail: Dict[str, Any]):
+        emit({"type": "stage", "stage": stage, "timestamp": detail.get("timestamp", time.time()),
+              "snapshot": detail.get("state_snapshot", {})})
 
-    def on_tool_call(tool_name: str, args: Dict[str, Any], result: Any):
-        ok = result.ok if hasattr(result, 'ok') else True
-        error = result.error if hasattr(result, 'error') and not ok else None
-        data_result = result.data if hasattr(result, 'data') and ok else None
-        tool_calls.append({
-            "tool": tool_name,
-            "args": args,
-            "ok": ok,
-            "error": error,
-            "data": data_result,
-        })
-        data = json.dumps({
-            "type": "tool_call",
-            "tool": tool_name,
-            "args": args,
-            "ok": ok,
-            "error": error,
-        })
-        yield f"data: {data}\n\n"
+    def on_tool_start(tool: str, args: Dict[str, Any]):
+        emit({"type": "tool_start", "tool": tool, "args": args})
 
-    def on_final(answer: str):
-        # Stored for the final message
-        pass
+    def on_tool_complete(tool: str, ok: bool, summary: str):
+        emit({"type": "tool_complete", "tool": tool, "ok": ok, "summary": summary})
 
-    # We need to capture the final answer separately since run_agent_loop
-    # calls on_final synchronously. We'll use a mutable container.
-    final_container: Dict[str, Any] = {}
+    def on_thinking(status: str):
+        emit({"type": "thinking", "status": status})
 
-    def on_final_capture(answer: str):
-        final_container["answer"] = answer
+    def work():
+        try:
+            result = run_agent_loop(
+                question, config=config, mcp_client=client, agent_mode=agent_mode, max_steps=max_steps,
+                history=history, on_stage=on_stage, on_tool_start=on_tool_start,
+                on_tool_complete=on_tool_complete, on_thinking=on_thinking,
+            )
+            md = result.get("metadata", {})
+            emit({"type": "final", "answer": result.get("answer", ""), "stages": md.get("stages", []),
+                  "intent": md.get("intent", ""), "confidence": md.get("confidence", 0.0),
+                  "validation_errors": md.get("validation_errors", []),
+                  "tool_calls": result.get("tool_calls", []),
+                  "step_history": result.get("step_history", []), "metadata": md})
+        except Exception as e:
+            logger.exception("Streaming agent failed")
+            emit({"type": "error", "error": str(e)})
+        finally:
+            emit({"type": "done"})
 
-    try:
-        result = run_agent_loop(
-            question,
-            config=config,
-            mcp_client=client,
-            agent_mode=agent_mode,
-            max_steps=max_steps,
-            on_stage=on_stage,
-            on_tool_call=on_tool_call,
-            on_final=on_final_capture,
-        )
-
-        # Yield final answer
-        final_data = json.dumps({
-            "type": "final",
-            "answer": result.get("answer", ""),
-            "stages": result.get("metadata", {}).get("stages", []),
-            "intent": result.get("metadata", {}).get("intent", ""),
-            "confidence": result.get("metadata", {}).get("confidence", 0.0),
-            "validation_errors": result.get("metadata", {}).get("validation_errors", []),
-            "tool_calls": tool_calls,
-            "step_history": stage_details,
-            "metadata": result.get("metadata", {}),
-        })
-        yield f"data: {final_data}\n\n"
-        yield f"data: {json.dumps({'type': 'done'})}\n\n"
-
-    except Exception as e:
-        logger.exception("Streaming agent failed")
-        error_data = json.dumps({
-            "type": "error",
-            "error": str(e),
-        })
-        yield f"data: {error_data}\n\n"
+    task = loop.run_in_executor(None, work)
+    while True:
+        event = await queue.get()
+        yield f"data: {json.dumps(event, default=str)}\n\n"
+        if event["type"] == "done":
+            break
+    await task
 
 
 @app.post("/chat/stream")
@@ -237,6 +213,7 @@ async def chat_streaming(request: ChatRequest):
             question=request.question,
             agent_mode=request.agent_mode,
             max_steps=request.max_steps,
+            history=request.history,
         ),
         media_type="text/event-stream",
         headers={

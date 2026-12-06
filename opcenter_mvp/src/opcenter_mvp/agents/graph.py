@@ -14,7 +14,6 @@ No query execution section when no SQL query was generated.
 import logging
 from typing import Dict, Any, List, Literal, Optional, Union
 from langgraph.graph import StateGraph, START, END
-from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.checkpoint.memory import MemorySaver
 
 from opcenter_mvp.agents.state import (
@@ -363,6 +362,7 @@ def get_checkpointer(config: Dict[str, Any]):
     dsn = pg_config.get("checkpoint_dsn")
 
     if dsn:
+        from langgraph.checkpoint.postgres import PostgresSaver  # optional dependency
         return PostgresSaver.from_conn_string(dsn)
     else:
         return MemorySaver()

@@ -13,17 +13,17 @@ from opcenter_mvp.config import load_config
 from opcenter_mvp.agents.loop import run_agent_loop, AgentMode
 from opcenter_mvp.mcp_client import MCPClient
 
-AgentModeType = Literal["single", "multi"]
+AgentModeType = Literal["orchestrator", "legacy_single", "legacy_multi"]
 
 
 class CLI:
     """Terminal chat interface for Opcenter Assistant."""
 
-    def __init__(self, config: dict = None, agent_mode: AgentModeType = "single"):
+    def __init__(self, config: dict = None, agent_mode: AgentModeType = "orchestrator"):
         self.config = load_config()
         self.agent_mode = agent_mode
         self.mcp_client = MCPClient(self.config)
-        self.history = []  # Conversation history
+        self.history = []  # Conversation history (sent to the agent for follow-ups)
         self.last_ledger = []  # Tool call ledger from last answer
         self.last_step_history = []  # Detailed step history from last answer
 
@@ -98,6 +98,11 @@ class CLI:
             "planner": "📋",
             "synthesis": "✍️",
             "validation": "✅",
+            "plan": "📋",
+            "tools": "🔧",
+            "check": "🔎",
+            "answer": "✍️",
+            "fast_path": "⚡",
         }
         icon = stage_icons.get(stage, "⚙️")
 
@@ -134,6 +139,11 @@ class CLI:
         needs_breakdown = snapshot.get("needs_breakdown", False)
         if needs_breakdown:
             print(f"   Breakdown: Required (complex dependent question)")
+
+        if snapshot.get("tool_call_count") and stage == "tools":
+            print(f"   Running {snapshot['tool_call_count']} tool call(s) in parallel")
+        for err in snapshot.get("validation_errors", []) or []:
+            print(f"   Check failed: {str(err).splitlines()[0][:150]}")
 
     def print_step_detail(self, step_detail: Dict[str, Any]):
         """Print detailed step information during execution."""
@@ -273,8 +283,7 @@ class CLI:
     def set_agent_mode(self, mode: AgentModeType):
         """Set the agent mode."""
         self.agent_mode = mode
-        mode_name = "Multi-Agent (LangGraph)" if mode == "multi" else "Single-Agent (Legacy)"
-        print(f"Agent mode set to: {mode_name}")
+        print(f"Agent mode set to: {mode}")
 
 
     def run(self):
@@ -289,6 +298,7 @@ class CLI:
         print("  /reset      - Clear conversation history")
         print("  /trace      - Show tool call ledger from last answer")
         print("  /steps      - Show detailed step history from last answer")
+        print("  /mode X     - orchestrator | legacy_single | legacy_multi")
         # print("  /mode single - Switch to single-agent mode")
         # print("  /mode multi  - Switch to multi-agent mode")
         # print("  /mode        - Show current agent mode")
@@ -323,17 +333,16 @@ class CLI:
                     self.cmd_steps()
                     continue
                 elif user_input == "/mode":
-                    print(f"Current mode: {'Multi-Agent (LangGraph)' if self.agent_mode == 'multi' else 'Single-Agent (Legacy)'}")
+                    print(f"Current mode: {self.agent_mode}")
                     continue
                 elif user_input.startswith("/mode "):
                     parts = user_input.split()
-                    if len(parts) == 2:
-                        if parts[1] == "single":
-                            self.set_agent_mode("single")
-                        elif parts[1] == "multi":
-                            self.set_agent_mode("multi")
-                        else:
-                            print("Invalid mode. Use 'single' or 'multi'.")
+                    modes = {"orchestrator": "orchestrator", "single": "legacy_single", "multi": "legacy_multi",
+                             "legacy_single": "legacy_single", "legacy_multi": "legacy_multi"}
+                    if len(parts) == 2 and parts[1] in modes:
+                        self.set_agent_mode(modes[parts[1]])
+                    else:
+                        print("Invalid mode. Use 'orchestrator', 'legacy_single' or 'legacy_multi'.")
                     continue
 
                 # Run agent with real-time progress
@@ -351,11 +360,12 @@ class CLI:
                     on_thinking=self.print_thinking,
                     on_tool_start=self.print_tool_start,
                     on_tool_complete=self.print_tool_complete,
-                    on_tool_call=self.print_tool_call,
+                    on_tool_call=None,  # on_tool_complete already prints each call
                     on_final=self.print_final,
                     on_stage=self.print_stage_start,
-                    on_step_detail=self.print_step_detail,
+                    on_step_detail=None,
                     agent_mode=self.agent_mode,
+                    history=self.history,
                 )
 
                 elapsed = time.time() - start_time
@@ -381,7 +391,16 @@ class CLI:
                 except (TypeError, ValueError):
                     conf_str = str(conf)
                 print(f"  Confidence: {conf_str}")
-                print(f"  Time: {elapsed:.2f}s")
+                timing = metadata.get("timing") or {}
+                if timing:
+                    print(f"  Time: {elapsed:.2f}s (LLM {timing.get('llm_s', 0):.1f}s in "
+                          f"{timing.get('llm_calls', 0)} calls, tools {timing.get('tool_s', 0):.1f}s)")
+                else:
+                    print(f"  Time: {elapsed:.2f}s")
+                if metadata.get("plan"):
+                    print(f"  Plan: {len(metadata['plan'])} sub-question(s)")
+                if metadata.get("failed_tool_calls"):
+                    print(f"  Failed tool calls: {len(metadata['failed_tool_calls'])}")
                 if metadata.get("validation_errors"):
                     print(f"  Validation Errors: {len(metadata['validation_errors'])}")
                 print(f"{'─'*60}\n")
@@ -401,9 +420,9 @@ def main():
     parser = argparse.ArgumentParser(description="Opcenter Assistant MVP")
     parser.add_argument(
         "--mode",
-        choices=["single", "multi"],
-        default="single",
-        help="Agent",
+        choices=["orchestrator", "legacy_single", "legacy_multi"],
+        default="orchestrator",
+        help="orchestrator (default) or legacy pipelines for comparison",
     )
     args = parser.parse_args()
 

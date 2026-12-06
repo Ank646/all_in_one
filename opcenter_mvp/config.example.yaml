@@ -115,5 +115,17 @@ rate_limit:
   requests_per_minute: 60
   burst: 10
 
+# Orchestrator (default pipeline) - all keys optional, values shown are defaults
+orchestrator:
+  max_turns: 8            # LLM turns per question (each turn may run many tools in parallel)
+  max_tool_calls: 30      # total tool calls per question
+  max_repairs: 1          # extra turns allowed to fix unverified SQL/CLF or uncovered sub-questions
+  time_budget_s: 150      # after this, the model is forced to answer from gathered evidence
+  result_chars: 16000     # max chars of one tool result shown to the model (rendered as tables)
+  context_chars: 120000   # total tool-result chars budget per question
+  history_turns: 3        # previous Q/A pairs sent for follow-up questions
+  fast_path: true         # answer "fields of CDO X" / "schema of table T" with zero LLM calls
+  parallel_workers: 6
+
 # Bearer token for API auth (optional)
 bearer_token: ""

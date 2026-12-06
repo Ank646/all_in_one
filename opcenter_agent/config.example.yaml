@@ -1,0 +1,65 @@
+# Copy to config.yaml and edit. Env overrides: OPCENTER_LLM_BASE_URL / _API_KEY / _MODEL / _API
+
+# Main model: any open-source model behind an OpenAI-compatible server (vLLM, SGLang, TGI, Ollama, llama.cpp).
+# On-prem options from the approved list (pick one):
+#   openai/gpt-oss-120b            -> api: responses  (tool calling via Responses API)  [recommended: reasoning + tools]
+#   nvidia/Nemotron-3.5-Super-VL   -> api: chat
+#   meta-models/Muse-Glimmer-30B   -> api: chat      (agentic task model)
+#   google/gemma-4-26B-A4B-it      -> api: chat      (fast MoE)
+#   nvidia/Nemotron-3-Ultra        -> api: chat      (strong coder, slower)
+llm:
+  base_url: "http://<model-host>:8000/v1"
+  api_key: "EMPTY"
+  model: "openai/gpt-oss-120b"
+  api: "responses"          # chat | responses | prompted
+  reasoning_effort: "medium" # gpt-oss: low|medium|high ; set null for models without it
+  temperature: 0.0
+  max_tokens: 4096
+  timeout_s: 120
+  verify_tls: true
+
+# Optional faster model used only for answer review (verifier).
+# fast_llm:
+#   model: "google/gemma-4-26B-A4B-it"
+#   api: "chat"
+#   reasoning_effort: null
+
+mcp:
+  command: "/path/to/opcenter_mcp/venv/bin/python"
+  args: ["-m", "opcenter_mcp.server"]
+  cwd: "/path/to/opcenter_mcp"
+  env: {PYTHONPATH: "src"}
+  sqlite_path: ""            # defaults to <cwd>/data/database/InSiteSemi.sqlite
+  tool_timeout_s: 60
+  job_timeout_s: 300
+
+agent:
+  max_steps: 20
+  max_tool_calls: 60
+  max_parallel_tools: 8
+  max_tool_output_chars: 8000
+  tool_exposure: "dynamic"   # dynamic (core + load_tools groups) | all
+  verify_answers: true
+  verify_mode: "auto"        # LLM review: auto (only evidence-heavy answers) | always | off
+  max_repairs: 2
+  name_hints: true           # add exact metadata matches of names in the question as context
+  context_budget_chars: 120000
+  keep_recent_tool_results: 8
+  default_max_rows: 200
+  auto_approve_writes: false # never true in production
+  allow_live_queries: true
+  trace_dir: "traces"
+
+# --- Alternative: TI LLM Gateway (as opcenter_mvp did) -------------------------------
+# llm:
+#   provider: ti_gateway
+#   gateway_url: "https://llmgateway.itg.ti.com/v1/chat/completions"
+#   model: "openai/gpt-oss-120b"          # any model name the gateway routes
+#   team_id: "<your x-litellm-team-id>"
+#   token_helper_node: "C:/Program Files/nodejs/node.exe"
+#   token_helper_script: "C:/path/to/get-token.js"   # or token_helper_cmd / TOKEN_HELPER_CMD env
+#   ca_bundle: "C:/path/to/ca-bundle.crt"            # or allow_insecure_tls: true (dev only)
+#   api: chat                             # chat = native tools, prompted = JSON protocol
+#   reasoning_effort: medium              # sent as {"reasoning": {"mode": ...}}
+#   timeout_s: 120
+#   max_retries: 3

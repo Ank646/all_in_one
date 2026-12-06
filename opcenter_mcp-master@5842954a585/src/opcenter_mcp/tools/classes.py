@@ -208,7 +208,7 @@ class CDOTools(BaseTools):
             List of field definitions with types, metadata, and optional method bindings
         """
         cdo_info = self.db.fetch_one(
-            "SELECT CDODefID as id, ParentCDOID as parent_id FROM CDODefinition WHERE LOWER(CDOName) = LOWER(?)",
+            "SELECT CDODefID as id, CDOName as cdo, ParentCDOID as parent_id FROM CDODefinition WHERE LOWER(CDOName) = LOWER(?)",
             (name,)
         )
         if not cdo_info:
@@ -393,7 +393,7 @@ class CDOTools(BaseTools):
             Each method includes 'method_type' ('cdo' or 'field') and 'field' name if field-level.
         """
         cdo_info = self.db.fetch_one(
-            "SELECT CDODefID as id, ParentCDOID as parent_id FROM CDODefinition WHERE LOWER(CDOName) = LOWER(?)",
+            "SELECT CDODefID as id, CDOName as cdo, ParentCDOID as parent_id FROM CDODefinition WHERE LOWER(CDOName) = LOWER(?)",
             (name,)
         )
         if not cdo_info:

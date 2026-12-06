@@ -587,7 +587,7 @@ REFERENCE QUERIES:
 OPERATIONAL CONTEXT:
 - OpCenter uses conditional SQL: <{{?param}}>?<{{ AND table.col = ?param }}>
 - InstanceId is the universal PK (Object/uniqueidentifier)
-- Status filtering: Status IN (1, 3) for active
+- Only add a Status filter if the user explicitly asked for active/open/closed items
 - Use table aliases: anchor='a', then short aliases
 - Multiple ResourceDef joins need distinct aliases (Resource, Workstation, Carrier)
 
@@ -833,9 +833,7 @@ def build_sql_from_plan(plan: QueryPlan, anchor_table: TableInfo) -> BuiltQuery:
     # Build WHERE clause
     where_parts = []
 
-    # Status filter
-    if anchor_table.status_column:
-        where_parts.append(f'a.{anchor_table.status_column} IN (1, 3)')
+    # No implicit status filter: only filter on what the user asked for (plan.filters).
 
     # User filters
     for filt in plan.filters:
@@ -906,7 +904,8 @@ def build_sql_from_plan(plan: QueryPlan, anchor_table: TableInfo) -> BuiltQuery:
 def validate_and_iterate(
     built_query: BuiltQuery,
     mcp_client: MCPClient,
-    max_retries: int = 2
+    max_retries: int = 2,
+    anchor_table: Optional[TableInfo] = None,
 ) -> Tuple[bool, str, Any]:
     """
     Step 7: Test query, if fails, attempt auto-repair up to max_retries.
@@ -951,7 +950,7 @@ def validate_and_iterate(
 
             if attempt < max_retries:
                 # Try to auto-repair common issues
-                repaired = _auto_repair_sql(built_query.sql, error, anchor_table, test_params)
+                repaired = _auto_repair_sql(built_query.sql, error, anchor_table, test_params) if anchor_table else None
                 if repaired and repaired != built_query.sql:
                     logger.info(f"Auto-repaired SQL, retrying...")
                     built_query.sql = repaired
@@ -1046,7 +1045,7 @@ class QueryPipeline:
         logger.info(f"Step 6 - Built SQL ({len(built_query.sql)} chars)")
 
         # Step 7: Validate & iterate
-        test_ok, test_msg, test_data = validate_and_iterate(built_query, self.mcp_client)
+        test_ok, test_msg, test_data = validate_and_iterate(built_query, self.mcp_client, anchor_table=anchor_table)
         logger.info(f"Step 7 - Validation: {test_msg}")
 
         return {

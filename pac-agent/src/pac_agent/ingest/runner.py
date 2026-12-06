@@ -123,6 +123,7 @@ def ingest_repo(store: Store, repo: Repo, force: bool = False) -> IngestReport:
     store.commit()
     if rep.changed or rep.deleted or force:
         resolve_refs(store, repo.name)
+        resolve_types(store, repo.name)
         store.commit()
     rep.seconds = time.time() - t0
     store.set_info(repo.name, "last_ingest", rep.__dict__)
@@ -212,6 +213,78 @@ def resolve_refs(store: Store, repo: str) -> int:
         f = lambda s: re.sub(r"@ref:([\w.]+)", lambda m: lookup(m.group(1), cls) or m.group(0), s)
         db.execute("UPDATE edges SET src=?, dst=? WHERE id=?", (f(r["src"]), f(r["dst"]), r["id"]))
     return fixed
+
+
+TYPE_RELS = ("calls", "instantiates", "extends", "implements", "uses_type", "builds", "registered_as",
+             "instance_of")
+
+
+def resolve_types(store: Store, repo: str) -> int:
+    """Second pass, after every file is read: fix type names the per-file pass could only guess.
+
+    A per-file extractor that sees `Foo` with no import guesses `<own package>.Foo`. Now that the whole
+    repo (and its dependencies: the symbol table is global) is indexed, each such guess that names no
+    known class is looked up by simple name: a unique class/interface of that name anywhere wins, else a
+    JDK default type (java.lang / java.util / java.io ...). Explicit imports are never touched.
+    Returns the number of edges rewritten.
+    """
+    from .extractors.jvm_code import stdlib_fqn
+    db = store.db
+    known: set[str] = set()
+    by_simple: dict[str, set[str]] = {}
+    for r in db.execute("SELECT name, meta FROM symbols WHERE kind IN ('class','interface')"):
+        f = json.loads(r["meta"] or "{}").get("fqn")
+        if f:
+            known.add(f)
+            by_simple.setdefault(r["name"], set()).add(f)
+    pkg_of: dict[str, set[str]] = {}               # file -> packages of the types it declares
+    for r in db.execute("SELECT file, container FROM symbols WHERE repo=? AND kind IN ('class','interface')",
+                        (repo,)):
+        pkg_of.setdefault(r["file"], set()).add(r["container"] or "")
+
+    def fix(cls: str, file: str) -> str | None:
+        if cls in known:
+            return None
+        for pkg in pkg_of.get(file, ()):
+            pre = f"{pkg}." if pkg else ""
+            if not cls.startswith(pre):
+                continue
+            rest = cls[len(pre):]
+            simple, dot, tail = rest.partition(".")       # `Map.Entry` -> outer type Map
+            if not simple[:1].isupper():
+                continue
+            cands = by_simple.get(simple) or set()
+            if len(cands) == 1:
+                target = next(iter(cands))
+            else:
+                target = stdlib_fqn(simple, "groovy")
+            if target and target != f"{pre}{simple}":
+                return target + (dot + tail if dot else "")
+        return None
+
+    q = ",".join("?" * len(TYPE_RELS))
+    n = 0
+    for r in db.execute(f"SELECT id, file, dst, meta FROM edges WHERE repo=? AND rel IN ({q}) "
+                        "AND (dst LIKE 'class:%' OR dst LIKE 'method:%')", (repo, *TYPE_RELS)).fetchall():
+        kind, _, name = r["dst"].partition(":")
+        cls, hash_, member = name.partition("#")
+        new = fix(cls, r["file"])
+        if not new:
+            continue
+        meta = json.loads(r["meta"] or "{}")
+        meta["resolved_from"] = cls
+        db.execute("UPDATE edges SET dst=?, meta=? WHERE id=?",
+                   (f"{kind}:{new}{hash_}{member}", json.dumps(meta), r["id"]))
+        n += 1
+    # binding types (DEO bindings store the resolved type in symbol meta too)
+    for r in db.execute("SELECT id, file, meta FROM symbols WHERE repo=? AND kind='binding'", (repo,)).fetchall():
+        meta = json.loads(r["meta"] or "{}")
+        new = fix(meta.get("type") or "", r["file"]) if meta.get("type") else None
+        if new:
+            meta["type"] = new
+            db.execute("UPDATE symbols SET meta=? WHERE id=?", (json.dumps(meta), r["id"]))
+    log.info("resolve_types %s: %d edge targets re-resolved", repo, n)
+    return n
 
 
 # ---------------------------------------------------------------------------- embeddings

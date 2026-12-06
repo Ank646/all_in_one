@@ -112,6 +112,11 @@ class AppConfig(BaseModel):
     profiles: ProfilesConfig = Field(default_factory=ProfilesConfig)
     audit: AuditConfig = Field(default_factory=AuditConfig)
     rate_limit: RateLimitConfig = Field(default_factory=RateLimitConfig)
+    # Orchestrator overrides (max_turns, max_tool_calls, time_budget_s, result_chars, ...).
+    # Free-form so new knobs don't need a schema change; defaults live in orchestrator/engine.py.
+    orchestrator: Dict[str, Any] = Field(default_factory=dict)
+    # Legacy LangGraph pipeline settings (only used by agent_mode=legacy_multi).
+    pipeline: Dict[str, Any] = Field(default_factory=dict)
     bearer_token: str = ""
 
     @model_validator(mode="after")

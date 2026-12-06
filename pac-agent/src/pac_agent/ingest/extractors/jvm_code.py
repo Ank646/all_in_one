@@ -7,18 +7,64 @@ from __future__ import annotations
 from ..jvm import JvmFile, TypeDecl, parse_jvm
 from ..model import Chunk, Edge, Extracted, Symbol, node
 from . import ExtractCtx, register
+from .java_ast import java_ast_edges
 
 CLASS_CHUNK_MAX_LINES = 220
 METHOD_GROUP_LINES = 150
 
 
-def _resolve(simple: str, jf: JvmFile) -> str:
-    simple = simple.split("<")[0].strip()
-    if "." in simple:
+# Standard library types every JVM file can name without an import (java.lang), or that Groovy imports
+# by default (java.util, java.io, java.net, java.math). Without this, `Map` in package a.b resolved to
+# `a.b.Map` and calls like `parameters.get(..)` pointed at a class that does not exist.
+JAVA_LANG = frozenset("""Object String StringBuilder StringBuffer CharSequence Integer Long Short Byte Double Float
+Boolean Character Number Math StrictMath System Thread Runnable Class ClassLoader Enum Iterable Comparable
+Exception RuntimeException Error Throwable IllegalArgumentException IllegalStateException NullPointerException
+UnsupportedOperationException IndexOutOfBoundsException ClassCastException NumberFormatException
+InterruptedException CloneNotSupportedException ArithmeticException SecurityException Void Process Runtime
+AutoCloseable Override Deprecated SuppressWarnings FunctionalInterface ThreadLocal""".split())
+JAVA_UTIL = frozenset("""Map HashMap LinkedHashMap TreeMap SortedMap NavigableMap ConcurrentModificationException
+List ArrayList LinkedList Set HashSet LinkedHashSet TreeSet SortedSet Collection Collections Arrays Iterator
+ListIterator Queue Deque ArrayDeque PriorityQueue Optional Objects UUID Date Calendar GregorianCalendar
+TimeZone Locale Properties Random Scanner StringJoiner Timer TimerTask Vector Stack Hashtable Enumeration
+EnumMap EnumSet BitSet Comparator NoSuchElementException Base64 IdentityHashMap WeakHashMap""".split())
+JAVA_IO = frozenset("""File InputStream OutputStream Reader Writer BufferedReader BufferedWriter FileReader FileWriter
+FileInputStream FileOutputStream InputStreamReader OutputStreamWriter PrintWriter PrintStream IOException
+FileNotFoundException Serializable Closeable ByteArrayInputStream ByteArrayOutputStream StringReader
+StringWriter UncheckedIOException""".split())
+JAVA_MISC = {"BigDecimal": "java.math.BigDecimal", "BigInteger": "java.math.BigInteger",
+             "URL": "java.net.URL", "URI": "java.net.URI", "Socket": "java.net.Socket"}
+
+
+def stdlib_fqn(simple: str, lang: str = "groovy", wildcards: tuple[str, ...] = ()) -> str | None:
+    """FQN of a standard type visible without an explicit import, or None."""
+    if simple in JAVA_LANG:
+        return f"java.lang.{simple}"
+    groovy = lang == "groovy"
+    for pkg, names in (("java.util", JAVA_UTIL), ("java.io", JAVA_IO)):
+        if simple in names and (groovy or pkg in wildcards):
+            return f"{pkg}.{simple}"
+    m = JAVA_MISC.get(simple)
+    if m and (groovy or m.rsplit(".", 1)[0] in wildcards):
+        return m
+    return None
+
+
+def _resolve(simple: str, jf: JvmFile, lang: str = "groovy") -> str:
+    """Best per-file guess: explicit import > java.lang / default imports > own package.
+    Guesses that name no indexed class are corrected repo-wide by runner.resolve_types."""
+    simple = simple.split("<")[0].replace("[]", "").replace("...", "").strip()
+    head, dot, rest = simple.partition(".")
+    if dot and head[:1].isupper():          # nested type `Map.Entry` -> resolve the outer type
+        return f"{_resolve(head, jf, lang)}.{rest}"
+    if dot:
         return simple
     imp = jf.import_map().get(simple)
     if imp:
         return imp
+    wild = tuple(i[:-2] for i in jf.imports if i.endswith(".*"))
+    std = stdlib_fqn(simple, lang, wild)
+    if std:
+        return std
     return f"{jf.package}.{simple}" if jf.package else simple
 
 
@@ -49,9 +95,9 @@ def extract_jvm(ctx: ExtractCtx, lang: str) -> tuple[Extracted, JvmFile]:
                                   container=jf.package, meta={"fqn": fqn, "lang": lang}))
         out.edges.append(Edge(file_node, "defines", cls, ctx.rel, td.line))
         for sup in td.extends:
-            out.edges.append(Edge(cls, "extends", node("class", _resolve(sup, jf)), ctx.rel, td.line))
+            out.edges.append(Edge(cls, "extends", node("class", _resolve(sup, jf, lang)), ctx.rel, td.line))
         for itf in td.implements:
-            out.edges.append(Edge(cls, "implements", node("class", _resolve(itf, jf)), ctx.rel, td.line))
+            out.edges.append(Edge(cls, "implements", node("class", _resolve(itf, jf, lang)), ctx.rel, td.line))
         for m in td.members:
             if m.kind in ("method", "ctor"):
                 out.symbols.append(Symbol(m.name, "method", ctx.rel, m.line, signature=m.signature,
@@ -105,8 +151,12 @@ def extract_jvm(ctx: ExtractCtx, lang: str) -> tuple[Extracted, JvmFile]:
     for imp in jf.imports:
         if not imp.endswith("*"):
             out.edges.append(Edge(main_node, "imports", node("class", imp), ctx.rel))
+    ast_edges = java_ast_edges(ctx, jf, lang) if lang == "java" else None
+    if ast_edges is not None:
+        out.edges.extend(ast_edges)          # exact: scoped types of fields, params and locals
+        return out, jf
     for ty, ln in jf.news:
-        out.edges.append(Edge(main_node, "instantiates", node("class", _resolve(ty, jf)), ctx.rel, ln))
+        out.edges.append(Edge(main_node, "instantiates", node("class", _resolve(ty, jf, lang)), ctx.rel, ln))
     field_types = {m.name: m.type for t in jf.types for m in t.members if m.kind == "field"}
     seen = set()
     for c in jf.calls:
@@ -116,7 +166,7 @@ def extract_jvm(ctx: ExtractCtx, lang: str) -> tuple[Extracted, JvmFile]:
             if key not in seen:
                 seen.add(key)
                 out.edges.append(Edge(main_node, "calls",
-                                      node("method", f"{_resolve(recv_t, jf)}#{c.method}"), ctx.rel, c.line))
+                                      node("method", f"{_resolve(recv_t, jf, lang)}#{c.method}"), ctx.rel, c.line))
     return out, jf
 
 

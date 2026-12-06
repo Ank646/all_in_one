@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opcenter-agent"
+version = "0.1.0"
+description = "Opcenter MES AI agent (open-source LLMs + opcenter_mcp)"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=1.9,<2",
+  "openai>=1.40",
+    "requests>=2.31",
+  "sqlglot>=25",
+  "rapidfuzz>=3.5",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+opcenter-agent = "opcenter_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

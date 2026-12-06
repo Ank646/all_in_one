@@ -24,6 +24,11 @@ from opcenter_mvp.config import load_config, load_tool_meta
 logger = logging.getLogger(__name__)
 
 
+# Read-only live modeling tools the agent may call. All other modeling_* (create/update/delete/
+# revision/perform_event) are writes and stay blocked.
+_READ_ONLY_MODELING = {"modeling_list", "modeling_get"}
+
+
 @dataclass
 class ToolResult:
     """Standardized tool call result."""
@@ -105,6 +110,8 @@ class MCPClient:
             "get_query", "search_queries", "get_queries_by_table",
             "query_advanced",  # read-only query execution
             "query_adhoc",     # ad-hoc SQL execution (live server)
+            # Live modeling READS only (write modeling_* tools stay blocked)
+            "modeling_list", "modeling_get",
             # Analysis
             "find_field_references", "find_cdo_references", "find_clf_triggers",
             "get_clf_execution_flow", "find_similar_clfs",
@@ -646,14 +653,18 @@ class MCPClient:
         """Check if a tool can be called by the LLM."""
         if name in self._blocked_tools:
             return False
-        if name.startswith("modeling_"):
+        if name.startswith("modeling_") and name not in _READ_ONLY_MODELING:
             return False
+        if name in _READ_ONLY_MODELING:
+            return True
         return self.get_tool_meta(name).llm_callable
 
     def is_read_only(self, name: str) -> bool:
         """Check if a tool is read-only."""
         if name in self._blocked_tools:
             return False
+        if name in _READ_ONLY_MODELING:
+            return True
         if name.startswith("modeling_"):
             return False
         return self.get_tool_meta(name).read_only
@@ -815,7 +826,8 @@ class MCPClient:
                     "description": tool.description or "",
                     "parameters": schema or {"type": "object", "properties": {}},
                 })
-            elif tool.name in self._blocked_tools or tool.name.startswith("modeling_"):
+            elif tool.name in self._blocked_tools or (tool.name.startswith("modeling_")
+                                                     and tool.name not in _READ_ONLY_MODELING):
                 logger.debug("Blocking tool: %s", tool.name)
             else:
                 logger.debug("Unknown tool from server (not in allow/block list): %s", tool.name)
@@ -862,20 +874,22 @@ class MCPClient:
                         data = block.json
                         break
 
-            # Truncate if needed
+            # Never cut structured (JSON) results mid-document - that silently produced
+            # partial field lists / invalid JSON. Parse JSON text; the orchestrator renders
+            # it within a token budget and marks partial output explicitly.
+            # Plain text is only capped at a hard safety limit.
             truncated = False
-            if isinstance(data, str) and len(data) > max_chars:
-                data = data[:max_chars]
-                truncated = True
-            elif isinstance(data, (dict, list)):
-                data_str = json.dumps(data, ensure_ascii=False)
-                if len(data_str) > max_chars:
-                    truncated_str = data_str[:max_chars]
+            if isinstance(data, str):
+                stripped = data.lstrip()
+                if stripped[:1] in ("{", "["):
                     try:
-                        data = json.loads(truncated_str)
+                        data = json.loads(data)
                     except json.JSONDecodeError:
-                        data = truncated_str
-                    truncated = True
+                        pass
+            hard_cap = max(max_chars, 2_000_000)
+            if isinstance(data, str) and len(data) > hard_cap:
+                data = data[:hard_cap]
+                truncated = True
 
             logger.debug("Tool %s completed in %.2fs (truncated=%s)", name, elapsed, truncated)
             return ToolResult(ok=True, data=data, truncated=truncated)

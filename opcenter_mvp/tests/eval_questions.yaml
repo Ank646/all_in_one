@@ -1,0 +1,180 @@
+# Test questions with the answers they MUST contain.
+# Facts were taken from the metadata DB (opcenter_mcp-master/data/database/InSiteSemi.sqlite) on 2026-12-06.
+# If Designer metadata changes, update the facts here.
+#
+# Fields per question:
+#   question      - what to type
+#   type          - info | query | troubleshooting | follow_up
+#   must_contain  - every string must appear in the answer (case-insensitive)
+#   any_of        - at least one of these strings must appear
+#   must_not      - none of these may appear
+#   must_use      - at least one of these tools must have been called
+#   max_seconds   - should answer faster than this
+#   required_answer - the correct answer in words (for a human reading the result)
+#
+# Run:  PYTHONPATH=src python scripts/run_eval.py            (all)
+#       PYTHONPATH=src python scripts/run_eval.py --only Q01 Q05
+
+questions:
+
+  # ---------------------------------------------------------------- INFO (metadata)
+  - id: Q01
+    type: info
+    question: "Give me all the fields of CDO Container"
+    required_answer: >
+      Container has 181 fields: 177 own fields and 4 inherited from BaseObject
+      (inheritance chain Container -> BaseObject). The answer lists ALL of them in a table
+      (field, type, db column), e.g. ContainerName, Qty, Status, CurrentStatus, HoldReason,
+      Product, Spec, Owner, Level, OnHoldDate, CurrentHoldCount.
+      Should be answered by the fast path (0 LLM calls, a few seconds).
+    must_contain: ["181", "BaseObject", "ContainerName", "HoldReason", "CurrentHoldCount", "OnHoldDate"]
+    must_use: [describe_cdo, get_cdo_fields]
+    max_seconds: 15
+
+  - id: Q02
+    type: info
+    question: "What is the parent of CDO Container and which CDOs inherit from it?"
+    required_answer: >
+      Parent: BaseObject. Child CDOs: Batch, GroupContainer, MaterialContainer, UnitContainer.
+    must_contain: ["BaseObject", "Batch", "GroupContainer", "MaterialContainer", "UnitContainer"]
+    must_use: [describe_cdo, get_cdo_hierarchy]
+    max_seconds: 40
+
+  - id: Q03
+    type: info
+    question: "Show the schema of table Container"
+    required_answer: >
+      Table Container has 239 distinct columns (the metadata lists 241 rows - ContainerName appears
+      twice). Primary key: ContainerId. Includes ContainerName,
+      Status, Qty, ProductId, OwnerId, CurrentStatusId, HoldReasonId.
+      Should be answered by the fast path.
+    must_contain: ["ContainerId", "ContainerName", "CurrentStatusId", "HoldReasonId"]
+    any_of: ["239", "241"]
+    must_use: [describe_table, get_table_schema]
+    max_seconds: 15
+
+  - id: Q04
+    type: info
+    question: "Give me fields of cdo Contaner"
+    required_answer: >
+      The name is misspelled. The agent must NOT invent fields. It should say Contaner was not found
+      and suggest Container (or answer for Container, clearly saying it corrected the name).
+    must_contain: ["Container"]
+    any_of: ["not found", "did you mean", "assum", "correct"]
+    max_seconds: 60
+
+  - id: Q05
+    type: info
+    question: "Which tables store rack information and how is a container linked to a rack?"
+    required_answer: >
+      Rack master table: TI_Rack (TI_RackId PK, TI_RackName, RackTypeId, MaxCarrier, CarrierCount, ...).
+      Link table: TI_LotRacks (TI_LotRacksId, RackId -> TI_Rack.TI_RackId, ContainerId -> Container.ContainerId,
+      CarrierId). There is NO rack column on Container itself.
+    must_contain: ["TI_Rack", "TI_LotRacks", "RackId", "ContainerId"]
+    must_not: ["Container.TI_RackName", "a.TI_RackName"]
+    max_seconds: 60
+
+  - id: Q06
+    type: info
+    question: "Which CLFs run on the Container CDO events? List them."
+    required_answer: >
+      Container has many event CLFs (about 55-70 event mappings depending on workspace). Examples:
+      Container_IsOnHold, Container_IsInProcess, Container_AddQty, Container_SubQty, Container_Associate,
+      Container_GetWIPMsgs, Container_ClearThruputQty.
+    must_contain: ["Container_IsOnHold", "Container_AddQty"]
+    max_seconds: 60
+
+  # ---------------------------------------------------------------- QUERY (SQL, live)
+  - id: Q07
+    type: query
+    question: "Write a query to find which container is in which rack"
+    required_answer: >
+      SELECT c.ContainerName, r.TI_RackName FROM TI_LotRacks lr
+      JOIN TI_Rack r ON r.TI_RackId = lr.RackId
+      JOIN Container c ON c.ContainerId = lr.ContainerId
+      (same joins as the existing named query TI_StartSchedulePlan_GetInvRack).
+      The SQL must have been executed with run_sql (live) and the answer shows sample rows or says 0 rows.
+      No Status filter unless asked.
+    must_contain: ["TI_LotRacks", "TI_Rack", "RackId", "ContainerId"]
+    must_not: ["IN (1, 3)", "IN (1,3)", "Not fully verified"]
+    must_use: [run_sql]
+    max_seconds: 90
+
+  - id: Q08
+    type: query
+    question: "Get all container details for container name <PUT_A_REAL_LOT_NAME>"
+    required_answer: >
+      SELECT a.* FROM Container a WHERE a.ContainerName = '<lot>' - run live, the real row values shown.
+      No duplicate conditions, no Status filter. If the lot does not exist the answer says 0 rows.
+      (Replace <PUT_A_REAL_LOT_NAME> with a lot that exists on your server.)
+    must_contain: ["Container", "ContainerName"]
+    must_not: ["IN (1, 3)", "IN (1,3)", "Not fully verified"]
+    must_use: [run_sql]
+    max_seconds: 90
+
+  - id: Q09
+    type: query
+    question: "How many containers are currently on hold? Give me the query and the count."
+    required_answer: >
+      A COUNT query on Container using the hold fields (HoldReasonId IS NOT NULL / CurrentHoldCount > 0),
+      executed live, with the actual number returned.
+    must_contain: ["COUNT"]
+    any_of: ["HoldReasonId", "CurrentHoldCount"]
+    must_use: [run_sql]
+    max_seconds: 90
+
+  - id: Q10
+    type: query
+    question: "Which named query already returns the racks of a lot? Run it for lot <PUT_A_REAL_LOT_NAME>"
+    required_answer: >
+      Named query TI_StartSchedulePlan_GetInvRack (parameter ?SourceLotName). The agent runs it live with
+      query_advanced (or the same SQL with run_sql) and shows the racks.
+    must_contain: ["TI_StartSchedulePlan_GetInvRack"]
+    must_use: [query_advanced, run_sql]
+    max_seconds: 90
+
+  # ---------------------------------------------------------------- TROUBLESHOOTING (live)
+  - id: Q11
+    type: troubleshooting
+    question: "Terminate lot <PUT_A_REAL_LOT_NAME> fails with 'Container is not active or on hold - terminate is not allowed'. Why?"
+    required_answer: >
+      1. The message comes from CLF DBTerminateLot_Validate (found via clf_content search).
+      2. It checks that the container is active (Status) and not on hold.
+      3. The agent checks the LIVE Container row (Status, HoldReasonId, CurrentHoldCount) with run_sql.
+      4. It states the confirmed cause (e.g. "lot is on hold, HoldReasonId=..."), and the fix
+         (release the hold / lot must be active).
+    must_contain: ["DBTerminateLot_Validate"]
+    any_of: ["HoldReason", "Status", "on hold"]
+    must_use: [run_sql, modeling_get, query_advanced]
+    max_seconds: 120
+
+  - id: Q12
+    type: troubleshooting
+    question: "Analyze transaction log <PUT_A_LOG_FILE_PATH> and tell me why it failed"
+    required_answer: >
+      Uses analyze_transaction_log first: shows the transaction, the error text, the CLF that threw it,
+      then reads that CLF and (if useful) checks live data. States root cause + fix.
+    must_use: [analyze_transaction_log]
+    max_seconds: 120
+
+  # ---------------------------------------------------------------- MULTI-PART / FOLLOW-UP
+  - id: Q13
+    type: info
+    question: "For CDO Container give me its parent, how many fields it has, and the table it is stored in"
+    required_answer: >
+      Parent BaseObject; 181 fields (177 own + 4 inherited); stored in table Container.
+      All three parts must be answered (the plan has 3 sub-questions).
+    must_contain: ["BaseObject", "181"]
+    max_seconds: 60
+
+  - id: Q14
+    type: follow_up
+    history:
+      - user: "Give me all the fields of CDO Container"
+        assistant: "Container has 181 fields (177 own, 4 inherited from BaseObject) ..."
+    question: "and which of those are about hold?"
+    required_answer: >
+      Understands "those" = Container fields. Lists HoldReason, OnHoldDate, CurrentHoldCount
+      (and any other hold-related fields).
+    must_contain: ["HoldReason", "OnHoldDate", "CurrentHoldCount"]
+    max_seconds: 60
