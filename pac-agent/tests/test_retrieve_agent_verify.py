@@ -84,3 +84,32 @@ def test_verifier_clean_for_existing_code(env):
     ws.write("proj", p, ws.read("proj", p))
     out = run_verifiers(s, st, ws)
     assert "0 error(s)" in out, out
+
+
+def test_list_symbols_is_exhaustive(env):
+    s, st = env
+    llm = FakeLLM({"answer": [call("list_symbols", kind="provider"), say("TI-Outbound and GUI.")]})
+    turn = Agent(s, st, llm, review=False).ask("which trigger providers exist?")
+    assert "TI-Outbound" in turn.steps[0]["result"] and "provider symbol(s)" in turn.steps[0]["result"]
+
+
+def test_budget_exhausted_still_answers(env):
+    s, st = env
+    llm = FakeLLM({"answer": [call("list_repos")] * 2 + [say("final from evidence")]})
+    turn = Agent(s, st, llm, review=False, max_steps=2).ask("anything")
+    assert turn.answer == "final from evidence"
+
+
+def test_answer_review_off_by_default(env):
+    s, st = env
+    llm = FakeLLM({"answer": [say("answer [proj:x:L1-2]")], "reviewer": [{"verdict": "revise", "issues": ["x"]}]})
+    turn = Agent(s, st, llm, review=True).ask("q")
+    assert turn.answer == "answer [proj:x:L1-2]" and not turn.review
+
+
+def test_insert_after_reindents_xml():
+    from pac_agent.agent.tools import _reindent
+    lines = ['  <deoWiring id="a">\n', '    <deoReference deoId="X"/>\n', '  </deoWiring>\n']
+    assert _reindent('<deoReference deoId="Y">\n  <x/>\n</deoReference>', lines, 0) == \
+        '    <deoReference deoId="Y">\n      <x/>\n    </deoReference>'
+    assert _reindent('<b/>', lines, 1) == '    <b/>'          # sibling of a self-closing line

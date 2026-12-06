@@ -249,16 +249,22 @@ class Retriever:
 
 
 def _diversify(hits: list[Hit], k: int, per_file: int = 2) -> list[Hit]:
-    out, per = [], {}
+    """Cap chunks per file (PDFs: per 20-page section) and per whole document/archive, so one big
+    PDF or jar cannot crowd out project code. Skipped hits backfill if the list would be short."""
+    out, spill, per = [], [], {}
+    doc_cap = max(per_file + 1, k // 3)
     for h in hits:
-        key = (h.repo, h.path.split("!/")[0] if h.kind != "pdf" else h.path + str(h.page // 20 if h.page else 0))
-        if per.get(key, 0) >= per_file:
+        doc = (h.repo, h.path.split("!/")[0])
+        key = (h.repo, h.path, (h.page or 0) // 20 if h.kind == "pdf" else 0)
+        if per.get(key, 0) >= per_file or per.get(doc, 0) >= doc_cap:
+            spill.append(h)
             continue
         per[key] = per.get(key, 0) + 1
+        per[doc] = per.get(doc, 0) + 1
         out.append(h)
         if len(out) >= k:
-            break
-    return out
+            return out
+    return out + spill[:k - len(out)]
 
 
 def format_hits(hits: list[Hit], max_chars: int = 2500) -> str:

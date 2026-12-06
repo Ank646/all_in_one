@@ -119,6 +119,23 @@ def read_source(settings: Settings, repo: str, path: str) -> str | None:
     return data.decode("utf-8", errors="replace")
 
 
+def _reindent(block: str, lines: list[str], i: int) -> str:
+    """Indent `block` for insertion after lines[i]: as a child if that line opens an XML element,
+    otherwise as a sibling. Keeps the block's relative indentation."""
+    import textwrap
+    anchor = lines[i].rstrip("\r\n")
+    ind = anchor[:len(anchor) - len(anchor.lstrip())]
+    s = anchor.strip()
+    opens = s.startswith("<") and not s.startswith(("</", "<?", "<!")) and not s.endswith("/>") and "</" not in s
+    if opens:
+        nxt = next((ln.rstrip("\r\n") for ln in lines[i + 1:] if ln.strip()), "")
+        nind = nxt[:len(nxt) - len(nxt.lstrip())]
+        unit = nind[len(ind):] if len(nind) > len(ind) and nind.startswith(ind) else ("\t" if ind.startswith("\t") else "    ")
+        ind += unit
+    body = textwrap.dedent(block.strip("\n"))
+    return "\n".join((ind + ln) if ln.strip() else ln for ln in body.split("\n"))
+
+
 def _clip(s: str, n: int = MAX_OUT) -> str:
     return s if len(s) <= n else s[:n] + f"\n…[{len(s) - n} more chars; narrow the request]"
 
@@ -179,7 +196,7 @@ def generic_tools(ctx: ToolCtx) -> list[Tool]:
     def search(a):
         repos = [x for x in (a.get("repos") or []) if x in repo_names] or (ctx.scope or None)
         hits, plan = R.search(a["query"], k=int(a.get("k") or S.limit("search_k", ctx.mode, 8)), repos=repos, kinds=a.get("kinds") or None,
-                              use_plan=bool(a.get("expand_query", True)))
+                              use_plan=bool(a.get("expand_query", False)))
         ctx.seen += [h.cite() for h in hits]
         head = f"(queries: {plan.queries[1:4]})\n" if len(plan.queries) > 1 else ""
         return _clip(head + format_hits(hits, 1800), 16000)
@@ -293,7 +310,32 @@ def generic_tools(ctx: ToolCtx) -> list[Tool]:
         return _clip("\n".join(f"{r['repo']}:{r['path']}:{r['line']}  {r['src']} -{r['rel']}-> {r['dst']}"
                                for r in rows) or "no usages in graph (try grep)")
 
+    def list_symbols(a):
+        repos = [a["repo"]] if a.get("repo") else None
+        if not a.get("kind"):
+            rows = st.db.execute("SELECT kind, COUNT(*) n FROM symbols GROUP BY kind ORDER BY n DESC").fetchall()
+            return "symbol kinds: " + ", ".join(f"{r['kind']} ({r['n']})" for r in rows)
+        rows = st.symbols_by_kind(a["kind"], repos)
+        flt = (a.get("filter") or "").lower()
+        if flt:
+            rows = [r for r in rows if flt in f"{r['name']} {r['path']} {r['signature']}".lower()]
+        seen, out = set(), []
+        for r in rows:
+            k = (r["repo"], r["path"], r["name"])
+            if k in seen:
+                continue
+            seen.add(k)
+            out.append(f"{r['name']}  {r['signature'] or ''}  ({r['repo']}:{r['path']}:{r['line']})")
+        lim = int(a.get("max", 300))
+        return _clip(f"{len(out)} {a['kind']} symbol(s)\n" + "\n".join(out[:lim])
+                     + (f"\n…({len(out) - lim} more; add a filter)" if len(out) > lim else "") if out else "none")
+
     tools = [
+        tool("list_symbols", "EXHAUSTIVE list of extracted symbols of one kind (e.g. provider, global_param, "
+             "trigger, deo, wiring, class, config_key, i18n_key, secs_event, ticket). Use for 'which/list all ...' "
+             "questions instead of search (search returns only the top few). Call without kind to see kinds.",
+             {"kind": {"type": "string"}, "filter": {"type": "string", "description": "substring of name/path/signature"},
+              "repo": {"type": "string"}, "max": {"type": "integer"}}, list_symbols),
         tool("list_repos", "List indexed repositories with descriptions, profiles, what they contain "
              "and which are editable.", {}, list_repos),
         tool("search", "Semantic + keyword + symbol search over the indexed repos (code, configs, docs, "
@@ -304,8 +346,9 @@ def generic_tools(ctx: ToolCtx) -> list[Tool]:
               "kinds": {"type": "array", "items": {"type": "string"},
                         "description": "limit to chunk kinds, e.g. deo, wiring, java_class, pdf, release_note"},
               "k": {"type": "integer", "default": 8},
-              "expand_query": {"type": "boolean", "default": True,
-                               "description": "let the planner rewrite the query (slower, better recall)"}},
+              "expand_query": {"type": "boolean", "default": False,
+                               "description": "let an extra LLM rewrite the query (slow); only for vague queries "
+                                              "that returned nothing useful"}},
              search, ["query"]),
         tool("lookup_symbol", "Exact/fuzzy lookup of a named symbol: class, method, constant, DEO, "
              "binding, trigger, provider, config key, i18n key, doc section, ticket.",
@@ -390,12 +433,16 @@ def edit_tools(ctx: ToolCtx) -> list[Tool]:
             return (f"anchor found on {len(idx)} lines; use a more specific one-line anchor "
                     "(e.g. the element's unique id attribute)")
         nl = "\r\n" if lines[idx[0]].endswith("\r\n") else "\n"
-        block = a["new"].replace("\r\n", "\n").replace("\n", nl)
+        block = _reindent(a["new"].replace("\r\n", "\n"), lines, idx[0]).replace("\n", nl)
         if not lines[idx[0]].endswith("\n"):
             lines[idx[0]] += nl
         lines.insert(idx[0] + 1, block if block.endswith("\n") else block + nl)
         ws.write(a["repo"], path, "".join(lines))
         return f"inserted after line {idx[0] + 1} of {a['repo']}:{path}"
+
+    def new_uuid(a):
+        import uuid
+        return "\n".join(str(uuid.uuid4()) for _ in range(max(1, min(10, int(a.get("n") or 1)))))
 
     def show_diff(a):
         return _clip(ws.diff() or "(no changes staged)", 30000)
@@ -418,6 +465,8 @@ def edit_tools(ctx: ToolCtx) -> list[Tool]:
              {"repo": {"type": "string", "enum": editable or ["-"]}, "path": {"type": "string"},
               "anchor": {"type": "string"}, "new": {"type": "string"}},
              insert_after, ["repo", "path", "anchor", "new"], writes=True),
+        tool("new_uuid", "Generate random UUIDs (e.g. for a new <deoDefinition uuid> and its deoReference "
+             "deoUuid). Never invent UUIDs by hand.", {"n": {"type": "integer"}}, new_uuid, writes=True),
         tool("show_diff", "Show the unified diff of all staged changes.", {}, show_diff, writes=True),
         tool("verify", "Run the repo profile's verifiers (lint, wiring/contract checks, compile when "
              "available) over staged changes. Fix every error before finishing.",

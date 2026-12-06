@@ -38,7 +38,11 @@ How to work:
 - Ground every claim. Cite sources inline as [repo:path:Lx-y] or [repo:path:p.N] exactly as tools
   return them. If the repositories do not contain the answer, say so and say what you checked.
 - Distinguish project code (editable repos) from vendor documentation/framework (docs repos).
-- Be concise and concrete: names, files, binding ids, config keys, steps.
+- "Which / list all / how many" questions need EXHAUSTIVE tools (list_symbols, list_deos, global_bindings,
+  grep), not search: search only returns the top few chunks. Enumerate every item the tool returns.
+- Be efficient: each tool round-trip is slow. Batch independent tool calls in one turn. As soon as the
+  evidence answers the question, stop investigating and answer; do not re-read what you already have.
+- Be concise and concrete: names, files, binding ids, config keys, steps. Lead with the direct answer.
 {mode_rules}
 Conventions of the repositories in scope:
 {conventions}
@@ -53,7 +57,8 @@ CODE_RULES = """- You are in CODE mode. Workflow:
   3. Stage changes with write_file/edit_file/insert_after (only in editable repos). For XML/config
      additions (e.g. a new deoWiring block) prefer insert_after with a one-line anchor; if an edit fails
      twice, switch tools instead of retrying. Mirror exemplar structure, imports, naming, logging and
-     error handling exactly.
+     error handling exactly. Copy indentation from the surrounding lines. For new UUIDs (deoDefinition
+     uuid / deoReference deoUuid) call new_uuid; never write placeholder UUIDs.
   4. Run verify. Fix every ERROR, re-verify. Address warnings or explain why they are fine.
   5. Finish with: summary of the change, files touched, how it is wired/triggered, how to test,
      and any assumptions. Do not paste the whole diff; it is shown to the user separately."""
@@ -126,7 +131,12 @@ class Agent:
                                "intent": plan.intent})
         L = lambda key, d: self.s.limit(key, mode, d)  # noqa: E731
         max_steps = self.max_steps or L("max_steps", 24)
-        hits, _ = self.R.search(task, k=L("initial_k", 10), plan=plan, mode=mode)
+        # follow-ups ("which trigger runs it?") need the previous question to resolve the reference
+        prev = next((m["content"] for m in reversed(self.history) if m["role"] == "user"), "")
+        if prev and prev not in plan.queries:
+            plan.queries.append(prev[:500])
+        hits, _ = self.R.search(f"{task}\n(previous question: {prev[:300]})" if prev else task,
+                                k=L("initial_k", 10), plan=plan, mode=mode)
         ctx = ToolCtx(self.s, self.store, self.R, self.ws, mode, scope, [h.cite() for h in hits])
         tools = build_tools(ctx)
         by_name = {t.name: t for t in tools}
@@ -194,16 +204,17 @@ class Agent:
                 steps.append({"tool": c.name, "args": c.arguments, "result": out[:400]})
                 self.on_event("result", {"name": c.name, "preview": out[:300]})
                 messages.append({"role": "tool", "tool_call_id": c.id, "name": c.name, "content": out})
-            messages = _compact(messages, max_chars=L("context_chars", 220_000))
+            messages = _compact(messages, max_chars=L("context_chars", 90_000))
         else:
-            final = final or "(stopped: step budget exhausted)"
+            final = final or self._force_final(role, messages, mode)
 
         turn = Turn(task, final, list(dict.fromkeys(ctx.seen)), steps=steps)
         if mode == "code":
             from ..verify import run_verifiers
             turn.diff = self.ws.diff()
             turn.verify = run_verifiers(self.s, self.store, self.ws) if self.ws.files else ""
-        if self.review and self.llm.available("reviewer"):
+        do_review = self.review and (mode == "code" or self.s.limit("review_answers", mode, False))
+        if do_review and final and not final.startswith("(") and self.llm.available("reviewer"):
             turn.review = self._review(mode, task, turn)
             if turn.review.get("verdict") == "revise" and turn.review.get("issues"):
                 turn = self._revise(mode, role, messages, tools, by_name, turn, ctx)
@@ -211,6 +222,17 @@ class Agent:
         turn.seconds = time.time() - t0
         turn.llm_calls = self.llm.calls - calls0
         return turn
+
+    def _force_final(self, role: str, messages: list[dict], mode: str) -> str:
+        """Step budget exhausted: one last call without tools so the user still gets an answer."""
+        msgs = _compact(messages + [{"role": "user", "content": "Tool budget exhausted. Give your final "
+                                     + ("summary of the staged change" if mode == "code" else "answer")
+                                     + " now from the evidence above, with citations. No more tool calls."}],
+                        max_chars=self.s.limit("context_chars", mode, 90_000))
+        try:
+            return self.llm.chat(role, msgs).content or "(stopped: step budget exhausted)"
+        except LLMError as e:
+            return f"(stopped: step budget exhausted; final call failed: {e})"
 
     # ------------------------------------------------------------------ review / revise
     def _review(self, mode: str, task: str, turn: Turn) -> dict:
@@ -261,7 +283,7 @@ class Agent:
         return turn
 
 
-def _compact(messages: list[dict], keep_last: int = 14, max_chars: int = 220_000) -> list[dict]:
+def _compact(messages: list[dict], keep_last: int = 8, max_chars: int = 90_000) -> list[dict]:
     """Keep the context bounded: shrink old tool outputs first (they can be re-fetched)."""
     total = sum(len(m.get("content") or "") for m in messages)
     if total <= max_chars:

@@ -98,6 +98,12 @@ class LLM:
                                                timeout=float(cfg.get("timeout_s", 300)))
         return self._clients[base]
 
+    @staticmethod
+    def _timeout(cfg: dict) -> httpx.Timeout:
+        # per role: roles often share one client (same gateway URL) but need different limits
+        t = float(cfg.get("timeout_s", 300))
+        return httpx.Timeout(t, connect=min(t, 15.0))
+
     # ---- TI LLM Gateway auth (backend: ti_gateway) ----------------------------
     def _request_headers(self, cfg: dict) -> dict:
         """Per-request headers. Direct servers need none beyond the client defaults; the TI
@@ -137,18 +143,23 @@ class LLM:
         refreshed = False
         for attempt in range(retries + 1):
             try:
-                r = client.post(path, json=payload, headers=self._request_headers(cfg))
+                r = client.post(path, json=payload, headers=self._request_headers(cfg), timeout=self._timeout(cfg))
                 if r.status_code == 401 and cfg.get("backend") == "ti_gateway" and not refreshed:
                     refreshed = True          # token expired early: fetch a new one, retry once
                     self._gw_token.pop(_helper_key(cfg), None)
-                    r = client.post(path, json=payload, headers=self._request_headers(cfg))
+                    r = client.post(path, json=payload, headers=self._request_headers(cfg),
+                                    timeout=self._timeout(cfg))
                 if r.status_code in (429, 500, 502, 503, 504) and attempt < retries:
                     time.sleep(2 ** attempt)
                     continue
                 if r.status_code >= 400:
                     raise LLMError(f"{cfg.get('model')} {path} {r.status_code}: {r.text[:500]}")
                 return r.json()
-            except (httpx.TransportError, httpx.TimeoutException) as e:
+            except httpx.TimeoutException as e:
+                # a timed-out call already cost timeout_s; retrying it multiplies the wait (300 s x 3)
+                last = e
+                break
+            except httpx.TransportError as e:
                 last = e
                 if attempt < retries:
                     time.sleep(2 ** attempt)

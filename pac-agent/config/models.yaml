@@ -25,6 +25,7 @@ roles:
     base_url: ${PAC_ROUTER_URL:-http://localhost:8001/v1}
     model: google/gemma-4-26B-A4B-it
     max_tokens: 2048
+    timeout_s: 60
 
   # Generalist with tool use + vision. Drives the agent loop for questions, plans, debugging.
   answer:
@@ -75,6 +76,7 @@ roles:
     model: mixedbread-ai/mxbai-rerank-large-v1
     enabled: ${PAC_RERANK_ENABLED:-true}
     top_n: 40
+    timeout_s: 30            # rerank is optional: fail fast and fall back to fusion order
 
 # "native": OpenAI `tools` API (vLLM: --enable-auto-tool-choice --tool-call-parser <p>).
 # "prompted": JSON-in-text tool calls, for servers launched without a tool parser.
@@ -91,11 +93,12 @@ limits:
   bm25_k: 40               # BM25 hits per query
   dense_k: 40              # vector hits per query
   graph_seeds: 8           # top hits whose graph neighbours are pulled in
-  max_steps: 24            # tool-loop budget
+  max_steps: 16            # tool-loop budget
   revise_steps: 4         # tool budget when fixing reviewer findings
-  context_chars: 220000    # history size before old tool outputs get truncated
+  context_chars: 90000     # history size before old tool outputs get truncated (big prompts = slow calls)
+  review_answers: false    # reviewer pass on ask answers (code mode is always reviewed); costs 1-3 extra calls
   answer:
-    max_steps: 24
+    max_steps: 12
   code:
     initial_k: 12
     max_steps: 36

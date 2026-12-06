@@ -68,7 +68,7 @@ def test_verifier_ignores_preexisting_findings(env):
 def test_limits_configurable(env):
     s, _ = env
     assert s.limit("max_steps", "code", 24) == 36
-    assert s.limit("max_steps", "answer", 1) == 24
+    assert s.limit("max_steps", "answer", 1) == 12
     assert s.limit("per_file", None, 2) == 2
     s.models["limits"]["code"]["max_steps"] = "50"
     assert s.limit("max_steps", "code", 24) == 50
