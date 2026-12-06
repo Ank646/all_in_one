@@ -38,7 +38,8 @@ Requirements: Python ≥ 3.11 and [uv](https://github.com/astral-sh/uv) (or plai
 
 ```bash
 cd pac-agent
-uv venv && uv pip install -e '.[dev]'        # or: python -m venv .venv && .venv/bin/pip install -e '.[dev]'
+uv venv && uv pip install -e '.[dev,java]'   # or: python -m venv .venv && .venv/bin/pip install -e '.[dev,java]'
+#   java = javalang, for the exact Java call graph (optional; without it the scanner is used)
 source .venv/bin/activate
 
 # 1. point at the repos (paths are relative to config/, absolute is fine too)
@@ -95,6 +96,10 @@ call, and its result preview.
 ```
                     ┌──────────────────────── offline: pac-agent ingest ────────────────────────┐
 repos.yaml ──► profile (auto-detect) ──► extractors per glob ──► chunks + symbols + edges ──► SQLite
+                                         (Groovy: scanner · Java: scanner + javalang AST ·      │
+                                          Python: ast · PAC/XML/PDF: special readers)           ▼
+                                                              resolve pass (whole repo): @ref: constants,
+                                                              guessed type names → real class / java.util…
                                                               └─► embed role (batch) ──► vectors     (FTS5 BM25,
                                                               └─► repo card (stats + router overview)  numpy dense,
                                                                                                        graph)
@@ -106,9 +111,11 @@ question / task
    │     repos in scope (+ depends_on), 3–6 rewritten queries incl. hypothetical code/doc snippets,
    │     exact identifiers to look up, preferred chunk kinds, intent
    ▼  2. RECALL (no LLM)  — for every query: exact symbol hits + BM25 (camelCase-aware) + dense vectors
+   │     + graph usage sites ("who calls Class.method", "who extends / creates Class")
    │     (+ a small global BM25 safety net outside the chosen repos)  ──►  reciprocal-rank fusion
    ▼  3. EXPAND (no LLM)  — graph neighbours of the top hits: DEO ↔ wiring ↔ trigger ↔ provider,
-   │     class ↔ callers/implementations, so the related pieces come along
+   │     class ↔ callers/implementations/callees, so the related pieces come along
+   │     (JDK types skipped, structural links first, one link per neighbour class)
    ▼  4. RERANK (cross-encoder)  ──►  per-file diversity  ──►  top-k context
    ▼  5. AGENT LOOP (answer model, or coder model in code mode)
    │     system prompt = repo cards + conventions of the profiles in scope + mode rules
@@ -130,11 +137,30 @@ question / task
 2. **Extraction.** Each file goes to the first matching extractor, which returns:
    - **chunks**: the units of retrieval, each with title, summary, text, lines/page and meta;
    - **symbols**: classes, methods, DEOs, triggers, wiring, SECS ids, …;
-   - **edges**: the graph (`runs`, `fires`, `declares`, `binds`, `extends`, `calls`, `links_report`, …).
-3. **Cross-file resolution.** After extraction, `@ref:` placeholders (constants defined in a
-   parent or another class, e.g. `TiOutbound.PROVIDER`) are resolved repo-wide. Constants that
-   live only in compiled vendor jars (e.g. `Scenario.BINDING_*`) are inferred from the
-   TRIGGER-sourced parameter names in the wiring.
+   - **edges**: the graph (`runs`, `fires`, `declares`, `binds`, `extends`, `calls`, `instantiates`,
+     `imports`, `links_report`, …).
+
+   How code is parsed:
+
+   | Language | Parser | Call edges |
+   |---|---|---|
+   | Groovy | token scanner (`ingest/jvm.py`, one pass per file) | calls on typed fields |
+   | Java | same scanner for classes/methods/chunks, plus a real AST (`javalang`, `extractors/java_ast.py`) for calls | calls on fields, parameters, locals, `this.x`, static calls, own methods; each edge records the calling method (`meta.from`). Falls back to the scanner if javalang is missing or cannot parse the file (Java > 8 syntax) |
+   | Python | standard-library `ast` (`extractors/python_ast.py`) | calls through imports (relative too), `self.method()`, `self.attr.x()` when `self.attr = Foo()`, `x = Foo(); x.run()`; also `extends`, `instantiates`, `decorated_by` |
+
+   Within one file a type name without an import is resolved as: explicit import > `java.lang` /
+   Groovy default imports (`java.util`, `java.io`, …; for Java only with `import java.util.*`) >
+   own package.
+3. **Cross-file resolution (second pass, after all files are read).**
+   - `@ref:` placeholders (constants defined in a parent or another class, e.g. `TiOutbound.PROVIDER`)
+     are resolved repo-wide. Constants that live only in compiled vendor jars (e.g. `Scenario.BINDING_*`)
+     are inferred from the TRIGGER-sourced parameter names in the wiring.
+   - **Type names** (`resolve_types` in `ingest/runner.py`): an edge target that names no known class
+     (e.g. `opcenter.X.Map#get`, a guess from the file's own package) is looked up again: a matching
+     wildcard import (`import org.apache.commons.logging.*` → `org.apache.commons.logging.Log`), then
+     JDK default types (`java.util.Map#get`), then the only class of that name in the index. Explicit
+     imports are never changed; the old name is kept in `meta.resolved_from`. DEO binding types are
+     fixed the same way.
 4. **Store.** Everything goes into SQLite: `chunks` and `chunks_fts` (FTS5 with identifier
    splitting, so `OpcenterNewCarrier` matches "opcenter new carrier"), `symbols`, `edges`,
    `vectors`, `repo_info`.
@@ -292,7 +318,7 @@ The extractor is chosen per file by the first matching glob in the repo's profil
 | Extractor | Files | Produces |
 |---|---|---|
 | `pac_groovy` | `**/*.groovy` | **DEO** chunks/symbols (id, category, version, integration, description, `@DeoBinding`s with default id = field name capitalised, requests built, exceptions, `@DeoExecute` count). **Trigger providers** (`@DeoProvider`, `@DeoTrigger` with inputs/results, `@DeoParameterRegistration` → GLOBAL params). `notifyEvent` fire sites. Classes and methods. |
-| `pac_java` | `**/*.java` | Classes, methods, calls, extends/implements. Also `@DeoProvider`/`@DeoTrigger` in Java GUI pages and services (e.g. `GUI/TiOperatorMainPage/DeleteClicked_PortList`, with constant concatenation resolved) |
+| `pac_java` | `**/*.java` | Classes, methods, calls (javalang AST when installed), extends/implements. Also `@DeoProvider`/`@DeoTrigger` in Java GUI pages and services (e.g. `GUI/TiOperatorMainPage/DeleteClicked_PortList`, with constant concatenation resolved) |
 | `deo_wiring` | `**/DeoWiringConfig*.xml` | One chunk per `deoWiring`, with an ordered DEO sequence, input/result bindings (DEO/GLOBAL/TRIGGER/DEOREF/RUNTIME) and error paths. Edges `trigger -runs-> deo`, `deo -global_binding-> global`. |
 | `secs_machine_tree` | `**/config/xml/pac.xml` | SECS/GEM equipment config: EC/SV/DV variables (VID, SECS type, data type, default), collection events (CEID → linked reports), reports (RPTID → variables) and alarms (ALID). Numeric ids are symbols. Edges `secs_event -links_report-> secs_report -reports-> secs_variable`. |
 | `xmi_service` | `**/*.xmi` | Camstar service definitions (generator input) |
@@ -301,13 +327,15 @@ The extractor is chosen per file by the first matching glob in the repo's profil
 | `pdf` | `*.pdf` | One chunk per outline section and page range, titled by the PDF outline path |
 | `release_notes` | `*release-notes*.html` | One chunk per ticket (id, component, summary, notes) |
 | `jar` | `*.jar` | DEO/wiring/groovy sources inside vendor module jars, and javadoc HTML |
-| `html`, `text`, `code_lines` | docs, md/txt, pom/Jenkinsfile/… | Plain chunks |
+| `java`, `groovy` | `**/*.java`, `**/*.groovy` (generic profile) | Same as above without the PAC facts |
+| `python` | `**/*.py` (generic profile) | Modules, classes, functions, methods, constants (fqn `pkg.mod.Class#method`); one chunk per function/class + a module chunk; edges `imports`, `extends`, `calls`, `instantiates`, `decorated_by`. Files that do not parse fall back to line chunks |
+| `html`, `text`, `code_lines` | docs, md/txt, JS/Go/C#/SQL/YAML, pom/Jenkinsfile/… | Plain chunks |
 
 Current index (pac-common + PAC_22.2.0001):
 
 | Repo | Files | Chunks | Symbols | Edges |
 |---|---|---|---|---|
-| pac-common | 1150 | 2494 | 26256 | 25830 |
+| pac-common | 1150 | 2494 | 26256 | 30683 |
 | pac-docs | 11 | 11344 | 6184 | 7033 |
 
 pac-common in detail:
@@ -330,7 +358,7 @@ Generic (every repo):
 | `list_dir` | Directory listing |
 | `grep` | Exhaustive regex. Code repos are scanned on disk (staged edits included). Docs repos are scanned in their extracted text, but only when you pass `repo` or `glob` |
 | `graph` | Edges around a node (`class:a.b.C`, `deo:<cat>/<Id>`, `trigger:<prov>/<cat>/<trig>`, `secs_event:<name>`) |
-| `find_usages` | Callers/usages from the graph |
+| `find_usages` | Callers/usages from the graph (exact for Java with javalang; field-typed calls for Groovy) |
 | `write_file`, `edit_file`, `show_diff`, `verify` | **Code mode only.** Edits go to an overlay; reads see the overlay |
 
 PAC toolset (`toolsets: [pac]`):
@@ -513,10 +541,10 @@ comparable over time; read the saved answers to judge quality. Code-mode eval qu
 write to repos (no `--apply`).
 
 **Baseline:** retrieval only, with no models running (BM25 + symbols + graph), scores
-**31/37 passed** (mean 0.78). The misses are listing and follow-up questions, which are meant to
-be solved by tools (`list_deos`, `global_bindings`) or by chat history rather than search, plus
-`concept-deo-layout` and `release-deotrigger-target`, which need dense recall or planner
-rewriting. Run it again once the embed, rerank and router servers are up; that is the number to
+**37/42 passed** (mean 0.81), including 5/5 `usage` (call-graph) questions. The misses are listing
+and follow-up questions, which are meant to be solved by tools (`list_deos`, `global_bindings`) or
+by chat history rather than search, plus `release-deotrigger-target`, which needs dense recall or
+planner rewriting. Run it again once the embed, rerank and router servers are up; that is the number to
 track. Extend the set with real questions from your team, and keep the expectations specific
 (paths, ids, binding names).
 
@@ -525,7 +553,7 @@ track. Extend the set with real questions from your team, and keep the expectati
 ## 13. Tests
 
 ```bash
-pytest -q          # 25 tests, fully offline (~4 s)
+pytest -q          # 36 tests, fully offline (~4 s)
 ```
 
 The tests use a synthetic PAC repo (a DEO, a Groovy provider, a Java GUI page with a
@@ -539,7 +567,9 @@ concatenated constant trigger, a wiring file and a pac.xml) plus a generic repo,
 - the answer tool loop, fallback when the model is down, code mode stage+verify, and no write tools in answer mode;
 - verifier catches, clean existing code, pre-existing findings ignored;
 - configurable limits, `repos.local`/disable, env URL overrides, the circuit breaker, prompted tool parsing;
-- gateway auth headers (token cache, 401 refresh).
+- gateway auth headers (token cache, 401 refresh);
+- stdlib type resolution and the repo-wide second pass; javalang call edges and scanner fallback;
+  the Python `ast` extractor and its syntax-error fallback.
 
 ---
 

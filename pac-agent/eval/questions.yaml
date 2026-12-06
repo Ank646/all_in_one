@@ -3,7 +3,7 @@
 #
 # Fields
 #   id        unique id
-#   kind      concept | deo | trigger | vague | debug | release | vendor | listing | secs | code | followup | absent
+#   kind      concept | deo | trigger | vague | debug | release | vendor | listing | secs | usage | code | followup | absent
 #   mode      ask (default) | code
 #   question  text sent to the agent (for followup: `turns`, a list; the last one is graded)
 #   expect
@@ -322,6 +322,44 @@ questions:
     expect:
       paths: [TiOutbound_OPCENTER.groovy]
       facts: [TI-Outbound/Opcenter/NewCarrier, TiOutbound_OPCENTER]
+
+  # ------------------------------------------------------------------ call graph (exact links)
+  # Checked against the graph after the second resolution pass + javalang (Dec 2026).
+  - id: usage-sendcarrierrequest
+    kind: usage
+    question: Who calls CCamstarService.sendCarrierRequest?
+    expect:
+      paths: [OpcenterNewCarrier_1.groovy]
+      facts: [OpcenterNewCarrier]
+
+  - id: usage-notifyevent-services
+    kind: usage
+    question: Which Java service classes fire DEO triggers by calling DeoEventDispatcher.notifyEvent?
+    expect:
+      # 29 call sites (13 services + 16 DEOs): top-k search can only show some; the full list needs find_usages
+      paths: [ServiceImpl.java]
+      facts: [RmsServiceImpl, SmsServiceImpl, CmsServiceImpl, [KafkaServiceImpl, EmapServiceImpl, WishServiceImpl]]
+
+  - id: usage-restclient-subclasses
+    kind: usage
+    question: Which classes extend RestClientRequestBase?
+    expect:
+      paths: [GetFrameIdsRequest.java, LotSuffixRequest.java, FutureHoldRequest.java]
+      facts: [[GetFrameIdsRequest, LotSuffixRequest, LotStcRequest, StcLabelRequest, FutureHoldRequest]]
+
+  - id: usage-equipment-wrapper
+    kind: usage
+    question: Which DEOs create a TiEquipmentWrapper?
+    expect:
+      paths: [TiEquipmentWrapper, EapSetupSelectedRecipe_1.groovy]
+      facts: [TiEquipmentWrapper, [EapSetupSelectedRecipe, MfaSendControlState, EapGeneralErrorHandler]]
+
+  - id: usage-map-get-stdlib
+    kind: usage
+    question: Which classes does OpcenterNewCarrier_1 call methods on?
+    expect:
+      paths: [OpcenterNewCarrier_1.groovy]
+      facts: [CCamstarService, MessageManager, [java.util.Map, Map]]
 
   # ------------------------------------------------------------------ not in the repos
   - id: absent-kubernetes

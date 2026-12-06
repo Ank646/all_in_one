@@ -237,6 +237,15 @@ def resolve_types(store: Store, repo: str) -> int:
         if f:
             known.add(f)
             by_simple.setdefault(r["name"], set()).add(f)
+    # names other files import explicitly (`import org.apache.commons.logging.Log`): tells which package a
+    # wildcard import (`import org.apache.commons.logging.*`) supplies a name from
+    for r in db.execute("SELECT DISTINCT dst FROM edges WHERE rel='imports' AND dst LIKE 'class:%'"):
+        f = r["dst"][6:]
+        by_simple.setdefault(f.rsplit(".", 1)[-1], set()).add(f)
+    wild: dict[str, set[str]] = {}                 # file -> packages imported with `.*`
+    for r in db.execute("SELECT file, dst FROM edges WHERE repo=? AND rel='imports' AND dst LIKE 'package:%'",
+                        (repo,)):
+        wild.setdefault(r["file"], set()).add(r["dst"][8:])
     pkg_of: dict[str, set[str]] = {}               # file -> packages of the types it declares
     for r in db.execute("SELECT file, container FROM symbols WHERE repo=? AND kind IN ('class','interface')",
                         (repo,)):
@@ -254,10 +263,14 @@ def resolve_types(store: Store, repo: str) -> int:
             if not simple[:1].isupper():
                 continue
             cands = by_simple.get(simple) or set()
-            if len(cands) == 1:
-                target = next(iter(cands))
-            else:
+            via_wild = {c for c in cands if c.rsplit(".", 1)[0] in wild.get(file, ())}
+            others = cands - {f"{pre}{simple}"}
+            if len(via_wild) == 1:                         # import org.apache.commons.logging.*
+                target = next(iter(via_wild))
+            else:                                          # java.lang / Groovy default imports
                 target = stdlib_fqn(simple, "groovy")
+            if not target and len(others) == 1:            # the only class of that name anywhere
+                target = next(iter(others))
             if target and target != f"{pre}{simple}":
                 return target + (dot + tail if dot else "")
         return None

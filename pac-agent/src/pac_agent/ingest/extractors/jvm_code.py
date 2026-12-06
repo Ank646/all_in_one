@@ -149,7 +149,9 @@ def extract_jvm(ctx: ExtractCtx, lang: str) -> tuple[Extracted, JvmFile]:
     main = jf.types[0]
     main_node = node("class", f"{jf.package}.{main.name}" if jf.package else main.name)
     for imp in jf.imports:
-        if not imp.endswith("*"):
+        if imp.endswith(".*"):     # kept so the repo-wide pass can resolve names from wildcard imports
+            out.edges.append(Edge(main_node, "imports", node("package", imp[:-2]), ctx.rel))
+        elif not imp.endswith("*"):
             out.edges.append(Edge(main_node, "imports", node("class", imp), ctx.rel))
     ast_edges = java_ast_edges(ctx, jf, lang) if lang == "java" else None
     if ast_edges is not None:

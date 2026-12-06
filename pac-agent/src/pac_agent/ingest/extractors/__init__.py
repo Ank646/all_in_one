@@ -54,5 +54,5 @@ def _load_all() -> None:
     global _loaded
     if _loaded:
         return
-    from . import generic, jvm_code, pac, docs  # noqa: F401  (registration side effects)
+    from . import generic, jvm_code, python_ast, pac, docs  # noqa: F401  (registration side effects)
     _loaded = True

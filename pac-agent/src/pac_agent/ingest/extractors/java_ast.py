@@ -133,12 +133,16 @@ def java_ast_edges(ctx: "ExtractCtx", jf: "JvmFile", lang: str = "java") -> list
                 elif head in scope:
                     if "." not in q:             # a.b.c() would need the field types of a's class
                         add("calls", node("method", f"{fqn(scope[head])}#{n.member}"), line, meta)
-                elif head[:1].isupper() and "." not in q:                        # static: Helper.run()
+                elif head[:1].isupper() and not head.isupper() and "." not in q:                        # static: Helper.run()
                     add("calls", node("method", f"{fqn(q)}#{n.member}"), line, {**meta, "static": True})
 
+    file_fields: dict[str, str] = {}             # nested / anonymous classes see the outer class's fields
+    for _, td in cu.filter(T.ClassDeclaration):
+        for f in td.fields:
+            _decl_vars(f, file_fields)
     for _, td in cu.filter(T.ClassDeclaration):
         cls_fqn = own.get(td.name, td.name)
-        fields: dict[str, str] = {}
+        fields: dict[str, str] = dict(file_fields)
         for f in td.fields:
             _decl_vars(f, fields)
         for f in td.fields:                       # field initializers: LogFactory.getLog(..), new X()

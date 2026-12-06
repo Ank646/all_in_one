@@ -25,11 +25,12 @@ max_file_bytes: 2000000
 extractors:
   - {name: java,        glob: "**/*.java"}
   - {name: groovy,      glob: "**/*.groovy"}
+  - {name: python,      glob: "**/*.py"}
   - {name: pdf,         glob: "**/*.pdf"}
   - {name: html,        glob: "**/*.html"}
   - {name: properties,  glob: "**/*.properties"}
   - {name: text,        glob: ["**/*.md", "**/*.txt", "**/*.TXT", "**/*.rst"]}
-  - {name: code_lines,  glob: ["**/*.py", "**/*.js", "**/*.tsx", "**/*.go", "**/*.kt", "**/*.cs", "**/*.sql", "**/*.sh", "**/*.yaml", "**/*.yml", "**/*.json", "**/*.xml", "**/*.bat", "**/*.ps1", "**/*.gradle", "**/Jenkinsfile"]}
+  - {name: code_lines,  glob: ["**/*.js", "**/*.tsx", "**/*.go", "**/*.kt", "**/*.cs", "**/*.sql", "**/*.sh", "**/*.yaml", "**/*.yml", "**/*.json", "**/*.xml", "**/*.bat", "**/*.ps1", "**/*.gradle", "**/Jenkinsfile"]}
 conventions: |
   Follow the existing style of the surrounding code. Before writing new code, find
   1-3 similar existing files with search_code and mirror their structure, naming,

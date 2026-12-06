@@ -167,6 +167,9 @@ class Retriever:
         sym = self._symbol_hits(list(dict.fromkeys(idents))[:16], scope)
         if sym:
             lists.append(("symbol", sym))
+        use = self._usage_hits(question, plan.identifiers, scope)
+        if use:
+            lists.append(("usage", use))
         for q in plan.queries:
             b = [i for i, _ in self.store.bm25(q, L("bm25_k", 40), scope, kinds)]
             if b:
@@ -184,7 +187,7 @@ class Retriever:
         fused: dict[int, float] = {}
         why: dict[int, set] = {}
         for src, ids in lists:
-            w = 1.5 if src == "symbol" else 1.0
+            w = 1.5 if src in ("symbol", "usage") else 1.0
             for rank, cid in enumerate(ids):
                 fused[cid] = fused.get(cid, 0.0) + w / (RRF_K + rank + 1)
                 why.setdefault(cid, set()).add(src)
@@ -211,6 +214,33 @@ class Retriever:
         hits.sort(key=lambda h: -h.score)
         return _diversify(hits, k, per_file or L("per_file", 2)), plan
 
+    def _usage_hits(self, question: str, idents: list[str], repos: list[str] | None, limit: int = 24) -> list[int]:
+        """Chunks that USE a named class or method (call / new / extends / implements sites), from the
+        graph. `Class.method` -> callers of that method; `Class` -> code that extends, implements,
+        instantiates or calls it. Gives "who calls / which classes extend X" questions the real sites,
+        which text search rarely ranks (the call site does not mention the question's words)."""
+        pairs = re.findall(r"\b([A-Z]\w+)[.#]([a-z]\w*)\b", question)
+        names = [i for i in idents if re.fullmatch(r"[A-Z]\w+", i)]
+        names += re.findall(r"\b[A-Z]\w*[a-z]\w*[A-Z]\w*\b", question)
+        db, rows = self.store.db, []
+        rscope = "" if not repos else f" AND repo IN ({','.join('?' * len(repos))})"
+        rargs = list(repos or [])
+        for cls, meth in pairs[:4]:
+            rows += db.execute("SELECT repo, path, line FROM edges WHERE rel='calls' AND dst LIKE ?" + rscope
+                               + " LIMIT 60", [f"method:%.{cls}#{meth}", *rargs]).fetchall()
+        for cls in list(dict.fromkeys(n for n in names if n not in {c for c, _ in pairs}))[:4]:
+            rows += db.execute("SELECT repo, path, line FROM edges WHERE rel IN ('extends','implements','instantiates') "
+                               "AND dst LIKE ?" + rscope + " LIMIT 60", [f"class:%.{cls}", *rargs]).fetchall()
+        # many sites: prefer files whose path matches the question's words ("service" -> *ServiceImpl.java)
+        words = {w for w in re.findall(r"[a-z]{4,}", question.lower())} - {"which", "what", "classes", "class",
+                                                                           "calls", "call", "does", "methods"}
+        rows = sorted(rows, key=lambda r: -sum(w.rstrip("s") in r["path"].lower() for w in words))
+        ids: list[int] = []
+        for r in rows:
+            for c in self.store.chunks_for_path(r["repo"], r["path"], r["line"] or 1)[:1]:
+                ids.append(c["id"])
+        return list(dict.fromkeys(ids))[:limit]
+
     # ------------------------------------------------------------------ graph
     def _graph_expand(self, ids: list[int]) -> list[tuple[int, str]]:
         out: list[tuple[int, str]] = []
@@ -224,11 +254,36 @@ class Retriever:
             if meta.get("fqn"):
                 nodes.append(f"class:{meta['fqn']}")
             for n in nodes:
-                for e in self.store.edges_to(n, limit=15) + self.store.edges_from(n, limit=25):
+                done: set[str] = set()
+                for e in self.store.edges_to(n, limit=15) + self._edges_out(n, 25):
                     other = e["src"] if e["dst"] == n else e["dst"]
+                    if other.startswith("method:"):          # a call: the callee's class has the code
+                        other = "class:" + other[7:].split("#", 1)[0]
+                    if other in done or other == n:
+                        continue
+                    done.add(other)
                     for cid in self._chunks_for_node(other, e)[:1]:
                         out.append((cid, f"graph:{e['rel']}"))
         return out[:30]
+
+    def _edges_out(self, n: str, limit: int) -> list[dict]:
+        """Outgoing edges worth expanding: skip JDK types (no code in the index) and list structural
+        links (extends / wiring / binds…) before the many call edges, one edge per callee class."""
+        rows = self.store.db.execute(
+            "SELECT * FROM edges WHERE src=? AND dst NOT LIKE 'class:java.%' AND dst NOT LIKE 'method:java.%' "
+            "AND dst NOT LIKE 'class:javax.%' AND dst NOT LIKE 'method:javax.%' AND dst NOT LIKE 'class:groovy.%' "
+            "ORDER BY CASE WHEN rel IN ('calls','imports') THEN 1 ELSE 0 END, id", (n,)).fetchall()
+        out, seen = [], set()
+        for r in rows:
+            d = dict(r)
+            key = d["dst"].split("#", 1)[0].replace("method:", "class:", 1)
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(d)
+            if len(out) >= limit:
+                break
+        return out
 
     def _chunks_for_node(self, n: str, e: dict) -> list[int]:
         kind, _, name = n.partition(":")

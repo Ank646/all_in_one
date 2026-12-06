@@ -15,6 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 local = ["sentence-transformers>=3"]
+java = ["javalang>=0.13"]       # exact Java call graph (optional; scanner is used without it)
 
 [project.scripts]
 pac-agent = "pac_agent.cli:main"

@@ -47,7 +47,8 @@ There are two stages: **prepare once** (indexing) and **use many times** (asking
 flowchart LR
     subgraph Prepare["1. Prepare (run once, then after code changes)"]
         A[Your repos and docs] --> B[Read and cut into pieces]
-        B --> C[(Index file<br/>data/index.db)]
+        B --> R[Second pass:<br/>fix names across files]
+        R --> C[(Index file<br/>data/index.db)]
     end
     subgraph Use["2. Use (every question)"]
         Q[Your question] --> P[Plan the search]
@@ -66,8 +67,16 @@ Command: `pac-agent ingest`
 2. **Cut each file into pieces** ("chunks"), e.g. one DEO, one wiring block, one PDF page, one Java class.
 3. **Remember names** ("symbols"), e.g. DEO names, trigger names, class names, SECS event ids.
 4. **Remember links** ("graph"), e.g. *this trigger runs this DEO*, *this class calls that class*.
-5. Optionally, **turn each chunk into numbers** ("embeddings") so it can find text with similar meaning.
-6. **Save everything** into one file: `data/index.db`.
+   How it reads code:
+   - **Groovy**: a fast scanner that understands classes, methods, fields and annotations.
+   - **Java**: the same scanner, plus a real Java parser (`javalang`) for the calls, so it knows the
+     type of every variable. Without `javalang` it uses the scanner only.
+   - **Python**: Python's own parser (`ast`).
+5. **Second pass (links only)**: after all files are read, names a file could only guess (e.g. `Map`
+   without an import) are looked up in the whole repo's list of classes, or mapped to standard Java
+   types (`java.util.Map`, `java.lang.String`…). So "who calls `Map.get`" points at the real class.
+6. Optionally, **turn each chunk into numbers** ("embeddings") so it can find text with similar meaning.
+7. **Save everything** into one file: `data/index.db`.
 
 Re-running `ingest` is quick: it only re-reads files that changed.
 
@@ -78,7 +87,8 @@ Re-running `ingest` is quick: it only re-reads files that changed.
    - exact names (e.g. `OpcenterNewCarrier`)
    - keywords
    - similar meaning (embeddings)
-   - links (graph) — pulls in related DEO, wiring, trigger
+   - links (graph) — pulls in related DEO, wiring, trigger, and for "who calls / who extends X"
+     the places in the code that use X
 3. **Agent loop**: the main AI model reads the results and can use **tools** to dig deeper (read a file, follow a trigger, list all DEOs, etc.). It repeats until it has enough.
 4. **Answer**: it writes the answer with file references.
 5. **Code mode only**: it runs checks on the change and a second AI model reviews the diff.
@@ -140,7 +150,7 @@ If a model is down, pac-agent keeps working with less (e.g. keyword search only)
 ```bash
 cd pac-agent
 python3 -m venv .venv
-.venv/bin/pip install -e '.[dev]'
+.venv/bin/pip install -e '.[dev,java]'     # java = exact Java call graph (optional)
 ```
 
 After this, the command is `.venv/bin/pac-agent` (or run `source .venv/bin/activate` and then just `pac-agent`).
@@ -293,7 +303,7 @@ detect: ["**/some/file/only/this/repo/has"]   # optional: auto-pick this profile
 exclude: ["**/generated/**"]           # folders not worth reading
 extractors:                            # which reader handles which files (first match wins)
   - {name: java,       glob: "**/*.java"}
-  - {name: code_lines, glob: "**/*.py"}
+  - {name: python,     glob: "**/*.py"}
   - {name: text,       glob: "**/*.md"}
 conventions: |
   - Where new code goes: ...
@@ -315,10 +325,10 @@ Write the rules a senior developer would tell a new team member. This is how pac
 
 | Language / files | How well it is understood |
 |---|---|
-| Java, Groovy | Best: classes, methods, calls, extends/implements are understood and linked |
-| PAC DEOs, wiring XML, SECS pac.xml | Best: special readers and special tools |
-| PDF, HTML, release notes, jar files | Good: pages and sections, searchable |
-| Python, JS/TS, Go, C#, SQL, YAML, XML… | Basic: cut into line blocks; search works, but no exact names or links |
+| Java | Best: classes, methods, calls, extends/implements. With `javalang` installed (`pip install -e '.[java]'`) calls come from a real parser and know the type of every variable |
+| Groovy | Best: same, from a fast scanner (calls are linked when the receiver is a field) |
+| Python | Good: real parser (`ast`): modules, classes, functions, methods, imports, calls, inheritance |
+| JS/TS, Go, C#, SQL, YAML, XML… | Basic: cut into line blocks; search works, but no exact names or links |
 
 ### Step 5 (optional) — Go deeper for one framework
 

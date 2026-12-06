@@ -320,6 +320,54 @@ Code tasks have no single right answer. Check the diff against this list.
 
 ---
 
+## I. Who calls / who uses (call graph)
+
+These check the code links (graph). The agent should use `find_usages` or `graph`.
+
+### I1. Who calls CCamstarService.sendCarrierRequest?
+
+**Expected answer**
+Only **OpcenterNewCarrier_1** (line ~43), the DEO that sends the new-carrier request to Camstar.
+
+**Must mention:** OpcenterNewCarrier
+**Source:** `pac-common: config/common-deo-opcenter/deos/opcenter/OpcenterNewCarrier/OpcenterNewCarrier_1.groovy`
+
+---
+
+### I2. Which classes fire DEO triggers by calling DeoEventDispatcher.notifyEvent?
+
+**Expected answer**
+29 callers in total:
+- **13 Java services**: AtWishServiceImpl, SapLabelServiceImpl, SmsServiceImpl, WishServiceImpl, SfcBridgeServiceImpl, CmsServiceImpl, KafkaServiceImpl, KafkaConsumerServiceImpl, EmapServiceImpl, McmcServiceImpl, MvdbServiceImpl, RmsServiceImpl, RequestHandler (rms).
+- **16 DEOs**, e.g. SCENARIO_TrackIn, SCENARIO_TrackOut, SCENARIO_AlarmHandler, EapHandleTrackInLotCarrier, RestServerTriggerRemoteLogin.
+
+**Must mention:** RmsServiceImpl, SmsServiceImpl, CmsServiceImpl (a good answer gives the full list)
+**Source:** `pac-common: src/main/java/de/znt/services/*/*ServiceImpl.java`
+
+---
+
+### I3. Which classes extend RestClientRequestBase?
+
+**Expected answer**
+49 classes, the REST request classes of each integration, e.g. GetFrameIdsRequest (atwish), LotSuffixRequest, LotStcRequest, StcLabelRequest (sapLabel), SmsRestClientRequestBase and FutureHoldRequest (sms).
+
+**Must mention:** at least two of GetFrameIdsRequest, LotSuffixRequest, StcLabelRequest, FutureHoldRequest
+**Source:** `pac-common: src/main/java/de/znt/services/*/operation/*Request.java`
+
+---
+
+### I4. Which classes does OpcenterNewCarrier_1 call methods on?
+
+**Expected answer**
+`java.util.Map` (`get` on Parameters), `CCamstarService` (`sendCarrierRequest`), `MessageManager` (`info`, `error`) and `org.apache.commons.logging.Log` (`error`).
+
+**Must mention:** CCamstarService, MessageManager, Map
+**Source:** `OpcenterNewCarrier_1.groovy`
+
+> Before the second pass this wrongly showed `opcenter.OpcenterNewCarrier.Map`. If you see that, re-run `pac-agent ingest --force`.
+
+---
+
 ## Scorecard
 
 | # | Question | Pass / Partial / Fail | Time (s) | Notes |
@@ -346,5 +394,9 @@ Code tasks have no single right answer. Check the diff against this list.
 | G1 | Follow-up | | | |
 | H1 | Code: new DEO + wiring | | | |
 | H2 | Code skeleton in answer | | | |
+| I1 | Callers of sendCarrierRequest | | | |
+| I2 | notifyEvent callers | | | |
+| I3 | RestClientRequestBase subclasses | | | |
+| I4 | OpcenterNewCarrier callees | | | |
 
 Automatic version of most of these checks: `pac-agent eval` (uses `eval/questions.yaml`).
